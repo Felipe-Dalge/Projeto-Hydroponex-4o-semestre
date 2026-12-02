@@ -8,6 +8,7 @@ flowchart LR
     API --> AUTH[Sessão, CSRF e papéis da horta]
     API --> SERVICES[Serviços de domínio]
     SERVICES -->|PDO| DB[(MariaDB)]
+    SERVICES --> PDF[Dompdf: documento em memória]
     SERVICES --> MAIL[PHPMailer e SMTP]
     MAIL --> LINK[Convite por link]
     LINK --> AUTH
@@ -33,3 +34,5 @@ Contratos por módulo:
 - [Validação integrada](../desenvolvimento/VALIDACAO-FINAL.md)
 
 A Central de Relatórios usa um serviço de leitura em snapshot com consultas agregadas parametrizadas e um contrato independente de apresentação. A API exige sessão, capacidade administrativa e autorização em cada horta. [Relatórios](../apis/RELATORIOS.md)
+
+O PDF é enviado por endpoint autenticado; seus templates ficam em public/php/templates, bloqueados para acesso direto. A publicação contém somente a aplicação atual em public. O atualizador detecta também arquivos obsoletos na instalação, preserva-os no backup privado e publica uma árvore nova, mantendo configurações privadas e dados do banco. [Consolidação da main](../desenvolvimento/CONSOLIDACAO_MAIN.md).

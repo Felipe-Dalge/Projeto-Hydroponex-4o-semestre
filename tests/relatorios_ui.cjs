@@ -41,7 +41,7 @@ function report(body,empty=false) {
 (async()=>{
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
     const url='http://127.0.0.1:'+server.address().port;
-    const browser=await chromium.launch({channel:process.env.DIARIO_BROWSER || 'msedge',headless:true});
+    const browser=await chromium.launch({channel:process.env.HYDROPONEX_TEST_BROWSER || 'msedge',headless:true});
     const context=await browser.newContext({timezoneId:'America/Sao_Paulo',acceptDownloads:true});
     const page=await context.newPage();
     const errors=[]; page.on('pageerror',error=>errors.push(error.message));

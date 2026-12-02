@@ -2,7 +2,7 @@
 
 > Para a instalação guiada atual, use `INSTALAR_HYDROPONEX.bat` e o [guia rápido](INSTALACAO_RAPIDA.md). O procedimento manual abaixo continua disponível.
 
-Para atualizar uma instalação existente, faça backup do banco e da configuração privada e aplique as migrações pendentes antes de publicar o código. Bases já em 1.7.0 podem receber as correções da Etapa 5 com o mesmo esquema. O instalador valida um banco existente e publica os arquivos, mas a aplicação das migrações incrementais é uma etapa administrativa separada. [Guia de migração](../banco-de-dados/MIGRACAO_MARIADB.md) · [Resultados da validação](../desenvolvimento/VALIDACAO-FINAL.md)
+Para atualizar uma instalação existente, utilize [ATUALIZAR_HYDROPONEX.bat](ATUALIZACAO_XAMPP.md): ele faz backup, aplica somente as migrações pendentes e substitui a árvore publicada, retirando arquivos obsoletos. Bases já em 1.7.0 recebem esta consolidação sem nova migração. O instalador é destinado à preparação/validação do banco; copiar arquivos por cima de uma instalação antiga não remove módulos descontinuados. [Guia de migração](../banco-de-dados/MIGRACAO_MARIADB.md) · [Resultados da validação](../desenvolvimento/VALIDACAO-FINAL.md)
 
 Este é o guia atual para **MariaDB 10.4.32**, PHP >=8.1 e Apache 2.4 do XAMPP. A documentação anterior que exige somente MySQL registra etapas anteriores. Não é necessário instalar MySQL separado para esta edição. Outras versões MariaDB são rejeitadas até passarem pela suíte; a verificação não foi simplesmente removida.
 

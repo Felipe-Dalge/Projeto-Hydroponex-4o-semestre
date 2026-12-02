@@ -17,6 +17,8 @@ O fluxo de atualização não cria endpoints administrativos nem altera APIs CRU
 
 Os arquivos antigos são preservados no backup. A substituição usa uma pasta preparada e duas movimentações, mantendo a anterior em pasta privada. Não há atomicidade conjunta entre filesystem e MariaDB. DDL pode confirmar implicitamente: o diário é gravado antes de cada migração e bloqueia repetição se houver interrupção.
 
+Na consolidação de 02/12/2026, Same-PublicFiles passou a verificar também arquivos extras no destino. Isso evita declarar uma instalação atual quando ela conserva módulos antigos. A detecção não apaga nada: ela aciona o fluxo existente de backup e publicação por árvore nova. tests/publicacao.ps1 testa a função real isoladamente, inclusive o caso de index idêntico com subpasta obsoleta; configurações locais continuam excluídas. [Registro e resultados](CONSOLIDACAO_MAIN.md).
+
 ## Resultados executados em 25/11/2026
 
 Ambiente: Windows, Windows PowerShell 5.1, PHP 8.2.12, MariaDB 10.4.32 e Apache 2.4.58 do XAMPP. Servidores e dados foram isolados em pastas temporárias, com MariaDB nas portas 13329/13330 e Apache em 18944. Não foram atualizados banco ou Apache globais do usuário.

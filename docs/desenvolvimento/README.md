@@ -61,3 +61,5 @@ PDF: PHP tests/relatorios_pdf.php, com dom/mbstring/GD e Composer; integração:
 Interface de relatórios: node tests/relatorios_transport.cjs; navegador controlado: node tests/relatorios_ui.cjs; E2E real: node tests/relatorios_e2e.cjs. [Pré-requisitos, variáveis e resultados](../apis/RELATORIOS_INTERFACE.md).
 
 Auditoria de recursos/autorização com banco exclusivo vazio: PHP tests/relatorios_auditoria.php --executar. Volume do renderizador: PHP tests/relatorios_pdf.php --carga (Composer/GD necessários). [Correções, todos os resultados, ambiente e limitações](AUDITORIA_RELATORIOS.md).
+
+Publicação e referências: powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/publicacao.ps1; python tests/estrutura.py. Não alteram banco ou instalação. O teste de publicação extrai a função real por AST sem executar o atualizador completo. [Consolidação e validações atuais](CONSOLIDACAO_MAIN.md). Para escolher o navegador da suíte controlada de relatórios, utilize HYDROPONEX_TEST_BROWSER (padrão msedge).

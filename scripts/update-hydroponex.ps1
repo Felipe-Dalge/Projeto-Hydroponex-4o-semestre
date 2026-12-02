@@ -93,6 +93,13 @@ function Same-PublicFiles([string]$Source,[string]$Target) {
             if(!([IO.File]::ReadAllText($installed).Contains([IO.File]::ReadAllText($file.FullName).Trim()))){return $false}
         } elseif((Get-FileHash -LiteralPath $file.FullName).Hash -ne (Get-FileHash -LiteralPath $installed).Hash){return $false}
     }
+    # Também detecta arquivos obsoletos: copiar só os arquivos novos por cima
+    # não retira módulos descontinuados. A publicação completa faz backup antes.
+    foreach($file in Get-ChildItem -LiteralPath $Target -Recurse -File -Force) {
+        if($file.Name -like '*.local.*' -or $file.Name -like '.env*'){continue}
+        $relative=$file.FullName.Substring($Target.Length).TrimStart('\','/')
+        if(!(Test-Path -LiteralPath (Join-Path $Source $relative) -PathType Leaf)){return $false}
+    }
     return $true
 }
 function Client-Option([string]$Value) {
