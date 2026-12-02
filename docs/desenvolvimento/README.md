@@ -51,3 +51,15 @@ Para verificar o transporte seguro em loopback, execute `python tests/smtp.py --
 ## Atualizador XAMPP
 
 [Arquitetura, testes executados e reprodução](ATUALIZADOR.md) · [Uso e recuperação](../instalacao/ATUALIZACAO_XAMPP.md). A suíte tests/atualizador.py cria somente bancos aleatórios próprios; a cadeia legada pode ser verificada fornecendo o esquema MariaDB 1.3.0 original.
+
+## Relatórios
+
+Unitários: C:/xampp/php/php.exe tests/relatorios_unit.php. Integração: python tests/relatorios.py --executar --php C:/xampp/php/php.exe, em base exclusiva sem usuários, schema 1.7.0 e nome _test/_tests. Configure as mesmas variáveis PDO/chave de autenticação do ambiente de testes. [Resultados e limites](RELATORIOS.md) · [Contrato](../apis/RELATORIOS.md)
+
+PDF: PHP tests/relatorios_pdf.php, com dom/mbstring/GD e Composer; integração: python tests/relatorios.py --executar --pdf --php C:/xampp/php/php.exe. [Detalhes e resultados](../apis/RELATORIOS_PDF.md).
+
+Interface de relatórios: node tests/relatorios_transport.cjs; navegador controlado: node tests/relatorios_ui.cjs; E2E real: node tests/relatorios_e2e.cjs. [Pré-requisitos, variáveis e resultados](../apis/RELATORIOS_INTERFACE.md).
+
+Auditoria de recursos/autorização com banco exclusivo vazio: PHP tests/relatorios_auditoria.php --executar. Volume do renderizador: PHP tests/relatorios_pdf.php --carga (Composer/GD necessários). [Correções, todos os resultados, ambiente e limitações](AUDITORIA_RELATORIOS.md).
+
+Publicação e referências: powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/publicacao.ps1; python tests/estrutura.py. Não alteram banco ou instalação. O teste de publicação extrai a função real por AST sem executar o atualizador completo. [Consolidação e validações atuais](CONSOLIDACAO_MAIN.md). Para escolher o navegador da suíte controlada de relatórios, utilize HYDROPONEX_TEST_BROWSER (padrão msedge).

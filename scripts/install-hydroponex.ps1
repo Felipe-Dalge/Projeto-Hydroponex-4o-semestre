@@ -43,7 +43,7 @@ try {
     foreach($exe in @($php,$apache,$maria)){if(!(Test-Path -LiteralPath $exe)){throw "Componente do XAMPP ausente: $exe"}}
     $app=Join-Path $repo 'public';if(!(Test-Path -LiteralPath "$app/index.html")){throw 'Pasta da aplicação não encontrada no repositório.'}
     $requirements=& $php (Join-Path $PSScriptRoot 'check-environment.php')
-    if($LASTEXITCODE -ne 0 -or $requirements -ne 'OK'){throw 'Habilite PHP >=8.1, pdo_mysql, session e json no XAMPP.'}
+    if($LASTEXITCODE -ne 0 -or $requirements -ne 'OK'){throw 'Habilite PHP >=8.1, pdo_mysql, session, json, dom, mbstring e gd no XAMPP.'}
     $httpConfig=Join-Path $XamppPath 'apache/conf/httpd.conf';$original=[IO.File]::ReadAllText($httpConfig)
     $dbConfig=Join-Path $XamppPath 'mysql/bin/my.ini'
     if(!$DatabasePort){$match=[regex]::Match([IO.File]::ReadAllText($dbConfig),'(?m)^\s*port\s*=\s*(\d+)');if(!$match.Success){throw 'Porta do MariaDB não encontrada; use -DatabasePort.'};$DatabasePort=[int]$match.Groups[1].Value}

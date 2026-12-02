@@ -1,0 +1,24 @@
+@page { size: A4 portrait; margin: 18mm 15mm 19mm; }
+body { font-family: "DejaVu Sans", sans-serif; font-size: 9pt; line-height: 1.4; color: #1e293b; }
+h1 { font-size: 21pt; color: #166534; margin: 12pt 0; }
+h2 { font-size: 14pt; color: #166534; margin: 18pt 0 8pt; page-break-after: avoid; }
+h3 { font-size: 11pt; color: #15803d; margin: 12pt 0 6pt; page-break-after: avoid; }
+p { margin: 5pt 0; }
+.brand { border-bottom: 3pt solid #15803d; padding-bottom: 10pt; }
+.brand img { width: 82pt; height: 60pt; vertical-align: middle; }
+.brand strong { font-size: 23pt; color: #15803d; margin-left: 14pt; }
+.note { background: #f0fdf4; border-left: 3pt solid #15803d; padding: 8pt; }
+.warning { color: #854d0e; background: #fefce8; padding: 7pt; }
+.current { color: #075985; font-weight: bold; }
+.muted { color: #475569; font-size: 8pt; }
+.garden { page-break-before: always; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 7pt 0 12pt; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th { background: #166534; color: white; font-weight: bold; text-align: left; }
+th, td { border: .5pt solid #cbd5e1; padding: 4pt; vertical-align: top; overflow-wrap: break-word; word-wrap: break-word; }
+td { background: white; }
+.indicator td:first-child { width: 42%; font-weight: bold; }
+.details td:first-child { width: 48%; }
+.comparison { font-size: 8pt; }
+.comparison th:first-child { width: 34%; }

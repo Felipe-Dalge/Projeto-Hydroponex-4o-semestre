@@ -23,3 +23,14 @@
         #task-dialog { overflow-wrap: anywhere; }
         #task-dialog [hidden] { display: none; }
         #task-description p, #task-work-list p { white-space: pre-wrap; }
+        #view-relatorios { min-width: 0; overflow-wrap: anywhere; }
+        #view-relatorios [hidden] { display: none; }
+        #view-relatorios fieldset { min-width: 0; }
+        #view-relatorios input[type="date"], #view-relatorios select { min-width: 0; max-width: 100%; }
+        #view-relatorios .reports-choice { display: flex; gap: .75rem; align-items: flex-start; min-width: 0; min-height: 44px; padding: .75rem; border: 1px solid #cbd5e1; border-radius: .65rem; cursor: pointer; }
+        #view-relatorios .reports-choice input { margin-top: .25rem; width: 1.15rem; height: 1.15rem; flex-shrink: 0; accent-color: #15803d; }
+        #view-relatorios .reports-choice span { min-width: 0; overflow-wrap: anywhere; }
+        #view-relatorios .reports-error { color: #b91c1c; }
+        .dark #view-relatorios .reports-error { color: #fca5a5; }
+        #view-relatorios :focus-visible { outline: 3px solid #0284c7; outline-offset: 3px; }
+        #reports-preview[data-stale="true"] { border-color: #d97706; }

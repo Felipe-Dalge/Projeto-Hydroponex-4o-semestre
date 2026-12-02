@@ -55,6 +55,8 @@ Não combine SourcePath e FromGitHub. A aplicação deve estar acessível por ht
 
 As regras locais Require local e SetEnv HYDROPONEX_* do .htaccess são preservadas. Outras personalizações do código e do .htaccess ficam no backup: revise-as antes de atualizar e incorpore regras próprias à configuração Apache fora da pasta publicada. Arquivos extras da pasta pública não são republicados, para evitar arquivos obsoletos ou segredos. JSON legado permanece no backup; o atualizador não executa a migração JSON para SQL nem adivinha uma horta de destino.
 
+A comparação verifica também arquivos que existem somente na instalação antiga. Mesmo que o index já tenha sido copiado manualmente, arquivos de um módulo descontinuado provocam uma atualização completa com backup. Não basta copiar arquivos novos por cima: para retirar componentes antigos, utilize este atualizador. A configuração local é excluída dessa comparação para evitar reexecuções desnecessárias. Recarregue o navegador com Ctrl+F5 ao terminar.
+
 O transporte SMTP configurado no Apache é mantido. O autoloader definido na configuração privada tem preferência sobre o caminho antigo do clone. O teste final não envia e-mails: valide o envio para uma conta de teste após atualizar.
 
 ## Backups e recuperação

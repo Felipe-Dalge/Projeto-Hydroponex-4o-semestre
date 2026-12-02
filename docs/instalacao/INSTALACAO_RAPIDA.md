@@ -54,3 +54,7 @@ Consulte também a [instalação manual](INSTALACAO_XAMPP.md), o [guia de migra�
 ## Atualização automatizada
 
 Para uma instalação existente preparada pelo assistente XAMPP, execute **ATUALIZAR_HYDROPONEX.bat** na pasta da versão nova, fora de htdocs. O assistente compara versões e arquivos, cria backups e aplica somente migrações pendentes. Não importe o esquema de instalação nova sobre seus dados. [Uso, limites e recuperação](ATUALIZACAO_XAMPP.md)
+
+## PDFs da Central de Relatórios
+
+Habilite extension=gd no PHP do XAMPP, mantenha dom/mbstring ativas, execute composer install pelo lock e configure o autoloader fora de htdocs quando publicar somente public. Os assistentes verificam esses requisitos. [Procedimento completo](../apis/RELATORIOS_PDF.md).

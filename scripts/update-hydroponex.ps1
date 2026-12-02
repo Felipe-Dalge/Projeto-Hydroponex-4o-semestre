@@ -93,6 +93,13 @@ function Same-PublicFiles([string]$Source,[string]$Target) {
             if(!([IO.File]::ReadAllText($installed).Contains([IO.File]::ReadAllText($file.FullName).Trim()))){return $false}
         } elseif((Get-FileHash -LiteralPath $file.FullName).Hash -ne (Get-FileHash -LiteralPath $installed).Hash){return $false}
     }
+    # Também detecta arquivos obsoletos: copiar só os arquivos novos por cima
+    # não retira módulos descontinuados. A publicação completa faz backup antes.
+    foreach($file in Get-ChildItem -LiteralPath $Target -Recurse -File -Force) {
+        if($file.Name -like '*.local.*' -or $file.Name -like '.env*'){continue}
+        $relative=$file.FullName.Substring($Target.Length).TrimStart('\','/')
+        if(!(Test-Path -LiteralPath (Join-Path $Source $relative) -PathType Leaf)){return $false}
+    }
     return $true
 }
 function Client-Option([string]$Value) {
@@ -135,6 +142,8 @@ try {
     $php=Join-Path $XamppPath 'php/php.exe'
     $dump=Join-Path $XamppPath 'mysql/bin/mysqldump.exe'
     foreach($exe in @($php,$dump)){if(!(Test-Path -LiteralPath $exe)){throw 'PHP ou ferramenta de backup do XAMPP não encontrada.'}}
+    $requirements=& $php (Join-Path $PSScriptRoot 'check-environment.php')
+    if($LASTEXITCODE -ne 0 -or $requirements -ne 'OK'){throw 'Habilite PHP >=8.1 e extensões pdo_mysql, session, json, dom, mbstring e gd antes de atualizar.'}
     if(!$ApplicationPath){$ApplicationPath=Join-Path $XamppPath 'htdocs/hydroponex'}
     if(!$ConfigurationPath){$ConfigurationPath=Join-Path $XamppPath 'hydroponex-private/config.local.json'}
     $app=(Resolve-Path -LiteralPath $ApplicationPath).Path.TrimEnd('\')
