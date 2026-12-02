@@ -45,6 +45,8 @@ O frontend chama as APIs PHP por caminhos relativos em `php/api/`. O backend val
 
 ## Pré-requisitos
 
+Para Linux Mint x86_64 com XAMPP, há novos pontos de entrada Bash e um [guia específico](docs/instalacao/INSTALACAO_XAMPP_LINUX.md). A execução completa em Linux ainda depende da homologação descrita nesse guia; os requisitos abaixo continuam referentes à instalação Windows já validada.
+
 - Windows com XAMPP e permissão de escrita na pasta de instalação.
 - PHP 8.1+ com `pdo_mysql`, `session` e `json`. As verificações foram realizadas com PHP 8.2.12.
 - Apache com suporte a `.htaccess` e `mod_rewrite`, e MariaDB **10.4.32** para o instalador.
@@ -64,6 +66,21 @@ Para atualizar uma instalação existente, extraia a versão nova fora de `htdoc
 Os convites exigem `composer install --no-dev` na raiz do clone e configuração SMTP. Na publicação pelo instalador, a variável `HYDROPONEX_MAIL_AUTOLOAD` aponta para o autoloader fora da pasta pública. [SMTP e Mailpit](docs/instalacao/CONVITES_SMTP.md)
 
 No procedimento manual, copie **o conteúdo de `public/`** para `C:/xampp/htdocs/hydroponex/`, incluindo os arquivos `.htaccess`. Em banco vazio, importe o esquema MariaDB e configure a conta da aplicação e a chave de autenticação no ambiente do PHP. Use `.env.example` como referência para os nomes das variáveis. [Instalação manual](docs/instalacao/INSTALACAO_XAMPP.md)
+
+### Linux Mint e XAMPP
+
+Na cópia atualizada do projeto, fora de htdocs:
+
+```bash
+chmod +x INSTALAR_HYDROPONEX.sh ATUALIZAR_HYDROPONEX.sh DIAGNOSTICAR_HYDROPONEX.sh
+./INSTALAR_HYDROPONEX.sh
+# Nas próximas versões:
+./ATUALIZAR_HYDROPONEX.sh
+# Diagnóstico sem iniciar serviços ou alterar o banco:
+./DIAGNOSTICAR_HYDROPONEX.sh
+```
+
+O padrão é `/opt/lampp`, publicando somente `public/` e mantendo configuração, dependências e backups fora de htdocs. Os scripts usam o PHP/MariaDB do XAMPP, pedem sudo nas operações administrativas, preservam dados/chaves e verificam PDF pelo Apache. A restrição de banco continua MariaDB 10.4.32; outras versões não foram homologadas. [Instalação, portas, SMTP e recuperação](docs/instalacao/INSTALACAO_XAMPP_LINUX.md) · [Testes executados e limitações](docs/desenvolvimento/INSTALADOR_LINUX.md)
 
 ## Banco de dados
 

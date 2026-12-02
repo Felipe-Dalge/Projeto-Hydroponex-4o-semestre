@@ -3,6 +3,13 @@ declare(strict_types=1);
 
 use PHPMailer\PHPMailer\PHPMailer;
 
+/** Configuração privada opcional; mantém as variáveis Apache já usadas no Windows. */
+function mail_setting(string $key): string|false
+{
+    $private=function_exists('hydroponex_setting')?hydroponex_setting($key):false;
+    return $private===false?getenv($key):$private;
+}
+
 /** A configuração do transporte vem do processo PHP/Apache. */
 function send_team_invitation_mail(string $recipient, string $token): bool
 {
@@ -14,14 +21,14 @@ function send_team_invitation_mail(string $recipient, string $token): bool
         if (!$path || !$public || strncasecmp($path, $public . DIRECTORY_SEPARATOR, strlen($public) + 1) === 0) {
             throw new RuntimeException('Autoloader indisponível.');
         }
-        $host = (string)getenv('HYDROPONEX_SMTP_HOST');
-        $port = filter_var(getenv('HYDROPONEX_SMTP_PORT'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 65535]]);
-        $security = (string)getenv('HYDROPONEX_SMTP_SECURITY');
-        $username = (string)getenv('HYDROPONEX_SMTP_USER');
-        $password = (string)getenv('HYDROPONEX_SMTP_PASSWORD');
-        $from = (string)getenv('HYDROPONEX_SMTP_FROM');
-        $name = getenv('HYDROPONEX_SMTP_FROM_NAME') ?: 'Hydroponex';
-        $url = (string)getenv('HYDROPONEX_PUBLIC_URL');
+        $host = (string)mail_setting('HYDROPONEX_SMTP_HOST');
+        $port = filter_var(mail_setting('HYDROPONEX_SMTP_PORT'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 65535]]);
+        $security = (string)mail_setting('HYDROPONEX_SMTP_SECURITY');
+        $username = (string)mail_setting('HYDROPONEX_SMTP_USER');
+        $password = (string)mail_setting('HYDROPONEX_SMTP_PASSWORD');
+        $from = (string)mail_setting('HYDROPONEX_SMTP_FROM');
+        $name = mail_setting('HYDROPONEX_SMTP_FROM_NAME') ?: 'Hydroponex';
+        $url = (string)mail_setting('HYDROPONEX_PUBLIC_URL');
         $base = parse_url($url);
         $loopback = ['localhost', '127.0.0.1', '[::1]'];
         $secureUrl = ($base['scheme'] ?? '') === 'https'

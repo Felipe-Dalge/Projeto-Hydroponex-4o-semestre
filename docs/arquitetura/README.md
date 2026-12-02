@@ -36,3 +36,5 @@ Contratos por módulo:
 A Central de Relatórios usa um serviço de leitura em snapshot com consultas agregadas parametrizadas e um contrato independente de apresentação. A API exige sessão, capacidade administrativa e autorização em cada horta. [Relatórios](../apis/RELATORIOS.md)
 
 O PDF é enviado por endpoint autenticado; seus templates ficam em public/php/templates, bloqueados para acesso direto. A publicação contém somente a aplicação atual em public. O atualizador detecta também arquivos obsoletos na instalação, preserva-os no backup privado e publica uma árvore nova, mantendo configurações privadas e dados do banco. [Consolidação da main](../desenvolvimento/CONSOLIDACAO_MAIN.md).
+
+A preparação Linux usa Bash para detectar XAMPP/processos e PHP CLI para configuração/cópia/backup, reutilizando install-database.php, update-database.php e o validador SQL existentes. Não acrescenta endpoints permanentes de administração nem altera o esquema. O serviço SMTP também reconhece campos privados, preservando o fallback de ambiente usado no Windows. [Instalador Linux e limites de validação](../desenvolvimento/INSTALADOR_LINUX.md).

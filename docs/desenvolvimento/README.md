@@ -63,3 +63,9 @@ Interface de relatórios: node tests/relatorios_transport.cjs; navegador control
 Auditoria de recursos/autorização com banco exclusivo vazio: PHP tests/relatorios_auditoria.php --executar. Volume do renderizador: PHP tests/relatorios_pdf.php --carga (Composer/GD necessários). [Correções, todos os resultados, ambiente e limitações](AUDITORIA_RELATORIOS.md).
 
 Publicação e referências: powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/publicacao.ps1; python tests/estrutura.py. Não alteram banco ou instalação. O teste de publicação extrai a função real por AST sem executar o atualizador completo. [Consolidação e validações atuais](CONSOLIDACAO_MAIN.md). Para escolher o navegador da suíte controlada de relatórios, utilize HYDROPONEX_TEST_BROWSER (padrão msedge).
+
+## Instalador Linux
+
+`python tests/linux_installer.py --bash /bin/bash` verifica sintaxe/LF, entradas e funções Bash com fixtures. `PHP tests/linux_runtime.php` testa políticas PHP de publicação, configuração e prova HTTP sem acessar banco real. Em Windows, informe o Git Bash no primeiro comando; isso **não comprova instalação Linux**. Casos POSIX/ShellCheck ausentes são relatados como não executados. [Arquitetura, resultados e homologação pendente](INSTALADOR_LINUX.md) · [Instalação Linux Mint](../instalacao/INSTALACAO_XAMPP_LINUX.md).
+
+`python tests/linux_http.py --php /opt/lampp/bin/php` verifica a página inicial, autenticação obrigatória e bloqueios de arquivos internos no roteador real, usando um servidor PHP descartável. Não testa o Apache Linux.

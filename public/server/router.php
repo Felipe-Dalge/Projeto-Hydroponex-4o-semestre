@@ -4,7 +4,7 @@
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
 $path = str_replace('\\', '/', $path);
 $projectRoot = dirname(__DIR__);
-if (preg_match('#(^|/)[.]|^/(database|server|backups|dist)(/|$)|[.](sql|zip|bak|log|ini|conf|md|py)([.]|$)|[~]$#i', $path)) {
+if (preg_match('#(^|/)[.]|^/(database|server|backups|dist)(/|$)|[.](sql|zip|bak|log|ini|conf|md|py|sh)([.]|$)|[~]$#i', $path)) {
     http_response_code(404); exit('Not Found');
 }
 

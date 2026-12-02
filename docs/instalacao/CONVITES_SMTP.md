@@ -42,4 +42,6 @@ O teste `python tests/integracao.py --executar --php C:/xampp/php/php.exe` cobre
 
 ## Dependências após atualizar
 
-O atualizador guarda PHPMailer em uma pasta privada da atualização e salva HYDROPONEX_MAIL_AUTOLOAD na configuração privada. Esse caminho tem preferência sobre o caminho do clone definido no ambiente. As demais variáveis de transporte SMTP continuam no Apache. Não exclua a pasta privada de dependências ativa. [Atualizador](ATUALIZACAO_XAMPP.md)
+O atualizador guarda PHPMailer em uma pasta privada da atualização e salva HYDROPONEX_MAIL_AUTOLOAD na configuração privada. Esse caminho tem preferência sobre o caminho do clone definido no ambiente. As variáveis de transporte SMTP podem continuar no Apache. O serviço também aceita esses campos como strings no JSON privado; quando ausentes, mantém o fallback do ambiente. Não exclua a pasta privada de dependências ativa. [Atualizador](ATUALIZACAO_XAMPP.md)
+
+No Linux, `--smtp-config-file` importa explicitamente um JSON 0600 fora de public/htdocs para a configuração privada, sem passar senhas como argumentos. O fluxo preserva SMTP nas atualizações sem essa opção. [Guia Linux](INSTALACAO_XAMPP_LINUX.md#7-smtp-e-pdf).

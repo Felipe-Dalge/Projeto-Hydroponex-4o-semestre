@@ -5,7 +5,7 @@ Options -Indexes
         Header always set Cache-Control "no-store"
     </Files>
 </IfModule>
-<FilesMatch "(^[.]|[.](env|sql|zip|bak|log|ini|conf|md|py|ps1|bat)$|[~]$)">
+<FilesMatch "(^[.]|[.](env|sql|zip|bak|log|ini|conf|md|py|ps1|bat|sh)$|[~]$)">
     Require all denied
 </FilesMatch>
 <IfModule mod_rewrite.c>
