@@ -20,7 +20,7 @@ function renderOperationalNavigation() {
         button.classList.toggle('hidden', administrativeWorkspace());
         button.classList.toggle('flex', !administrativeWorkspace());
     }
-    for (const button of document.querySelectorAll('[data-task-admin-nav]')) {
+    for (const button of document.querySelectorAll('[data-task-admin-nav], [data-reports-nav]')) {
         button.classList.toggle('hidden', !administrativeWorkspace());
         button.classList.toggle('flex', administrativeWorkspace());
     }

@@ -18,6 +18,7 @@ A área é gravada na sessão e pode ser alterada sem novo login quando ambas es
 | Excluir horta quando os vínculos permitirem | Sim | — | — | — |
 | Emitir e revogar convites, alterar papéis e revogar acessos | Sim | — | — | — |
 | Atribuir tarefas e atualizar tarefas da horta | Sim | Sim | — | — |
+| Emitir relatórios da horta | Sim | Sim | — | — |
 | Consultar e atualizar tarefas atribuídas à própria conta | Sim | Sim | Sim | — |
 | Registrar observações e intervenções | Sim | Sim | Sim | — |
 | Aprovar tarefa em verificação, corrigir, reabrir ou cancelar com justificativa | Sim | Sim | — | — |
@@ -63,3 +64,5 @@ As rotas de horta retornam `404` para quem não tem vínculo e `403` para quem t
 A atualização exige o schema 1.7.0. Em uma base 1.6.0, aplique a migração 008 antes de publicar esta versão. [Guia de migração](../banco-de-dados/MIGRACAO_MARIADB.md)
 
 Para verificar os fluxos em uma base descartável, execute `python tests/colaboracao.py --executar --php C:/xampp/php/php.exe`. [Configuração dos testes](../desenvolvimento/README.md)
+
+A emissão de relatórios exige relatorios.emitir em cada horta selecionada e capacidade administrativa no backend. Perfil administrador não substitui o vínculo individual. [Contrato e interpretação dos dados](RELATORIOS.md)

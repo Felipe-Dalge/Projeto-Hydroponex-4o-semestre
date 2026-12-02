@@ -12,5 +12,5 @@ Options -Indexes
 RewriteEngine On
 RewriteRule (^|/)\. - [F,L]
 RewriteRule ^(database|scripts|server|backups|dist)(/|$) - [F,L,NC]
-RewriteRule ^php/(storage|config|services)(/|$) - [F,L,NC]
+RewriteRule ^php/(storage|config|services|templates)(/|$) - [F,L,NC]
 </IfModule>

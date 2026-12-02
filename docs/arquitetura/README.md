@@ -31,3 +31,5 @@ Contratos por módulo:
 - [Painel operacional](../apis/OPERACIONAL.md)
 - [Tarefas e intervenções](../apis/TAREFAS.md)
 - [Validação integrada](../desenvolvimento/VALIDACAO-FINAL.md)
+
+A Central de Relatórios usa um serviço de leitura em snapshot com consultas agregadas parametrizadas e um contrato independente de apresentação. A API exige sessão, capacidade administrativa e autorização em cada horta. [Relatórios](../apis/RELATORIOS.md)

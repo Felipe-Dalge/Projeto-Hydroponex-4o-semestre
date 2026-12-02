@@ -18,6 +18,7 @@ const HORTA_PERMISSIONS = [
     'monitoramento.registrar' => HORTA_ADMIN_ROLES,
     'nutrientes.gerenciar' => HORTA_ADMIN_ROLES,
     'tarefas.gerenciar' => HORTA_ADMIN_ROLES,
+    'relatorios.emitir' => HORTA_ADMIN_ROLES,
     'tarefas.proprias' => HORTA_OPERATIONAL_ROLES,
     'registros.consultar' => HORTA_ROLES,
     'registros.criar' => HORTA_OPERATIONAL_ROLES,

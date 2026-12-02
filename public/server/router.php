@@ -9,14 +9,14 @@ if (preg_match('#(^|/)[.]|^/(database|server|backups|dist)(/|$)|[.](sql|zip|bak|
 }
 
 // Bloqueio também pelo caminho resolvido abaixo, inclusive ../ e URL codificada.
-if (preg_match('~^/php/(storage|config|services)(/|$)~i', $path)) {
+if (preg_match('~^/php/(storage|config|services|templates)(/|$)~i', $path)) {
     http_response_code(404);
     exit('Not Found');
 }
 
 $file = realpath($projectRoot . $path);
 $root = realpath($projectRoot);
-foreach (['storage','config','services'] as $private) {
+foreach (['storage','config','services','templates'] as $private) {
     $privateRoot = realpath($projectRoot . '/php/' . $private);
     if ($file !== false && $privateRoot !== false && (strcasecmp($file, $privateRoot) === 0 || strncasecmp($file, $privateRoot . DIRECTORY_SEPARATOR, strlen($privateRoot) + 1) === 0)) {
         http_response_code(404); exit('Not Found');

@@ -118,3 +118,7 @@ Python >=3.10 para as suítes HTTP. Elas iniciam PHP temporário e removem suas 
 ## Atualização automatizada
 
 Para uma instalação existente preparada pelo assistente XAMPP, execute **ATUALIZAR_HYDROPONEX.bat** na pasta da versão nova, fora de htdocs. O assistente compara versões e arquivos, cria backups e aplica somente migrações pendentes. Não importe o esquema de instalação nova sobre seus dados. [Uso, limites e recuperação](ATUALIZACAO_XAMPP.md)
+
+## Dependências PDF
+
+A geração usa Dompdf instalado pelo Composer. Ative GD no php.ini, reinicie Apache e mantenha vendor fora da pasta pública. Configure HYDROPONEX_PDF_AUTOLOAD na configuração privada ou ambiente Apache, ou reutilize o autoloader privado do atualizador. [Instalação e testes](../apis/RELATORIOS_PDF.md).

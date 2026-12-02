@@ -98,18 +98,30 @@
             csrfToken = data.csrfToken;
         }
 
-        async function backendRequest(path, method = 'GET', body = null) {
+        async function backendRequest(path, method = 'GET', body = null, responseType = 'json', signal = undefined) {
             if (method !== 'GET' && !csrfToken) await refreshCsrf();
             const requestUser = currentUser?.id;
             const requestToken = csrfToken;
             const sessionCurrent = () => currentUser?.id === requestUser && csrfToken === requestToken;
             const options = { method, credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } };
+            if (signal) options.signal = signal;
+            if (responseType === 'pdf') options.headers.Accept = 'application/pdf, application/json';
             if (method !== 'GET') {
                 options.headers['Content-Type'] = 'application/json';
                 options.headers['X-CSRF-Token'] = csrfToken;
                 options.body = JSON.stringify(body ?? {});
             }
             const response = await fetch(path, options);
+            if (responseType === 'pdf' && response.ok && response.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() === 'application/pdf') {
+                const blob = await response.blob();
+                const signature = new TextDecoder().decode(await blob.slice(0, 5).arrayBuffer());
+                const trailer = new TextDecoder().decode(await blob.slice(-1024).arrayBuffer());
+                if (signature !== '%PDF-' || !trailer.includes('%%EOF')) throw new Error('O servidor não retornou um documento PDF válido.');
+                const disposition = response.headers.get('Content-Disposition') || '';
+                const candidate = /filename="([^"]+)"/i.exec(disposition)?.[1] || '';
+                const filename = /^hydroponex_relatorio_\d{4}-\d{2}-\d{2}_\d{4}-\d{2}-\d{2}\.pdf$/.test(candidate) ? candidate : 'hydroponex_relatorio.pdf';
+                return { blob, filename };
+            }
             let data;
             try { data = await response.json(); }
             catch (_) { throw new Error('O servidor retornou uma resposta inválida.'); }
@@ -127,6 +139,7 @@
                 throw error;
             }
             if (sessionCurrent() && data.csrfToken) csrfToken = data.csrfToken;
+            if (responseType === 'pdf') throw new Error('O servidor retornou JSON em vez do PDF. Nenhum arquivo foi baixado.');
             return data;
         }
 
@@ -223,7 +236,7 @@
         function navigateTo(pageId) {
             const publicPages = ['landing', 'login', 'cadastro', 'recuperar-senha'];
             if (!currentUser && !publicPages.includes(pageId)) pageId = 'login';
-            if (currentUser && !administrativeWorkspace() && ['dashboard','hortas','plantas','infraestrutura','monitoramento','consumo','equipe','tarefas'].includes(pageId)) {
+            if (currentUser && !administrativeWorkspace() && ['dashboard','hortas','plantas','infraestrutura','monitoramento','consumo','equipe','tarefas','relatorios'].includes(pageId)) {
                 operationalMode = pageId === 'hortas' ? 'hortas' : (pageId === 'plantas' ? 'problemas' : 'inicio');
                 pageId = 'operacao';
             }
@@ -241,7 +254,7 @@
             }
 
             const isPublicPage = ['landing', 'login', 'cadastro', 'recuperar-senha'].includes(pageId);
-            document.getElementById('horta-context').classList.toggle('hidden', isPublicPage || ['perfil','configuracoes'].includes(pageId));
+            document.getElementById('horta-context').classList.toggle('hidden', isPublicPage || ['perfil','configuracoes','relatorios'].includes(pageId));
             document.getElementById('horta-selection-controls').style.display = pageId === 'operacao' ? 'none' : '';
             document.getElementById('horta-context-feedback').hidden = pageId === 'operacao';
             const appSidebar = document.getElementById('app-sidebar');
@@ -268,7 +281,10 @@
             if (pageId !== 'equipe') clearTeam();
             if (pageId !== 'operacao') clearOperational();
             if (pageId !== 'tarefas') clearManagedTasks();
-            if (pageId === 'tarefas') {
+            if (pageId !== 'relatorios') suspendReports();
+            if (pageId === 'relatorios') {
+                loadReports();
+            } else if (pageId === 'tarefas') {
                 loadTasks();
             } else if (pageId === 'operacao') {
                 loadOperational();
@@ -320,6 +336,7 @@
 
         function clearAuthentication() {
             currentUser = null; plantas = []; csrfToken = '';
+            resetReports();
             clearGardens();
             clearInterval(simulatorInterval);
             [chartConsumoDash, chartStatusDash, chartConsumoComp].forEach(chart => chart?.destroy());

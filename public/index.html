@@ -70,6 +70,7 @@
                     <button onclick="navigateTo('hortas')" data-page="hortas" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50"><i data-lucide="leaf" class="w-5 h-5"></i> Minhas Hortas</button>
                     <button onclick="navigateTo('colaboracao')" data-page="colaboracao" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50"><i data-lucide="users" class="w-5 h-5"></i> Trabalho na horta</button>
                     <button onclick="navigateTo('tarefas')" data-task-admin-nav class="nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">Tarefas</button>
+                    <button type="button" onclick="navigateTo('relatorios')" data-page="relatorios" data-reports-nav class="nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">Central de Relatórios</button>
                     <button onclick="navigateTo('equipe')" data-page="equipe" data-team-nav class="nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50"><i data-lucide="users-round" class="w-5 h-5"></i> Equipe</button>
                     <button onclick="navigateTo('plantas')" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-page="plantas">
                         <i data-lucide="sprout" class="w-5 h-5"></i>  Plantas
@@ -117,6 +118,7 @@
                         <button onclick="navigateTo('hortas'); closeMobileMenu();" class="nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300">🌿 Minhas Hortas</button>
                         <button onclick="navigateTo('colaboracao'); closeMobileMenu();" class="nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300">Trabalho na horta</button>
                         <button onclick="navigateTo('tarefas'); closeMobileMenu();" data-task-admin-nav class="nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300">Tarefas</button>
+                        <button type="button" onclick="navigateTo('relatorios')" data-page="relatorios" data-reports-nav class="nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">Central de Relatórios</button>
                         <button onclick="navigateTo('equipe'); closeMobileMenu();" data-team-nav class="nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300">Equipe</button>
                         <button onclick="navigateTo('plantas'); closeMobileMenu();" class="nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">🌱 Plantas</button>
                         <button onclick="navigateTo('monitoramento'); closeMobileMenu();" class="nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">📊 Monitoramento</button>
@@ -504,6 +506,69 @@
 
             <!-- 6. PLANTAS (GESTÃO DE CADASTRO) -->
 
+            <section id="view-relatorios" class="view-page hidden p-4 sm:p-6 max-w-7xl mx-auto space-y-6" aria-labelledby="reports-title">
+                <header>
+                    <h1 id="reports-title" class="text-2xl font-bold">Central de Relatórios</h1>
+                    <p class="text-slate-600 dark:text-slate-300">Gere relatórios personalizados sobre o desempenho, as condições e as atividades de suas hortas.</p>
+                </header>
+                <div class="flex flex-wrap gap-3 items-center">
+                    <button type="button" id="reports-reload" class="op-button rounded-xl border border-slate-300 dark:border-slate-600">Atualizar hortas autorizadas</button>
+                    <p id="reports-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+                </div>
+                <form id="reports-form" novalidate aria-describedby="reports-validation">
+                    <fieldset id="reports-filters" class="space-y-6">
+                        <legend class="sr-only">Filtros do relatório</legend>
+                        <section class="op-card space-y-3" aria-labelledby="reports-period-title">
+                            <h2 id="reports-period-title" class="text-lg font-bold">Período</h2>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div><label for="reports-preset" class="block font-medium">Atalho do período</label><select id="reports-preset" class="op-input w-full">
+                                    <option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option>
+                                    <option value="month">Mês atual</option><option value="previous">Mês anterior</option><option value="custom">Período personalizado</option>
+                                </select></div>
+                                <div><label for="reports-start" class="block font-medium">Data inicial</label><input id="reports-start" type="date" required class="op-input w-full"></div>
+                                <div><label for="reports-end" class="block font-medium">Data final</label><input id="reports-end" type="date" required class="op-input w-full"></div>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Os atalhos usam a data local do seu dispositivo. As datas escolhidas delimitam dias em UTC no relatório, conforme o contrato do sistema.</p>
+                        </section>
+                        <section class="op-card space-y-3" aria-labelledby="reports-gardens-title">
+                            <h2 id="reports-gardens-title" class="text-lg font-bold">Hortas autorizadas</h2>
+                            <div class="flex flex-wrap gap-3 items-end">
+                                <div class="flex-1 min-w-0"><label for="reports-search" class="block font-medium">Pesquisar horta pelo nome</label><input id="reports-search" type="search" autocomplete="off" class="op-input w-full"></div>
+                                <button id="reports-all-gardens" type="button" class="op-button rounded-xl border border-slate-300 dark:border-slate-600">Selecionar todas</button>
+                                <button id="reports-no-gardens" type="button" class="op-button rounded-xl border border-slate-300 dark:border-slate-600">Desmarcar todas</button>
+                            </div>
+                            <p id="reports-selected-count" role="status" aria-live="polite">0 hortas selecionadas</p>
+                            <p id="reports-no-results" class="text-sm text-slate-600 dark:text-slate-300" hidden>Nenhuma horta corresponde à pesquisa.</p>
+                            <div id="reports-gardens" class="grid sm:grid-cols-2 gap-3"></div>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">A seleção é mantida durante a pesquisa. Selecionar todas inclui também as hortas que não aparecem no filtro de nome.</p>
+                        </section>
+                        <section class="op-card space-y-3" aria-labelledby="reports-content-title">
+                            <h2 id="reports-content-title" class="text-lg font-bold">Conteúdo do relatório</h2>
+                            <div class="flex flex-wrap gap-3">
+                                <button id="reports-all-categories" type="button" class="op-button rounded-xl border border-slate-300 dark:border-slate-600">Selecionar todas as categorias</button>
+                                <button id="reports-no-categories" type="button" class="op-button rounded-xl border border-slate-300 dark:border-slate-600">Desmarcar todas as categorias</button>
+                            </div>
+                            <div id="reports-categories" class="grid sm:grid-cols-2 gap-3"></div>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Históricos não registrados pelo sistema serão identificados como indisponíveis. Plantas em alerta e infraestrutura representam o estado atual.</p>
+                        </section>
+                    </fieldset>
+                    <p id="reports-limits" class="my-3 text-sm text-slate-600 dark:text-slate-300"></p>
+                    <p id="reports-validation" class="my-3 text-sm text-amber-800 dark:text-amber-200" role="status" aria-live="polite"></p>
+                    <div class="flex flex-wrap gap-3">
+                        <button id="reports-preview-button" type="submit" class="op-button rounded-xl border border-hydro-700 text-hydro-800 dark:text-hydro-200" disabled>Atualizar prévia</button>
+                        <button id="reports-pdf-button" type="button" class="op-button rounded-xl bg-hydro-700 text-white font-bold" disabled>Gerar relatório PDF</button>
+                    </div>
+                    <p id="reports-generation-status" class="mt-3" role="status" aria-live="polite" aria-atomic="true"></p>
+                </form>
+                <section id="reports-preview" class="op-card space-y-4" aria-labelledby="reports-preview-title">
+                    <h2 id="reports-preview-title" class="text-lg font-bold">Pré-visualização resumida</h2>
+                    <p id="reports-preview-state" role="status" aria-live="polite">Selecione os filtros e atualize a prévia para consultar os indicadores.</p>
+                    <p id="reports-preview-period" class="text-sm text-slate-600 dark:text-slate-300"></p>
+                    <div id="reports-summary" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+                    <div id="reports-individual" class="space-y-4"></div>
+                    <ul id="reports-notes" class="space-y-2 text-sm text-slate-600 dark:text-slate-300"></ul>
+                </section>
+            </section>
             <section id="view-tarefas" class="view-page hidden p-4 sm:p-6 max-w-7xl mx-auto space-y-5">
                 <div class="flex flex-wrap justify-between gap-3 items-center"><h1 class="text-2xl font-bold">Tarefas</h1><button type="button" onclick="loadTasks()" class="op-button text-hydro-700 dark:text-hydro-300">Atualizar</button></div>
                 <p id="tasks-feedback" role="status" aria-live="polite"></p>
@@ -947,5 +1012,6 @@
     <script src="assets/js/equipe.js"></script>
     <script src="assets/js/operacional.js"></script>
     <script src="assets/js/tarefas.js"></script>
+    <script src="assets/js/relatorios.js"></script>
 </body>
 </html>

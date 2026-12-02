@@ -76,6 +76,12 @@ O MariaDB armazena contas, permissões, plantas, infraestrutura e histórico de 
 - [Modelo de dados e diagrama entidade-relacionamento](docs/banco-de-dados/diagrama.md).
 - [Instalação, seeds e scripts legados](docs/banco-de-dados/README.md).
 
+## Central de Relatórios
+
+A Central no menu administrativo permite selecionar hortas autorizadas, período e categorias, consultar a prévia e baixar o PDF. A interface mantém a distinção entre histórico, estado atual e dados indisponíveis. Não exige nova migração. [Uso e testes da interface](docs/apis/RELATORIOS_INTERFACE.md). [Contrato, fontes e limites](docs/apis/RELATORIOS.md) · [Testes executados](docs/desenvolvimento/RELATORIOS.md)
+
+[Auditoria técnica e de segurança](docs/desenvolvimento/AUDITORIA_RELATORIOS.md): correções, limites de processamento configuráveis, testes de autorização e resultados das regressões.
+
 ## Capturas de tela
 
 Espaço reservado para capturas da interface em execução, incluindo o dashboard, a gestão de hortas e o histórico de monitoramento.
@@ -105,3 +111,5 @@ O sistema está em estágio acadêmico, com os módulos descritos disponíveis p
 ## Licença
 
 O repositório ainda não possui uma licença definida. A escolha cabe aos responsáveis pelo projeto.
+
+O download PDF da Central de Relatórios usa Dompdf via Composer e exige dom, mbstring e GD. A interface está disponível na Área administrativa. [Instalação, endpoint e testes do PDF](docs/apis/RELATORIOS_PDF.md).
