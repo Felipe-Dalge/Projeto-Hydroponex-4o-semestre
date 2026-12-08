@@ -6,8 +6,6 @@ auth_api(['PATCH'], function (): void {
     $user = require_authenticated_user();
     require_csrf();
     $data = auth_body(['area']);
-    $profile = auth_public_user($user);
-    $profile['area'] = auth_choose_area($profile['areas'], $data['area'] ?? null);
-    $_SESSION['area'] = $profile['area'];
+    $profile = auth_activate_area($user, $data['area'] ?? null);
     send_json(['success' => true, 'data' => $profile]);
 });

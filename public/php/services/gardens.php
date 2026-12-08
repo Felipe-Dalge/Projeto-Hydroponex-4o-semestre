@@ -14,15 +14,15 @@ function garden_lock_user(PDO $pdo): array
     $s=$pdo->prepare('SELECT id_usuario,email,perfil_entrada,ativo,excluido_em,auth_versao FROM usuario WHERE id_usuario=? FOR UPDATE');
     $s->execute([$_SESSION['id_usuario']]); $user=$s->fetch();
     if (!$user || !(int)$user['ativo'] || $user['excluido_em'] !== null || (int)$user['auth_versao'] !== (int)$_SESSION['auth_versao']) auth_error(401,'Autenticação necessária.');
-    return $user;
+    return account_load_profiles($pdo, $user);
 }
 
 function garden_access(PDO $pdo, int $id, int $userId, string $action='horta.consultar', bool $lock=false): array
 {
-    $s=$pdo->prepare('SELECT h.*,uh.papel FROM horta h JOIN usuario_horta uh ON uh.id_horta=h.id_horta WHERE h.id_horta=? AND uh.id_usuario=? AND h.arquivada_em IS NULL' . ($lock?' FOR UPDATE':''));
+    $s=$pdo->prepare('SELECT h.*,uh.papel,uh.tecnico_parametros,uh.tecnico_estado FROM horta h JOIN usuario_horta uh ON uh.id_horta=h.id_horta WHERE h.id_horta=? AND uh.id_usuario=? AND h.arquivada_em IS NULL' . ($lock?' FOR UPDATE':''));
     $s->execute([$id,$userId]); $row=$s->fetch();
     if (!$row) auth_error(404,'Horta não encontrada ou sem acesso.');
-    if (!horta_allows($row['papel'], $action)) auth_error(403,'Você não tem permissão para esta operação.');
+    if (!horta_access_allows($row, $action)) auth_error(403,'Você não tem permissão para esta operação.');
     return $row;
 }
 

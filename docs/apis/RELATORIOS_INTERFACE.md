@@ -113,19 +113,15 @@ A suíte Python exige base exclusiva, vazia de usuários, schema 1.7.0, nome _te
 
 ### Interface controlada
 
-Use Node 18+ e Playwright como ferramenta de desenvolvimento fora do frontend. A página não recebe esse pacote. Prepare cópias das três bibliotecas já usadas pelo sistema em pasta de testes:
+Use Node 18+ e Playwright como ferramenta de desenvolvimento fora do frontend. A página não recebe esse pacote. As bibliotecas são servidas diretamente de `public/assets/vendor/`, sem cache CDN de testes:
 
 ~~~powershell
-New-Item -ItemType Directory -Force dist/reports-ui-assets
-Invoke-WebRequest https://cdn.tailwindcss.com/3.4.17 -OutFile dist/reports-ui-assets/tailwind.js
-Invoke-WebRequest https://cdn.jsdelivr.net/npm/chart.js -OutFile dist/reports-ui-assets/chart.js
-Invoke-WebRequest https://unpkg.com/lucide@latest -OutFile dist/reports-ui-assets/lucide.js
-C:/xampp/php/php.exe tests/relatorios_pdf.php dist/pdf-tests
+C:/xampp/php/php.exe -d extension=gd tests/relatorios_pdf.php dist/pdf-tests
 $env:PLAYWRIGHT_MODULE = "C:/Ferramentas/node_modules/playwright"
 node tests/relatorios_ui.cjs
 ~~~
 
-O script usa Edge instalado, servidor próprio em loopback e perfil descartável. Pode-se apontar HYDROPONEX_TEST_ASSETS e HYDROPONEX_TEST_PDF para outras pastas/um PDF de testes real. HYDROPONEX_REPORTS_SCREENSHOT gera capturas opcionais fora de public. Não use documentos privados como fixtures.
+O script usa Edge instalado, servidor próprio em loopback e perfil descartável. Pode-se apontar HYDROPONEX_TEST_PDF para um PDF de testes real. HYDROPONEX_REPORTS_SCREENSHOT gera capturas opcionais fora de public. Não use documentos privados como fixtures.
 
 ### E2E real
 
@@ -135,12 +131,12 @@ Em servidor PHP local com a versão atual, base descartável e Composer/GD prepa
 node tests/relatorios_e2e.cjs
 ~~~
 
-O teste usa dados de novembro/2026 para o período, não exige registros históricos presentes e não cria ou exclui as hortas. Ele lê o sistema e baixa um relatório do usuário de teste. Utilize os mesmos assets/Playwright da suíte controlada e credenciais somente de fixture.
+O teste usa dados de novembro/2026 para o período, não exige registros históricos presentes e não cria ou exclui as hortas. Ele lê o sistema e baixa um relatório do usuário de teste. Utilize o mesmo Playwright da suíte controlada e credenciais somente de fixture.
 
 ## Limites da entrega
 
 Após a auditoria, a prévia usa o campo indicadores calculado no backend, também utilizado pelo PDF. O navegador não soma nem classifica registros. Respostas 409/429 mantêm os filtros e apresentam a mensagem do servidor. [Auditoria, correções e resultados atuais](../desenvolvimento/AUDITORIA_RELATORIOS.md).
 
-Não foram testados dispositivos físicos, leitores de tela, todos os navegadores ou carga concorrente. O download enviado ao navegador não comprova gravação em disco na máquina de um usuário final. Sem internet, as bibliotecas CDN existentes continuam dependendo do modo de distribuição do projeto; os testes usaram cópias para tornar sua execução determinística.
+Não foram testados dispositivos físicos, leitores de tela, todos os navegadores ou carga concorrente. O download enviado ao navegador não comprova gravação em disco na máquina de um usuário final. Os recursos essenciais agora são locais; não é necessário acesso ao CDN para a interface. [Auditoria gráfica e seus limites](../desenvolvimento/RECURSOS_GRAFICOS.md).
 
 No XAMPP publicado, mantenha GD/Composer/autoloader privado configurados como na etapa PDF. A prévia não exige o renderizador; a geração informa indisponibilidade caso as dependências estejam ausentes. Não foi alterado o PHP global nem o banco em uso.

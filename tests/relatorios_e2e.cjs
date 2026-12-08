@@ -6,15 +6,10 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const base=process.env.HYDROPONEX_E2E_URL;
 assert.ok(base && ['localhost','127.0.0.1'].includes(new URL(base).hostname),'Use servidor local de testes.');
 assert.ok(process.env.HYDROPONEX_E2E_EMAIL && process.env.HYDROPONEX_E2E_PASSWORD,'Informe credenciais fictícias de fixture.');
-const assets=process.env.HYDROPONEX_TEST_ASSETS || path.resolve(__dirname,'../dist/reports-ui-assets');
 (async()=>{
     const browser=await chromium.launch({channel:'msedge',headless:true});
     const page=await browser.newPage({timezoneId:'America/Sao_Paulo',acceptDownloads:true});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    await page.route(/https:\/\/(cdn\.tailwindcss\.com|cdn\.jsdelivr\.net|unpkg\.com)/,route=>{
-        const name=route.request().url().includes('tailwind')?'tailwind':route.request().url().includes('chart.js')?'chart':'lucide';
-        return route.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(assets,name+'.js'))});
-    });
     let checks=0;
     const ok=(condition,label)=>{assert.ok(condition,label);checks++;console.log('OK: '+label);};
     try {

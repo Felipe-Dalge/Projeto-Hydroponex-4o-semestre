@@ -1,31 +1,9 @@
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        hydro: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            200: '#bbf7d0',
-                            300: '#86efac',
-                            400: '#4ade80',
-                            500: '#22c55e',
-                            600: '#16a34a',
-                            700: '#15803d',
-                            800: '#166534',
-                            900: '#14532d',
-                        },
-                        water: {
-                            400: '#38bdf8',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                        },
-                        darkbg: {
-                            900: '#0f172a',
-                            800: '#1e293b',
-                            700: '#334155'
-                        }
-                    }
-                }
-            }
-        }
+// A paleta vem dos tokens CSS; a leitura preserva os modificadores de opacidade do Tailwind.
+(()=>{
+    const tokens=getComputedStyle(document.documentElement);
+    const palette=(name,shades)=>Object.fromEntries(shades.map(shade=>[shade,tokens.getPropertyValue('--'+name+'-'+shade).trim()]));
+    tailwind.config={darkMode:'class',theme:{extend:{
+        colors:{hydro:palette('hydro',[50,100,200,300,400,500,600,700,800,900,950]),water:palette('water',[50,100,200,300,400,500,600,700,800,900,950]),darkbg:palette('darkbg',[700,800,900])},
+        fontFamily:{sans:['var(--ui-font)']}
+    }}};
+})();

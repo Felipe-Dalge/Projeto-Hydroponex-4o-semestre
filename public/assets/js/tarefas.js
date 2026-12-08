@@ -47,6 +47,7 @@ function taskCard(task) {
         operationalText('p', `${task.horta || ''}${task.planta ? ' · ' + task.planta : ' · Tarefa geral da horta'}`),
         operationalText('p', `${taskStates[task.estado]} · Prioridade ${taskPriorities[task.prioridade]}`),
         operationalText('p', task.responsavel ? 'Responsável: ' + task.responsavel : 'Sem responsável'));
+    if(typeof HydroUI!=='undefined') HydroUI.badge(item.children[2],({pendente:'warning',em_andamento:'info',em_verificacao:'info',concluida:'success',cancelada:'neutral'})[task.estado]);
     if (task.atrasada) item.append(operationalText('strong', 'Atrasada', 'text-red-700 dark:text-red-300'));
     if (task.responsavel_sem_acesso) item.append(operationalText('p', 'Responsável sem acesso operacional. A gestão precisa reatribuir esta tarefa.'));
     if (task.prazo_em) item.append(operationalText('p', 'Prazo: ' + operationalDate(task.prazo_em)));
@@ -96,7 +97,7 @@ async function loadTasks(page = 1) {
         document.getElementById('tasks-page').textContent = 'Página ' + page;
         document.getElementById('tasks-prev').onclick = () => loadTasks(page - 1);
         document.getElementById('tasks-next').onclick = () => loadTasks(page + 1);
-    } catch (error) { if (current()) setFeedback('tasks-feedback', error.message); }
+    } catch (error) { if (current()) setFeedback('tasks-feedback', error.message, 'error'); }
 }
 
 async function openTaskCreation(garden, plant = null, reading = null) {
@@ -134,7 +135,7 @@ async function createManagedTask(event) {
         if (currentUser?.id !== user || garden !== selectedHortaId) return;
         resetTaskCreation();
         await loadTasks();
-        setFeedback('tasks-feedback', 'Tarefa criada.');
+        setFeedback('tasks-feedback', 'Tarefa criada.', 'success');
     });
 }
 
@@ -244,12 +245,12 @@ async function showTaskDetail(garden, id) {
                     appendTaskFeed(list, resource, next.data.itens);
                     page++;
                     button.hidden = !next.data.mais;
-                } catch (error) { if (current()) setFeedback('task-detail-feedback', error.message); }
+                } catch (error) { if (current()) setFeedback('task-detail-feedback', error.message, 'error'); }
                 finally { button.disabled = false; }
             };
         }
         setFeedback('task-detail-feedback', '');
-    } catch (error) { if (current()) setFeedback('task-detail-feedback', error.message); }
+    } catch (error) { if (current()) setFeedback('task-detail-feedback', error.message, 'error'); }
 }
 
 async function mutateTask(context, resource, data) {
@@ -266,7 +267,7 @@ async function mutateTask(context, resource, data) {
         else if (location.hash === '#colaboracao') await loadCollaboration();
         setFeedback('task-detail-feedback', 'Alteração registrada.');
     } catch (error) {
-        if (taskDetail === context) setFeedback('task-detail-feedback', error.message);
+        if (taskDetail === context) setFeedback('task-detail-feedback', error.message, 'error');
     } finally { taskMutationBusy = false; }
 }
 

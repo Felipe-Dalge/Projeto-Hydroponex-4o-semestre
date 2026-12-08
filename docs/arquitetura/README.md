@@ -38,3 +38,21 @@ A Central de Relatórios usa um serviço de leitura em snapshot com consultas ag
 O PDF é enviado por endpoint autenticado; seus templates ficam em public/php/templates, bloqueados para acesso direto. A publicação contém somente a aplicação atual em public. O atualizador detecta também arquivos obsoletos na instalação, preserva-os no backup privado e publica uma árvore nova, mantendo configurações privadas e dados do banco. [Consolidação da main](../desenvolvimento/CONSOLIDACAO_MAIN.md).
 
 A preparação Linux usa Bash para detectar XAMPP/processos e PHP CLI para configuração/cópia/backup, reutilizando install-database.php, update-database.php e o validador SQL existentes. Não acrescenta endpoints permanentes de administração nem altera o esquema. O serviço SMTP também reconhece campos privados, preservando o fallback de ambiente usado no Windows. [Instalador Linux e limites de validação](../desenvolvimento/INSTALADOR_LINUX.md).
+
+## Contas multifuncionais (1.8.0)
+
+O catálogo perfil_funcional e a associação usuario_perfil representam funções combináveis, com uma única identidade. permissions.php separa funções globais, visões e papéis/concessões por horta. profiles.php valida listas e carrega as associações do banco; nenhuma função é confiada à sessão ou ao navegador. auth.php mantém somente a visão preferida e a valida a cada resposta de identidade. A criação de hortas usa a função administrativa; gestão de recursos continua exigindo vínculo específico. Áreas derivadas de papéis antigos são mantidas sem promover funções globais. [Contrato, limites e decisões](../apis/PERFIS_MULTIFUNCIONAIS.md).
+
+## Visões e modalidades (1.9.0)
+
+visoes.js concentra modalidade, seletor, preservação do contexto, BroadcastChannel e revisões contra respostas atrasadas. tecnica.js apresenta os dados existentes e reutiliza monitoramento/registros, sem um motor de diagnóstico novo. Preferência ultima_area e consentimento em convite técnico são validados transacionalmente no backend. [Contrato e decisões](../apis/VISOES.md).
+
+## Apresentação compartilhada
+
+Tokens CSS, configuração Tailwind e helpers JavaScript compõem o [Design System](DESIGN_SYSTEM.md). A camada visual não calcula indicadores nem concede permissões; as APIs e os templates PDF permanecem independentes.
+
+Recursos essenciais são publicados em assets/images e assets/vendor; media.js trata avatares opcionais e falhas sem ampliar acesso do servidor. [Inventário gráfico e validação Windows/Linux](../desenvolvimento/RECURSOS_GRAFICOS.md).
+
+O tema é estado exclusivo do navegador em theme.js: Claro/Escuro/Sistema, bootstrap no head e chave hydro_theme, compartilhados com o convite. Não interfere na identidade, visão ou autorização retornadas pelas APIs. [Auditoria dos temas](../desenvolvimento/TEMAS.md).
+
+Acentos de cultivo/água e identificação da visão são aplicados por HydroUI sobre o estado já autorizado pelas APIs. Cards e métricas não calculam dados nem concedem acesso. [Componentes e decisões do refinamento](../desenvolvimento/REFINAMENTO_VISUAL.md).

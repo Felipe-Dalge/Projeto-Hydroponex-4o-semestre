@@ -12,13 +12,18 @@ function install_sql(string $sql): array {
     }
     if($quote!==null)throw new RuntimeException('SQL incompleto.');if(trim($part)!=='')$out[]=trim($part);return $out;
 }
-function install_validate(PDO $p,string $schema,string $version = '1.7.0',bool $allowAdditional = false): void {
+function install_validate(PDO $p,string $schema,string $version = '1.9.0',bool $allowAdditional = false,bool $checkTriggers = false): void {
     preg_match_all('/CREATE TABLE ([a-z_]+)/',$schema,$tables);$actual=$p->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);sort($actual);$expected=$tables[1];sort($expected);
     $missing=array_diff($expected,$actual);
     $v=$p->prepare('SELECT 1 FROM schema_version WHERE versao=?');$v->execute([$version]);
     if($missing||(!$allowAdditional&&$actual!==$expected)||!$v->fetchColumn())throw new RuntimeException('Banco incompatível ou importação parcial. Preserve-o, faça backup e consulte MIGRACAO_MARIADB.md.');
     preg_match_all('/CONSTRAINT ([a-z_]+) /',$schema,$constraints);$names=$p->query('SELECT constraint_name FROM information_schema.table_constraints WHERE constraint_schema=DATABASE()')->fetchAll(PDO::FETCH_COLUMN);
     foreach($constraints[1] as $name)if(!in_array($name,$names,true))throw new RuntimeException('Restrição obrigatória ausente. Faça backup e revise o esquema.');
+    if (in_array('usuario_perfil', $expected, true)) {
+        $profiles=$p->query('SELECT codigo FROM perfil_funcional ORDER BY codigo')->fetchAll(PDO::FETCH_COLUMN);
+        if($profiles!==['administrador','agricultor','tecnico'] || $p->query('SELECT 1 FROM usuario u LEFT JOIN usuario_perfil f ON f.id_usuario=u.id_usuario WHERE f.id_usuario IS NULL LIMIT 1')->fetchColumn()) throw new RuntimeException('Funções de conta incompletas. Preserve os dados e revise a migração 009.');
+        if ($checkTriggers && !$p->query("SELECT 1 FROM information_schema.triggers WHERE trigger_schema=DATABASE() AND trigger_name='tr_usuario_perfil_inicial' AND event_manipulation='INSERT' AND action_timing='AFTER' AND event_object_table='usuario'")->fetchColumn()) throw new RuntimeException('Trigger de função inicial ausente. Revise a migração 009.');
+    }
     if((int)$p->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name IN (".implode(',',array_map([$p,'quote'],$expected)).") AND engine='InnoDB' AND table_collation='utf8mb4_unicode_ci'")->fetchColumn()!==count($expected))throw new RuntimeException('Engine/collation incompatível.');
     $refs=$p->query('SELECT table_name,column_name,referenced_table_name,referenced_column_name,constraint_name FROM information_schema.key_column_usage WHERE table_schema=DATABASE() AND referenced_table_name IS NOT NULL ORDER BY constraint_name,ordinal_position')->fetchAll();$groups=[];
     foreach($refs as $r)$groups[$r['constraint_name']][]=$r;

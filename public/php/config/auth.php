@@ -127,9 +127,11 @@ function auth_destroy(): void
 
 function auth_establish(array $user): void
 {
+    $viewRevision=(int)($_SESSION['visao_revisao']??0)+1;
     $area = (int)($_SESSION['id_usuario'] ?? 0) === (int)$user['id_usuario'] ? ($_SESSION['area'] ?? null) : null;
     if (!session_regenerate_id(true)) throw new RuntimeException('Sessão indisponível.');
     $_SESSION = ['id_usuario'=>(int)$user['id_usuario'], 'auth_versao'=>(int)$user['auth_versao'], 'inicio'=>time(), 'atividade'=>time(), 'csrf_token'=>bin2hex(random_bytes(32))];
+    $_SESSION['visao_revisao']=$viewRevision;
     if ($area !== null) $_SESSION['area'] = $area;
 }
 
@@ -146,31 +148,56 @@ function require_authenticated_user(): array
         auth_destroy(); auth_error(401, 'Autenticação necessária.');
     }
     $_SESSION['atividade'] = time();
-    return $user;
+    return account_load_profiles($pdo, $user);
 }
 
 function auth_accessible_gardens(PDO $pdo, int $userId): array
 {
-    $s = $pdo->prepare('SELECT h.id_horta,h.nome,uh.papel FROM usuario_horta uh JOIN horta h ON h.id_horta=uh.id_horta WHERE uh.id_usuario=? AND h.arquivada_em IS NULL ORDER BY h.id_horta');
+    $s = $pdo->prepare('SELECT h.id_horta,h.nome,uh.papel,uh.tecnico_parametros,uh.tecnico_estado FROM usuario_horta uh JOIN horta h ON h.id_horta=uh.id_horta WHERE uh.id_usuario=? AND h.arquivada_em IS NULL ORDER BY h.id_horta');
     $s->execute([$userId]);
     return $s->fetchAll();
 }
 
 function auth_choose_area(array $areas, mixed $area): string
 {
-    if (!in_array($area, ['administrativa', 'agricultor'], true)) auth_error(422, 'Selecione uma área válida.');
+    if (!in_array($area, ['administrativa', 'agricultor', 'tecnica'], true)) auth_error(422, 'Selecione uma área válida.');
     if (!in_array($area, $areas, true)) auth_error(403, 'Sua conta não tem acesso à área selecionada.');
     return $area;
 }
 
 function auth_public_user(array $user): array
 {
+    $user = account_load_profiles(database_connection(), $user);
     $gardens = auth_accessible_gardens(database_connection(), (int)$user['id_usuario']);
     $areas = account_areas($user, $gardens);
     $preferred = (int)($_SESSION['id_usuario'] ?? 0) === (int)$user['id_usuario'] ? ($_SESSION['area'] ?? null) : null;
-    $area = in_array($preferred, $areas, true) ? $preferred : $areas[0];
+    $last=$user['ultima_area'] ?? null;
+    $default=count($user['perfis'])===1 ? ['administrador'=>'administrativa','agricultor'=>'agricultor','tecnico'=>'tecnica'][$user['perfis'][0]] : $areas[0];
+    $area = in_array($preferred, $areas, true) ? $preferred : (in_array($last,$areas,true)?$last:$default);
+    if ((int)($_SESSION['id_usuario'] ?? 0) === (int)$user['id_usuario']) $_SESSION['area'] = $area;
     return ['id'=>(int)$user['id_usuario'], 'nome'=>$user['nome'], 'email'=>$user['email'], 'avatar_url'=>$user['avatar_url'], 'id_cep'=>$user['id_cep'], 'numero_endereco'=>$user['numero_endereco'], 'complemento'=>$user['complemento'], 'hortas'=>$gardens,
-        'perfil_entrada'=>$user['perfil_entrada'], 'pode_criar_horta'=>account_can_create_garden($user), 'areas'=>$areas, 'area'=>$area];
+        'perfil_entrada'=>$user['perfil_entrada'], 'perfis'=>$user['perfis'], 'modalidade'=>count($user['perfis'])===1?'individual':'multifuncional',
+        'selecionar_visao'=>count($user['perfis'])>1 && !in_array($preferred,$areas,true) && !in_array($last,$areas,true),
+        'visao_revisao'=>(int)($_SESSION['visao_revisao']??0), 'hortas_visao'=>account_gardens_for_area($gardens,$area),
+        'pode_criar_horta'=>account_can_create_garden($user), 'areas'=>$areas, 'area'=>$area];
+}
+
+function auth_activate_area(array $user,mixed $area): array
+{
+    $pdo=database_connection();$pdo->beginTransaction();
+    try {
+        $s=$pdo->prepare('SELECT * FROM usuario WHERE id_usuario=? AND ativo=1 AND excluido_em IS NULL FOR UPDATE');
+        $s->execute([$user['id_usuario']]);$locked=$s->fetch();
+        if (!$locked || (int)$locked['auth_versao']!==(int)$_SESSION['auth_versao']) auth_error(401,'Autenticação necessária.');
+        $locked=account_load_profiles($pdo,$locked);
+        $areas=account_areas($locked,auth_accessible_gardens($pdo,(int)$locked['id_usuario']));
+        $area=auth_choose_area($areas,$area);
+        $s=$pdo->prepare('UPDATE usuario SET ultima_area=? WHERE id_usuario=?');$s->execute([$area,$locked['id_usuario']]);
+        $pdo->commit();
+    } catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();throw $e;}
+    $_SESSION['area']=$area;$_SESSION['visao_revisao']=(int)($_SESSION['visao_revisao']??0)+1;
+    $locked['ultima_area']=$area;
+    return auth_public_user($locked);
 }
 
 function auth_sensitive_password(PDO $pdo, array $user, array $data): void

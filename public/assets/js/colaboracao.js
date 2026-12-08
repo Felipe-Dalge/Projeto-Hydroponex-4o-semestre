@@ -1,5 +1,5 @@
-const workspaceLabels = { administrativa: 'Área administrativa', agricultor: 'Área do agricultor' };
-const memberRoles = { proprietario: 'Proprietário', gestor: 'Gestor', agricultor: 'Agricultor', leitor: 'Leitor' };
+const workspaceLabels = { administrativa: 'Área administrativa', agricultor: 'Área do agricultor', tecnica: 'Área técnica' };
+const memberRoles = { proprietario: 'Proprietário', gestor: 'Gestor', agricultor: 'Agricultor', leitor: 'Leitor', tecnico: 'Técnico' };
 const taskStates = { pendente: 'Pendente', em_andamento: 'Em andamento', em_verificacao: 'Em verificação', concluida: 'Concluída', cancelada: 'Cancelada' };
 let collaborationVersion = 0;
 let collaborationFormScope = '';
@@ -9,7 +9,13 @@ function administrativeWorkspace() {
     return currentUser?.area === 'administrativa';
 }
 
+function workspaceHome() {
+    return currentUser?.area === 'tecnica' ? 'tecnica' : (administrativeWorkspace() ? 'dashboard' : 'operacao');
+}
+
 function renderWorkspace() {
+    if(typeof HydroUI!=='undefined')HydroUI.workspace(currentUser?.area);
+    renderViewChoices();
     const select = document.getElementById('area-selector');
     const areas = currentUser?.areas || [];
     select.replaceChildren(...areas.map(area => new Option(workspaceLabels[area], area)));
@@ -31,15 +37,14 @@ async function switchWorkspace(area) {
     try {
         const result = await backendRequest('php/api/auth/area.php', 'PATCH', { area });
         if (currentUser?.id !== userId) return;
-        currentUser = result.data;
-        updateUserUI();
-        await Promise.all([selectHorta(selectedHortaId, false), loadHortas()]);
-        navigateTo(administrativeWorkspace() ? 'dashboard' : 'operacao');
+        await applyWorkspaceUser(result.data);
+        document.getElementById('view-dialog').close();announceWorkspace();
     } catch (error) {
-        setFeedback('area-feedback', error.message);
+        setFeedback('area-feedback', error.message, 'error');
     } finally {
         workspaceSwitching = false;
         renderWorkspace();
+        if(workspaceRefreshPending){workspaceRefreshPending=false;synchronizeWorkspace();}
     }
 }
 
@@ -113,7 +118,7 @@ async function loadCollaboration() {
         if (tasks) renderGardenTasks(tasks, manageTasks, context);
         if (members) renderGardenMembers(members.data, invites.data);
     } catch (error) {
-        if (request === collaborationVersion && collaborationCurrent(context)) setFeedback('collaboration-feedback', error.message);
+        if (request === collaborationVersion && collaborationCurrent(context)) setFeedback('collaboration-feedback', error.message, 'error');
     }
 }
 
@@ -148,6 +153,7 @@ function collaborationButton(label, action) {
     button.className = 'text-hydro-600 dark:text-hydro-400 font-semibold';
     button.textContent = label;
     button.addEventListener('click', action);
+    if (typeof HydroUI !== 'undefined') HydroUI.button(button);
     return button;
 }
 
@@ -158,9 +164,9 @@ async function collaborationMutation(resource, method, data, form = null, messag
         if (!collaborationCurrent(context)) return;
         form?.reset();
         await loadCollaboration();
-        if (message && collaborationCurrent(context)) setFeedback('collaboration-feedback', message);
+        if (message && collaborationCurrent(context)) setFeedback('collaboration-feedback', message, 'success');
     } catch (error) {
-        if (collaborationCurrent(context)) setFeedback('collaboration-feedback', error.message);
+        if (collaborationCurrent(context)) setFeedback('collaboration-feedback', error.message, 'error');
     }
 }
 
@@ -181,9 +187,19 @@ function renderGardenMembers(members, invites) {
     renderCollaborationList('member-list', members, 'Nenhum membro encontrado.', (row, member) => {
         row.textContent = `${member.nome} · ${member.email} · ${memberRoles[member.papel]}`;
         if (member.papel === 'proprietario') return;
-        const role = collaborationSelect({ gestor: 'Gestor', agricultor: 'Agricultor', leitor: 'Leitor' }, member.papel, `Papel de ${member.nome}`);
-        row.append(role, collaborationButton('Salvar papel', () =>
-            collaborationMutation('membros', 'PATCH', { id_usuario: member.id_usuario, papel: role.value })));
+        const role = collaborationSelect({ gestor: 'Gestor', agricultor: 'Agricultor', leitor: 'Leitor', tecnico: 'Técnico' }, member.papel, `Papel de ${member.nome}`);
+        const technical = document.createElement('fieldset');
+        const legend = document.createElement('legend'); legend.textContent = 'Autorizações técnicas adicionais'; technical.append(legend);
+        const permissions = [ ['sensores.parametros','Configurar limites dos sensores','tecnico_parametros'], ['sensores.estado','Alterar estado dos sensores','tecnico_estado'] ].map(([value,text,field]) => {
+            const label = document.createElement('label'); label.className = 'flex items-center gap-2 text-sm';
+            const input = document.createElement('input'); input.type = 'checkbox'; input.value = value; input.checked = Number(member[field]) === 1;
+            label.append(input, document.createTextNode(text)); technical.append(label); return input;
+        });
+        const toggle = () => { technical.hidden = role.value !== 'tecnico'; };
+        role.addEventListener('change',toggle); toggle();
+        row.append(role, technical, collaborationButton('Salvar papel', () =>
+            collaborationMutation('membros', 'PATCH', { id_usuario: member.id_usuario, papel: role.value,
+                permissoes_tecnicas: role.value==='tecnico' ? permissions.filter(input=>input.checked).map(input=>input.value) : [] })));
         row.append(collaborationButton('Revogar acesso', () => {
             if (window.confirm(`Revogar o acesso de ${member.nome} a esta horta?`)) {
                 collaborationMutation('membros', 'DELETE', { id_usuario: member.id_usuario });

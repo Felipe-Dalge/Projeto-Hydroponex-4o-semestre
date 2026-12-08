@@ -4,8 +4,8 @@ O Hydroponex é uma aplicação web para gerenciar hortas hidropônicas. Ele re�
 
 ## Funcionalidades
 
-- **Usuários** — perfis de entrada administrador e agricultor, login por área, alternância de área, edição de perfil e gestão da própria conta. As APIs autenticadas usam sessões PHP e as operações de escrita exigem proteção CSRF.
-- **Hortas** — cadastro, edição, seleção da horta e controle de acesso por papéis de proprietário, gestor, agricultor e leitor.
+- **Usuários** — funções combináveis de administrador, agricultor e técnico, login por área, alternância validada no servidor, edição de perfil e gestão da própria conta. As APIs autenticadas usam sessões PHP e as operações de escrita exigem proteção CSRF.
+- **Hortas** — cadastro, edição, seleção da horta e controle de acesso por papéis de proprietário, gestor, agricultor, leitor e técnico.
 - **Colaboração** — gestão da equipe, convites por e-mail para várias hortas, tarefas, observações e intervenções. As permissões são específicas de cada horta. [Equipe](docs/apis/EQUIPE.md) · [Matriz de permissões](docs/apis/COLABORACAO.md)
 - **Plantas e culturas** — cadastro e filtros por horta, associação a culturas e estruturas, transferência entre hortas autorizadas e exclusão lógica para preservar o histórico.
 - **Infraestrutura** — gerenciamento de reservatórios, estruturas e nutrientes, com registro de aplicações e vínculos com sensores.
@@ -14,10 +14,12 @@ O Hydroponex é uma aplicação web para gerenciar hortas hidropônicas. Ele re�
 - **Operação agrícola e tarefas** — painel por conta, problemas das plantas, atribuição, intervenções, verificação administrativa e histórico com controle de versões.
 - **Central de Relatórios** — seleção de hortas autorizadas, período e categorias, indicadores individuais/consolidados, prévia e PDF, com limites de processamento e controles de segurança.
 
+- **Temas** — Claro, Escuro e Sistema, com preferência local preservada, sincronização entre abas e aplicação antes dos estilos. [Funcionamento e auditoria](docs/desenvolvimento/TEMAS.md).
+
 ## Tecnologias
 
 - HTML5, CSS3 e JavaScript no navegador.
-- Tailwind CSS para estilos, Lucide para ícones e Chart.js para gráficos, carregados por CDN.
+- Tailwind CSS para estilos, Lucide para ícones e Chart.js para gráficos, distribuídos localmente com versões fixas e licenças em `public/assets/vendor/`.
 - PHP 8.1 ou superior e PDO com driver `pdo_mysql`.
 - MariaDB 10.4.32 no ambiente XAMPP homologado e Apache como servidor HTTP.
 - PowerShell para o instalador Windows e Python para as suítes de integração HTTP.
@@ -50,7 +52,7 @@ Para Linux Mint x86_64 com XAMPP, há novos pontos de entrada Bash e um [guia es
 - Windows com XAMPP e permissão de escrita na pasta de instalação.
 - PHP 8.1+ com `pdo_mysql`, `session` e `json`. As verificações foram realizadas com PHP 8.2.12.
 - Apache com suporte a `.htaccess` e `mod_rewrite`, e MariaDB **10.4.32** para o instalador.
-- Acesso à internet para as bibliotecas da interface carregadas por CDN.
+- Internet para obter o projeto e preparar dependências Composer quando necessário. Os recursos essenciais da interface são locais; avatares HTTPS externos são opcionais e possuem fallback.
 
 ## Instalação e execução
 
@@ -86,13 +88,17 @@ O padrão é `/opt/lampp`, publicando somente `public/` e mantendo configuraçã
 
 O MariaDB armazena contas, permissões, plantas, infraestrutura e histórico de monitoramento. `usuario_horta` relaciona usuários e hortas com um papel de acesso. Uma horta reúne plantas, estruturas, reservatórios e sensores. Os eventos de monitoramento registram as leituras por sensor. As chaves estrangeiras protegem a integridade dessas associações.
 
-- [Esquema MariaDB 1.7.0](database/mariadb/hydroponex_mariadb.sql) para banco novo.
+- [Esquema MariaDB 1.9.0](database/mariadb/hydroponex_mariadb.sql) para banco novo.
 - [Gestão de tarefas e intervenções](docs/apis/TAREFAS.md).
 - [Painel operacional do agricultor](docs/apis/OPERACIONAL.md).
 - [Convites SMTP e Mailpit no XAMPP](docs/instalacao/CONVITES_SMTP.md).
 - [Migrações MariaDB](database/mariadb/migrations/) para atualizações entre versões. Siga o [guia de migração](docs/banco-de-dados/MIGRACAO_MARIADB.md) para identificar a sequência adequada.
 - [Modelo de dados e diagrama entidade-relacionamento](docs/banco-de-dados/diagrama.md).
 - [Instalação, seeds e scripts legados](docs/banco-de-dados/README.md).
+
+## Contas multifuncionais
+
+Uma identidade pode acumular as três funções. Funções da conta, visão ativa e permissões por horta são independentes; o papel técnico não concede gestão administrativa. O cadastro oferece modalidades individual e multifuncional, última visão validada no servidor, alternância sincronizada entre abas e convites técnicos com consentimento. A visão técnica reutiliza monitoramento e registros; diagnósticos automáticos permanecem fora do escopo. Atualize bases 1.7 por 009 e 010 antes de publicar. [Uso das visões](docs/apis/VISOES.md). [Contrato e matriz](docs/apis/PERFIS_MULTIFUNCIONAIS.md) · [Resultados e limitações](docs/desenvolvimento/PERFIS_MULTIFUNCIONAIS.md)
 
 ## Central de Relatórios
 
@@ -133,3 +139,11 @@ O sistema está em estágio acadêmico, com os módulos descritos disponíveis p
 O repositório ainda não possui uma licença definida. A escolha cabe aos responsáveis pelo projeto.
 
 O download PDF da Central de Relatórios usa Dompdf via Composer e exige dom, mbstring e GD. A interface está disponível na Área administrativa. [Instalação, endpoint e testes do PDF](docs/apis/RELATORIOS_PDF.md).
+
+A apresentação das áreas administrativa, agrícola e técnica compartilha o [Design System](docs/arquitetura/DESIGN_SYSTEM.md). A [auditoria visual](docs/desenvolvimento/AUDITORIA_VISUAL.md) registra correções, testes e limitações, sem migração de banco adicional.
+
+Os recursos gráficos foram auditados em subpastas e no Apache do XAMPP, com bibliotecas locais, favicon e fallbacks. [Inventário, correções, testes e limites Linux](docs/desenvolvimento/RECURSOS_GRAFICOS.md).
+
+A identidade visual combina cultivo, água e tecnologia em componentes compartilhados, com identificação discreta das três visões. [Refinamento, paleta definitiva e testes](docs/desenvolvimento/REFINAMENTO_VISUAL.md).
+
+A [auditoria estética final](docs/desenvolvimento/AUDITORIA_ESTETICA_FINAL.md) registra a matriz de navegadores/resoluções efetivamente executada, evidências e regressões funcionais. Inclui a pendência identificada na auditoria do PHPMailer; a revisão visual não representa liberação integral de segurança para produção.

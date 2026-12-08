@@ -4,7 +4,7 @@
 
 O instalador Linux foi implementado sobre a versão atual do Hydroponex, preservando os arquivos BAT/PowerShell, o esquema e as migrações Windows. **A instalação completa em Linux Mint ainda precisa de validação real.** O ambiente de desenvolvimento desta entrega é Windows: Git Bash permite verificar sintaxe e funções, mas não comprova a execução de XAMPP Linux.
 
-Alvo: Linux Mint **x86_64**, Bash 4+, XAMPP Linux em `/opt/lampp`, PHP >=8.1 e **MariaDB 10.4.32**. A conexão existente aceita essa versão exata por homologação, não por uma incompatibilidade demonstrada de todas as demais versões. A restrição foi mantida; não foi declarado suporte Linux a outras versões. PHP 8.2.12/MariaDB 10.4.32 e o esquema 1.7.0 foram exercitados no Windows.
+Alvo: Linux Mint **x86_64**, Bash 4+, XAMPP Linux em `/opt/lampp`, PHP >=8.1 e **MariaDB 10.4.32**. A conexão existente aceita essa versão exata por homologação, não por uma incompatibilidade demonstrada de todas as demais versões. A restrição foi mantida; não foi declarado suporte Linux a outras versões. PHP 8.2.12/MariaDB 10.4.32 e o esquema 1.8.0 foram exercitados no Windows.
 
 O [anúncio oficial do XAMPP 8.2.12](https://www.apachefriends.org/blog/new_xampp_20231119.html) confirma a edição Linux com MariaDB 10.4.32. Pacotes mais novos podem trazer outro MariaDB e serão recusados até homologação. Escolha o pacote pelo site/arquivo oficial; o instalador Hydroponex não baixa nem substitui o servidor automaticamente. Não publique esta instalação de desenvolvimento na internet.
 
@@ -202,3 +202,11 @@ A suíte Bash usa funções com fixtures para portas/serviços, sem fingir insta
 | Windows | Reexecutar carregador privado, publicação, migrador, APIs e SMTP usando os instaladores preservados. |
 
 Resultados desta entrega e classificação das operações Windows/Linux: [relatório técnico](../desenvolvimento/INSTALADOR_LINUX.md). Nenhuma etapa da matriz acima deve ser declarada homologada em Linux apenas porque passou em Git Bash.
+
+## Atualização 1.8.0 — funções multifuncionais
+
+O manifesto inclui a migração 009; o atualizador Linux delega ao mesmo migrador PHP do Windows. O novo catálogo não impede demonstração em base vazia. O usuário administrativo precisa de TRIGGER para instalar a função inicial; a aplicação continua apenas com DML. Sessões, SMTP, dependências e configuração privada permanecem iguais. [Modelo e testes](../apis/PERFIS_MULTIFUNCIONAIS.md). A execução completa no Linux Mint continua pendente.
+
+## Versão 1.9.0 — modalidades e visões
+
+Use o atualizador com a cópia completa: base 1.8 recebe 010; base 1.7 recebe 009 e 010. Backup e manutenção antes do DDL, sem reimportar esquema inicial. Nova instalação usa o consolidado 1.9. Não mudam credenciais privadas, SMTP, Composer ou controles de sessão. [Uso e testes](../apis/VISOES.md). Homologação completa no Linux continua pendente.

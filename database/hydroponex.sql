@@ -46,6 +46,8 @@ CREATE TABLE usuario (
     tipo VARCHAR(50) NULL COMMENT 'Descrição legada; não concede permissões',
     ativo BOOLEAN NOT NULL DEFAULT FALSE,
     perfil_entrada VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'administrador',
+    ultima_area VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NULL,
+    CONSTRAINT ck_usuario_ultima_area CHECK (ultima_area IS NULL OR ultima_area IN ('administrativa','agricultor','tecnica')),
     auth_versao INT UNSIGNED NOT NULL DEFAULT 1,
     excluido_em DATETIME(6) NULL,
     email_verificado_em DATETIME(6) NULL,
@@ -57,7 +59,7 @@ CREATE TABLE usuario (
     atualizado_em DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
     UNIQUE KEY uq_usuario_email (email),
     KEY ix_usuario_cep (id_cep),
-    CONSTRAINT ck_usuario_perfil_entrada CHECK (perfil_entrada IN ('administrador','agricultor')),
+    CONSTRAINT ck_usuario_perfil_entrada CHECK (perfil_entrada IN ('administrador','agricultor','tecnico')),
     CONSTRAINT ck_usuario_ativo CHECK (ativo IN (0,1)),
     CONSTRAINT ck_usuario_credencial CHECK (ativo = 0 OR senha_hash IS NOT NULL),
     CONSTRAINT ck_usuario_hash CHECK (senha_hash IS NULL OR senha_hash LIKE '$2y$%' OR senha_hash LIKE '$argon2id$%'),
@@ -98,10 +100,14 @@ CREATE TABLE usuario_horta (
     id_usuario INT UNSIGNED NOT NULL,
     id_horta INT UNSIGNED NOT NULL,
     papel VARCHAR(15) NOT NULL DEFAULT 'leitor',
+    tecnico_parametros BOOLEAN NOT NULL DEFAULT FALSE,
+    tecnico_estado BOOLEAN NOT NULL DEFAULT FALSE,
+    CONSTRAINT ck_uh_tecnico_parametros CHECK (tecnico_parametros IN (0,1)),
+    CONSTRAINT ck_uh_tecnico_estado CHECK (tecnico_estado IN (0,1)),
     criado_em DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     PRIMARY KEY (id_usuario, id_horta),
     KEY ix_usuario_horta_horta_papel (id_horta, papel),
-    CONSTRAINT ck_usuario_horta_papel CHECK (papel IN ('proprietario','gestor','agricultor','leitor')),
+    CONSTRAINT ck_usuario_horta_papel CHECK (papel IN ('proprietario','gestor','agricultor','leitor','tecnico')),
     CONSTRAINT fk_uh_usuario FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario) ON DELETE RESTRICT ON UPDATE RESTRICT,
     CONSTRAINT fk_uh_horta FOREIGN KEY (id_horta) REFERENCES horta (id_horta) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -332,7 +338,7 @@ CREATE TABLE horta_convite (
     aceito_em DATETIME(6) NULL,
     revogado_em DATETIME(6) NULL,
     INDEX ix_convite_horta (id_horta, id_convite),
-    CONSTRAINT ck_convite_papel CHECK (papel IN ('gestor','agricultor','leitor')),
+    CONSTRAINT ck_convite_papel CHECK (papel IN ('gestor','agricultor','leitor','tecnico')),
     CONSTRAINT fk_convite_horta FOREIGN KEY (id_horta) REFERENCES horta(id_horta),
     CONSTRAINT fk_convite_criador FOREIGN KEY (id_criador) REFERENCES usuario(id_usuario)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -385,7 +391,10 @@ CREATE TABLE horta_registro (
     INDEX ix_registro_horta (id_horta, id_registro),
     INDEX ix_registro_planta_horta (id_planta,id_horta),
     CONSTRAINT fk_registro_planta_horta FOREIGN KEY (id_planta,id_horta) REFERENCES planta(id_planta,id_horta) ON DELETE RESTRICT ON UPDATE RESTRICT,
-    CONSTRAINT ck_registro_tipo CHECK (tipo IN ('observacao','intervencao')),
+    CONSTRAINT ck_registro_tipo CHECK (tipo IN ('observacao','intervencao','inspecao','manutencao','calibracao')),
+    id_sensor INT UNSIGNED NULL,
+    INDEX ix_registro_sensor_horta (id_sensor,id_horta),
+    CONSTRAINT fk_registro_sensor_horta FOREIGN KEY (id_sensor,id_horta) REFERENCES sensor(id_sensor,id_horta) ON DELETE RESTRICT ON UPDATE RESTRICT,
     CONSTRAINT fk_registro_horta FOREIGN KEY (id_horta) REFERENCES horta(id_horta),
     CONSTRAINT fk_registro_autor FOREIGN KEY (id_autor) REFERENCES usuario(id_usuario)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -409,13 +418,13 @@ CREATE TABLE equipe_convite (
     INDEX ix_equipe_convite_emissor (id_emissor, id_convite),
     INDEX ix_equipe_convite_email (email, expira_em),
     CONSTRAINT fk_equipe_convite_emissor FOREIGN KEY (id_emissor) REFERENCES usuario(id_usuario),
-    CONSTRAINT ck_equipe_convite_papel CHECK (papel='agricultor'),
+    CONSTRAINT ck_equipe_convite_papel CHECK (papel IN ('agricultor','tecnico')),
     CONSTRAINT ck_equipe_convite_decisao CHECK (
         (aceito_em IS NOT NULL) + (recusado_em IS NOT NULL) + (cancelado_em IS NOT NULL) <= 1
     )
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- O papel desta modalidade é agricultor. Uma referência apagada invalida o lote inteiro.
+-- Esta modalidade aceita agricultor ou técnico. Uma referência apagada invalida o lote inteiro.
 CREATE TABLE equipe_convite_horta (
     id_alvo INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     id_convite INT UNSIGNED NOT NULL,
@@ -462,3 +471,29 @@ CREATE TABLE tarefa_intervencao (
 
 
 INSERT INTO schema_version (versao) VALUES ('1.7.0');
+
+-- Funções da conta, independentes dos papéis por horta.
+CREATE TABLE perfil_funcional (
+    codigo VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+    CONSTRAINT ck_perfil_funcional CHECK (codigo IN ('administrador','agricultor','tecnico'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+INSERT INTO perfil_funcional (codigo) VALUES ('administrador'),('agricultor'),('tecnico');
+
+CREATE TABLE usuario_perfil (
+    id_usuario INT UNSIGNED NOT NULL,
+    perfil VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    PRIMARY KEY (id_usuario,perfil),
+    INDEX ix_usuario_perfil_funcao (perfil,id_usuario),
+    CONSTRAINT fk_usuario_perfil_usuario FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT fk_usuario_perfil_funcao FOREIGN KEY (perfil) REFERENCES perfil_funcional(codigo) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+INSERT INTO usuario_perfil (id_usuario,perfil) SELECT id_usuario,perfil_entrada FROM usuario;
+-- Uma instrução, sem DELIMITER: compatível com o executor SQL oficial e phpMyAdmin.
+-- Mantém INSERTs legados e seeds com uma função inicial na mesma transação.
+CREATE TRIGGER tr_usuario_perfil_inicial AFTER INSERT ON usuario
+ FOR EACH ROW INSERT INTO usuario_perfil (id_usuario,perfil) VALUES (NEW.id_usuario,NEW.perfil_entrada);
+
+
+INSERT INTO schema_version (versao) VALUES ('1.8.0');
+
+INSERT INTO schema_version(versao) VALUES ('1.9.0');

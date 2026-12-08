@@ -101,3 +101,13 @@ Para distribuir outra versão, atualize public/version.json com versão semânti
 Publique código revisado e testado na main quando estiver pronto para distribuição. O assistente executa código e SQL da origem escolhida; use somente o repositório oficial ou uma pasta revisada.
 
 Se o PHP usa OPcache com verificação de alterações desabilitada, reinicie Apache pelo painel XAMPP após a publicação para carregar o código novo. [Relatório de testes e limites](../desenvolvimento/ATUALIZADOR.md)
+
+## Versão 1.8.0
+
+A migração incremental 009 normaliza funções e acrescenta o vínculo técnico. Use o atualizador e autorize backup/migração antes da nova publicação; não reimporte o SQL inicial. O administrador do banco precisa do privilégio TRIGGER. A conta DML da aplicação não recebe novos privilégios de servidor. [Decisões e compatibilidade](../apis/PERFIS_MULTIFUNCIONAIS.md).
+
+## Versão 1.9.0 — modalidades e visões
+
+Use o atualizador com a cópia completa: base 1.8 recebe 010; base 1.7 recebe 009 e 010. Backup e manutenção antes do DDL, sem reimportar esquema inicial. Nova instalação usa o consolidado 1.9. Não mudam credenciais privadas, SMTP, Composer ou controles de sessão. [Uso e testes](../apis/VISOES.md). Homologação completa no Linux continua pendente.
+
+A revisão visual de temas acrescenta `public/assets/js/theme.js`, carregado antes dos estilos. Publique a árvore pública completa pelo atualizador, sem copiar apenas HTML/CSS isolados. Essa revisão não acrescenta migração ao banco nem substitui preferências válidas Claro/Escuro já salvas. [Detalhes e testes](../desenvolvimento/TEMAS.md).

@@ -5,8 +5,6 @@ const path = require('node:path');
 const http = require('node:http');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = path.resolve(__dirname, '..'), publicRoot = path.join(root, 'public');
-const assets = process.env.HYDROPONEX_TEST_ASSETS || path.join(root, 'dist/reports-ui-assets');
-for (const name of ['tailwind','chart','lucide']) assert.ok(fs.existsSync(path.join(assets,name+'.js')),'Prepare as cópias CDN de teste: '+name);
 const pdf = fs.readFileSync(process.env.HYDROPONEX_TEST_PDF || path.join(root,'dist/pdf-tests/uma.pdf'));
 assert.ok(pdf.subarray(0,5).equals(Buffer.from('%PDF-')),'Prepare um PDF real de teste.');
 let checks = 0;
@@ -14,8 +12,8 @@ function ok(condition,label) { assert.ok(condition,label); checks++; console.log
 const server = http.createServer((req,res) => {
     const name = decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const file = path.resolve(publicRoot,'.'+(name==='/'?'/index.html':name));
-    if (!file.startsWith(publicRoot+path.sep) || !/\.(html|js|css|png)$/.test(file) || !fs.existsSync(file)) { res.writeHead(404);res.end();return; }
-    res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':file.endsWith('.png')?'image/png':'text/html');
+    if (!file.startsWith(publicRoot+path.sep) || !/\.(html|js|css|png|svg)$/.test(file) || !fs.existsSync(file)) { res.writeHead(404);res.end();return; }
+    res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':file.endsWith('.png')?'image/png':file.endsWith('.svg')?'image/svg+xml':'text/html');
     res.end(fs.readFileSync(file));
 });
 const categories = ['resumo_geral','alteracoes_plantas','plantas_alerta','monitoramento','consumo_agua','aplicacoes_nutrientes','infraestrutura','tarefas','registros_operacionais'];
@@ -46,10 +44,6 @@ function report(body,empty=false) {
     const page=await context.newPage();
     const errors=[]; page.on('pageerror',error=>errors.push(error.message));
     let gardens=[...initialGardens],user={...owner},mode='valid',metadataError=false,previewEmpty=false,pdfRequests=0,previewRequests=0,lastPayload=null,releasePdf=null,releasePreview=null;
-    await context.route(/https:\/\/(cdn\.tailwindcss\.com|cdn\.jsdelivr\.net|unpkg\.com)/,route=>{
-        const name=route.request().url().includes('tailwind')?'tailwind':route.request().url().includes('chart.js')?'chart':'lucide';
-        return route.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(assets,name+'.js'))});
-    });
     await context.route('**/php/api/**',async route=>{
         const request=route.request(),endpoint=new URL(request.url()).pathname.split('/php/api/')[1];
         const respond=(body,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});

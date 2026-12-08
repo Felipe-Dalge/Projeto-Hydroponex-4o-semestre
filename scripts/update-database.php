@@ -101,7 +101,7 @@ try {
             $s->execute(['hydroponex-update-' . $database]);
         }
     }
-    if ($mode !== 'inspect' || !$plan) install_validate($pdo, $schema, $target, true);
+    if ($mode !== 'inspect' || !$plan) install_validate($pdo, $schema, $target, true, true);
     echo json_encode(['success' => true, 'current' => $current, 'target' => $target, 'migrations' => $plan], JSON_THROW_ON_ERROR);
 } catch (Throwable $error) {
     $message = $error instanceof PDOException

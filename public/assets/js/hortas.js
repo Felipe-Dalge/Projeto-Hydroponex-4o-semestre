@@ -10,6 +10,7 @@ let editingGarden = null;
 let deletingGardenId = null;
 
 function clearGardens() {
+    resetTechnical();
     clearManagedTasks();
     resetTaskCreation();
     document.getElementById('task-filters').reset();
@@ -34,7 +35,7 @@ function clearGardens() {
 function renderGardenContext() {
     const selector = document.getElementById('horta-selector');
     selector.replaceChildren(new Option('Selecione uma horta', ''));
-    for (const h of currentUser?.hortas || []) selector.add(new Option(h.nome, String(h.id_horta)));
+    for (const h of workspaceGardens()) selector.add(new Option(h.nome, String(h.id_horta)));
     selector.value = selectedHortaId ? String(selectedHortaId) : '';
     document.getElementById('new-plant-button').disabled = !selectedHorta?.pode_editar;
     document.getElementById('new-plant-button').classList.toggle('opacity-50', !selectedHorta?.pode_editar);
@@ -45,8 +46,8 @@ function renderGardenContext() {
 async function initializeGardens() {
     renderGardenContext();
     await loadHortas(1);
-    const id = (currentUser?.hortas || []).some(h => Number(h.id_horta) === selectedHortaId)
-        ? selectedHortaId : (currentUser?.hortas?.[0]?.id_horta || null);
+    const id = workspaceGardens().some(h => Number(h.id_horta) === selectedHortaId)
+        ? selectedHortaId : (workspaceGardens()[0]?.id_horta || null);
     await selectHorta(id, false);
 }
 
@@ -58,10 +59,10 @@ async function refreshGardenAccess(preferredId = selectedHortaId) {
         currentUser = response.data;
         updateUserUI();
         await loadHortas(hortasPage);
-        const id = currentUser.hortas.some(h => Number(h.id_horta) === Number(preferredId))
-            ? Number(preferredId) : (currentUser.hortas[0]?.id_horta || null);
+        const id = workspaceGardens().some(h => Number(h.id_horta) === Number(preferredId))
+            ? Number(preferredId) : (workspaceGardens()[0]?.id_horta || null);
         await selectHorta(id, false);
-    } catch (error) { setFeedback('hortas-feedback', error.message); }
+    } catch (error) { setFeedback('hortas-feedback', error.message, 'error'); }
 }
 
 async function loadHortas(page = 1) {
@@ -79,14 +80,14 @@ async function loadHortas(page = 1) {
         renderHortas();
         setFeedback('hortas-feedback', hortasTotal ? `${hortasTotal} horta(s) com acesso autorizado.` : (currentUser?.pode_criar_horta ? 'Você ainda não possui hortas. Cadastre uma horta na área administrativa.' : 'Você ainda não possui hortas. Peça um convite ao proprietário e abra o link que chegar por e-mail.'));
     } catch (error) {
-        if (request === gardenListVersion) { list.replaceChildren(); setFeedback('hortas-feedback', error.message); }
+        if (request === gardenListVersion) { list.replaceChildren(); setFeedback('hortas-feedback', error.message, 'error'); }
     } finally { if (request === gardenListVersion) list.setAttribute('aria-busy', 'false'); }
 }
 
 function renderHortas() {
     const list = document.getElementById('hortas-list');
     list.innerHTML = hortas.map(h => `
-        <article class="bg-white dark:bg-darkbg-800 rounded-3xl border border-slate-200 dark:border-slate-700 p-6 space-y-4 shadow-sm">
+        <article data-resource-icon="leaf" data-accent="cultivation" data-ui-card="resource" class="ui-card bg-white dark:bg-darkbg-800 rounded-3xl border border-slate-200 dark:border-slate-700 p-6 space-y-4 shadow-sm">
             <div class="flex items-start justify-between gap-3"><h2 class="font-bold text-lg text-slate-900 dark:text-white break-words min-w-0">${escapeHtml(h.nome)}</h2><span class="text-xs text-hydro-600 shrink-0">#${Number(h.id_horta)}</span></div>
             <dl class="text-sm space-y-2 text-slate-600 dark:text-slate-300">
                 <div><dt class="font-semibold">Localização</dt><dd class="break-words">${escapeHtml(h.localizacao || 'Não informada')}</dd></div>
@@ -130,11 +131,12 @@ async function selectHorta(value, goToPlants = true) {
         else if (window.location.hash === '#colaboracao') await loadCollaboration();
         else if (window.location.hash === '#tarefas') await loadTasks();
         else if (window.location.hash === '#monitoramento') await loadMonitoring();
+        else if (window.location.hash === '#tecnica') await loadTechnical();
         else if (['#dashboard','#consumo'].includes(window.location.hash)) await renderMonitoringDashboard();
     } catch (error) {
         if (version === gardensContextVersion) {
             selectedHortaId = null; selectedHorta = null; plantas = [];
-            renderGardenContext(); setFeedback('horta-context-feedback', error.message); renderTablePlantas();
+            renderGardenContext(); setFeedback('horta-context-feedback', error.message, 'error'); renderTablePlantas();
         }
     }
 }
@@ -160,7 +162,7 @@ async function openHortaForm(id = null) {
             document.getElementById('horta-cep').value = editingGarden.cep ?? '';
             document.getElementById('horta-responsavel').textContent = 'Responsável(is): ' + editingGarden.responsaveis.map(u => u.nome).join(', ');
             for (const structure of editingGarden.estruturas) document.getElementById('horta-estrutura-id').add(new Option(structure.nome, String(structure.id_estrutura)));
-        } catch (error) { setFeedback('hortas-feedback', error.message); return; }
+        } catch (error) { setFeedback('hortas-feedback', error.message, 'error'); return; }
     }
     document.getElementById('modal-horta').showModal();
 }
@@ -189,7 +191,7 @@ async function saveHorta(event) {
         document.getElementById('modal-horta').close();
         hortasPage = 1;
         await refreshGardenAccess(response.data.id_horta);
-        setFeedback('hortas-feedback', response.message);
+        setFeedback('hortas-feedback', response.message, 'success');
     });
 }
 
@@ -210,6 +212,6 @@ async function deleteHorta(event) {
         document.getElementById('modal-excluir-horta').close();
         if (selectedHortaId === id) { selectedHortaId = null; selectedHorta = null; }
         await refreshGardenAccess();
-        setFeedback('hortas-feedback', response.message);
+        setFeedback('hortas-feedback', response.message, 'success');
     });
 }

@@ -20,6 +20,8 @@ auth_api(['POST'], function (): void {
         $s->execute([auth_hash($password),$user['id_usuario'],$user['senha_hash']]);
     }
     auth_establish($user);
-    $_SESSION['area'] = $profile['area'];
+    $needsSelection=!array_key_exists('area',$data) && $profile['selecionar_visao'];
+    $profile=auth_activate_area($user,$profile['area']);
+    $profile['selecionar_visao']=$needsSelection;
     send_json(['success'=>true,'data'=>$profile,'csrfToken'=>auth_csrf_token()]);
 });

@@ -1,0 +1,6299 @@
+{
+  "data": "2026-12-07",
+  "origem": "Contas e APIs exclusivamente de teste; Edge/Chromium no Windows",
+  "checks": 1793,
+  "capturas": 350,
+  "errors": [],
+  "rede_externa": [],
+  "amostras": [
+    "administrador-light-dashboard-1920x1080",
+    "administrador-light-consumo-768x1024",
+    "administrador-dark-dialog-infra-390x844",
+    "agricultor-light-op-inicio-390x844",
+    "tecnico-dark-tech-inicio-1366x768",
+    "multifuncional-dark-dialog-visoes-768x1024",
+    "administrador-dark-publico-cadastro-390x844"
+  ],
+  "matriz": [
+    {
+      "name": "administrador-light-dashboard-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 52,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-hortas-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-plantas-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-infraestrutura-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 42,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-monitoramento-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-equipe-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-tarefas-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 46,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-colaboracao-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 57,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-consumo-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-relatorios-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-perfil-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 42,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-configuracoes-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-dialog-infra-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "infra-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 51,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-dialog-horta-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "modal-horta",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 59,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-dashboard-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 52,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-hortas-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-plantas-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-infraestrutura-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 45,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-monitoramento-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-equipe-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-tarefas-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 46,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-colaboracao-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 57,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-consumo-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-relatorios-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-perfil-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 42,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-configuracoes-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-dialog-infra-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "infra-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 51,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-dialog-horta-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "modal-horta",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 59,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-dashboard-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 52,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-hortas-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-plantas-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-infraestrutura-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 45,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-monitoramento-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-equipe-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-tarefas-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 46,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-colaboracao-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 57,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-consumo-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-relatorios-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-perfil-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 42,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-configuracoes-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-dialog-infra-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "infra-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 51,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-dialog-horta-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "modal-horta",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 59,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-dashboard-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 52,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-hortas-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-plantas-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-infraestrutura-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 45,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-monitoramento-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-equipe-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-tarefas-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 46,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-colaboracao-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 57,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-consumo-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-relatorios-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-perfil-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 42,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-configuracoes-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-dialog-infra-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "infra-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 51,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-dialog-horta-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "modal-horta",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 59,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-dashboard-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 52,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-hortas-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-plantas-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-infraestrutura-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 45,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-monitoramento-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-equipe-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-tarefas-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 46,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-colaboracao-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 57,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-consumo-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-relatorios-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-perfil-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 42,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-configuracoes-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-dialog-infra-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "infra-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 51,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-dialog-horta-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "modal-horta",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 59,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-dashboard-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 52,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-hortas-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-plantas-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-infraestrutura-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 45,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-monitoramento-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-equipe-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-tarefas-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 46,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-colaboracao-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 57,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-consumo-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-relatorios-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-perfil-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 42,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-configuracoes-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-dialog-infra-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "infra-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 51,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-dialog-horta-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "modal-horta",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 59,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-dashboard-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 52,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-hortas-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-plantas-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-infraestrutura-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 45,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-monitoramento-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-equipe-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-tarefas-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 46,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-colaboracao-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 57,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-consumo-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-relatorios-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-perfil-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 42,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-configuracoes-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-dialog-infra-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "infra-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 51,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-dialog-horta-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "modal-horta",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 59,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-dashboard-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 52,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-hortas-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-plantas-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-infraestrutura-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 45,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-monitoramento-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-equipe-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-tarefas-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 46,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-colaboracao-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 57,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-consumo-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-relatorios-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-perfil-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 42,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-configuracoes-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-dialog-infra-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "infra-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 51,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-dialog-horta-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "modal-horta",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 59,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-dashboard-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 34,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-hortas-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 26,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-plantas-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 26,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-infraestrutura-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 27,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-monitoramento-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 35,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-equipe-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 20,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-tarefas-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 28,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-colaboracao-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 39,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-consumo-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 18,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-relatorios-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 35,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-perfil-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 24,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-configuracoes-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 18,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-dialog-infra-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "infra-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 33,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-dialog-horta-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "modal-horta",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 41,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-dashboard-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 34,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-hortas-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 26,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-plantas-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 26,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-infraestrutura-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 27,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-monitoramento-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 35,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-equipe-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 20,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-tarefas-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 28,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-colaboracao-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 39,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-consumo-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 18,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-relatorios-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 35,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-perfil-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 24,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-configuracoes-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 18,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-dialog-infra-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "infra-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 33,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-dialog-horta-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "modal-horta",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 41,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-login-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 12,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-cadastro-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 22,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-recuperar-senha-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 7,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-landing-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 29,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-login-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 12,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-cadastro-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 22,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-recuperar-senha-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 7,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-landing-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 29,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-login-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 12,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-cadastro-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 22,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-recuperar-senha-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 7,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-landing-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 29,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-login-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 12,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-cadastro-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 22,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-recuperar-senha-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 7,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-landing-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 29,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-login-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 12,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-cadastro-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 22,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-recuperar-senha-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 7,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-landing-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 29,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-login-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 12,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-cadastro-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 22,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-recuperar-senha-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 7,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-landing-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 29,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-login-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 12,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-cadastro-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 22,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-recuperar-senha-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 7,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-landing-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 29,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-login-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 12,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-cadastro-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 22,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-recuperar-senha-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 7,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-landing-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 29,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-login-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 12,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-cadastro-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 22,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-recuperar-senha-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 7,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-light-publico-landing-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 28,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-login-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 12,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-cadastro-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 22,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-recuperar-senha-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 7,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "administrador-dark-publico-landing-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 28,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:inicio-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 360.96875,
+            "minimum": 240
+          },
+          {
+            "width": 360.984375,
+            "minimum": 240
+          },
+          {
+            "width": 360.96875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:hortas-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 1106.921875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:problemas-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 360.96875,
+            "minimum": 240
+          },
+          {
+            "width": 360.984375,
+            "minimum": 240
+          },
+          {
+            "width": 360.96875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:tarefas-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 547.453125,
+            "minimum": 240
+          },
+          {
+            "width": 547.46875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 40,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-perfil-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-configuracoes-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 30,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:inicio-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 360.96875,
+            "minimum": 240
+          },
+          {
+            "width": 360.984375,
+            "minimum": 240
+          },
+          {
+            "width": 360.96875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:hortas-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 1106.921875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:problemas-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 360.96875,
+            "minimum": 240
+          },
+          {
+            "width": 360.984375,
+            "minimum": 240
+          },
+          {
+            "width": 360.96875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:tarefas-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 547.453125,
+            "minimum": 240
+          },
+          {
+            "width": 547.46875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 40,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-perfil-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-configuracoes-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 30,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:inicio-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 305.609375,
+            "minimum": 240
+          },
+          {
+            "width": 305.609375,
+            "minimum": 240
+          },
+          {
+            "width": 305.609375,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:hortas-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 940.828125,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:problemas-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 305.609375,
+            "minimum": 240
+          },
+          {
+            "width": 305.609375,
+            "minimum": 240
+          },
+          {
+            "width": 305.609375,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:tarefas-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 464.40625,
+            "minimum": 240
+          },
+          {
+            "width": 464.421875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 40,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-perfil-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-configuracoes-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 30,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:inicio-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 305.609375,
+            "minimum": 240
+          },
+          {
+            "width": 305.609375,
+            "minimum": 240
+          },
+          {
+            "width": 305.609375,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:hortas-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 940.828125,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:problemas-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 305.609375,
+            "minimum": 240
+          },
+          {
+            "width": 305.609375,
+            "minimum": 240
+          },
+          {
+            "width": 305.609375,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:tarefas-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 464.40625,
+            "minimum": 240
+          },
+          {
+            "width": 464.421875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 40,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-perfil-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-configuracoes-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 30,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:inicio-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 355.484375,
+            "minimum": 240
+          },
+          {
+            "width": 355.484375,
+            "minimum": 240
+          },
+          {
+            "width": 613.890625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:hortas-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 613.890625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:problemas-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 355.484375,
+            "minimum": 240
+          },
+          {
+            "width": 355.484375,
+            "minimum": 240
+          },
+          {
+            "width": 613.890625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:tarefas-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 300.9375,
+            "minimum": 240
+          },
+          {
+            "width": 300.953125,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 40,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-perfil-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-configuracoes-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 30,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:inicio-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 355.484375,
+            "minimum": 240
+          },
+          {
+            "width": 355.484375,
+            "minimum": 240
+          },
+          {
+            "width": 613.890625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:hortas-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 613.890625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:problemas-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 355.484375,
+            "minimum": 240
+          },
+          {
+            "width": 355.484375,
+            "minimum": 240
+          },
+          {
+            "width": 613.890625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:tarefas-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 300.9375,
+            "minimum": 240
+          },
+          {
+            "width": 300.953125,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 40,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-perfil-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-configuracoes-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 30,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:inicio-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 478.21875,
+            "minimum": 240
+          },
+          {
+            "width": 478.21875,
+            "minimum": 240
+          },
+          {
+            "width": 369.140625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:hortas-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 369.140625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:problemas-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 478.21875,
+            "minimum": 240
+          },
+          {
+            "width": 478.21875,
+            "minimum": 240
+          },
+          {
+            "width": 369.140625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:tarefas-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 478.21875,
+            "minimum": 240
+          },
+          {
+            "width": 369.140625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 40,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-perfil-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-configuracoes-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 30,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:inicio-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 478.21875,
+            "minimum": 240
+          },
+          {
+            "width": 478.21875,
+            "minimum": 240
+          },
+          {
+            "width": 369.140625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:hortas-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 369.140625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:problemas-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 478.21875,
+            "minimum": 240
+          },
+          {
+            "width": 478.21875,
+            "minimum": 240
+          },
+          {
+            "width": 369.140625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 44,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:tarefas-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 478.21875,
+            "minimum": 240
+          },
+          {
+            "width": 369.140625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 40,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-perfil-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-configuracoes-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 30,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:inicio-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 358,
+            "minimum": 240
+          },
+          {
+            "width": 358,
+            "minimum": 240
+          },
+          {
+            "width": 248.921875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:hortas-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 248.921875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 26,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:problemas-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 358,
+            "minimum": 240
+          },
+          {
+            "width": 358,
+            "minimum": 240
+          },
+          {
+            "width": 248.921875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-op:tarefas-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 358,
+            "minimum": 240
+          },
+          {
+            "width": 248.921875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 28,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-perfil-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 24,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-light-configuracoes-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 18,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:inicio-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 358,
+            "minimum": 240
+          },
+          {
+            "width": 358,
+            "minimum": 240
+          },
+          {
+            "width": 248.921875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:hortas-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 248.921875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 26,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:problemas-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 358,
+            "minimum": 240
+          },
+          {
+            "width": 358,
+            "minimum": 240
+          },
+          {
+            "width": 248.921875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-op:tarefas-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 358,
+            "minimum": 240
+          },
+          {
+            "width": 248.921875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 28,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-perfil-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 24,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "agricultor-dark-configuracoes-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 18,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:inicio-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:sensores-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:monitoramento-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:manutencao-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:historico-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-perfil-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-configuracoes-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 30,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:inicio-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:sensores-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:monitoramento-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:manutencao-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:historico-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-perfil-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-configuracoes-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 30,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:inicio-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:sensores-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:monitoramento-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:manutencao-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:historico-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-perfil-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-configuracoes-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 30,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:inicio-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:sensores-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:monitoramento-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:manutencao-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:historico-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-perfil-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-configuracoes-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 30,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:inicio-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:sensores-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:monitoramento-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:manutencao-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:historico-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-perfil-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-configuracoes-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 30,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:inicio-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:sensores-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:monitoramento-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:manutencao-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:historico-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-perfil-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-configuracoes-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 30,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:inicio-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:sensores-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:monitoramento-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:manutencao-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:historico-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-perfil-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-configuracoes-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 30,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:inicio-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:sensores-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:monitoramento-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:manutencao-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:historico-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 32,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-perfil-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 36,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-configuracoes-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 30,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:inicio-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 20,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:sensores-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 31,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:monitoramento-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 31,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:manutencao-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 20,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-tech:historico-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 20,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-perfil-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 24,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-light-configuracoes-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 18,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:inicio-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 20,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:sensores-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 31,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:monitoramento-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 31,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:manutencao-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 20,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-tech:historico-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 20,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-perfil-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 24,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "tecnico-dark-configuracoes-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 18,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-area:administrativa-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-area:agricultor-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 360.96875,
+            "minimum": 240
+          },
+          {
+            "width": 360.984375,
+            "minimum": 240
+          },
+          {
+            "width": 360.96875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 45,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-area:tecnica-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 33,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-dialog:visoes-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "view-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-area:administrativa-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-area:agricultor-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 360.96875,
+            "minimum": 240
+          },
+          {
+            "width": 360.984375,
+            "minimum": 240
+          },
+          {
+            "width": 360.96875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 45,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-area:tecnica-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 33,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-dialog:visoes-1920x1080",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "view-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-area:administrativa-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-area:agricultor-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 305.609375,
+            "minimum": 240
+          },
+          {
+            "width": 305.609375,
+            "minimum": 240
+          },
+          {
+            "width": 305.609375,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 45,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-area:tecnica-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 33,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-dialog:visoes-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "view-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-area:administrativa-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-area:agricultor-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 305.609375,
+            "minimum": 240
+          },
+          {
+            "width": 305.609375,
+            "minimum": 240
+          },
+          {
+            "width": 305.609375,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 45,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-area:tecnica-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 33,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-dialog:visoes-1366x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "view-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-area:administrativa-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-area:agricultor-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 355.484375,
+            "minimum": 240
+          },
+          {
+            "width": 355.484375,
+            "minimum": 240
+          },
+          {
+            "width": 613.890625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 45,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-area:tecnica-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 33,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-dialog:visoes-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "view-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-area:administrativa-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-area:agricultor-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 355.484375,
+            "minimum": 240
+          },
+          {
+            "width": 355.484375,
+            "minimum": 240
+          },
+          {
+            "width": 613.890625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 45,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-area:tecnica-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 33,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-dialog:visoes-1024x768",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "view-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-area:administrativa-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-area:agricultor-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 478.21875,
+            "minimum": 240
+          },
+          {
+            "width": 478.21875,
+            "minimum": 240
+          },
+          {
+            "width": 369.140625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 45,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-area:tecnica-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 33,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-dialog:visoes-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "view-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-area:administrativa-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 53,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-area:agricultor-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 478.21875,
+            "minimum": 240
+          },
+          {
+            "width": 478.21875,
+            "minimum": 240
+          },
+          {
+            "width": 369.140625,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 45,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-area:tecnica-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 33,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-dialog:visoes-768x1024",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "view-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 38,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-area:administrativa-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 35,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-area:agricultor-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 358,
+            "minimum": 240
+          },
+          {
+            "width": 358,
+            "minimum": 240
+          },
+          {
+            "width": 248.921875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 33,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-area:tecnica-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 21,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-light-dialog:visoes-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "view-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 26,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-area:administrativa-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 35,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-area:agricultor-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [
+          {
+            "width": 358,
+            "minimum": 240
+          },
+          {
+            "width": 358,
+            "minimum": 240
+          },
+          {
+            "width": 248.921875,
+            "minimum": 240
+          }
+        ],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 33,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-area:tecnica-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": []
+      },
+      "contrast": {
+        "checked": 21,
+        "failures": [],
+        "review": []
+      }
+    },
+    {
+      "name": "multifuncional-dark-dialog:visoes-390x844",
+      "geometry": {
+        "root": true,
+        "main": true,
+        "images": [],
+        "icons": [],
+        "filters": [],
+        "dialogs": [
+          {
+            "id": "view-dialog",
+            "inside": true
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 26,
+        "failures": [],
+        "review": []
+      }
+    }
+  ]
+}

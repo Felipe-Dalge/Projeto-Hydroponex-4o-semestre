@@ -36,13 +36,13 @@ try {
     echo "OK: parâmetro com acentos/emoji preservado; utf8mb4 e sessão UTC.\n";
     if (in_array('--schema', $args, true)) {
         $statement = $pdo->prepare('SELECT versao FROM schema_version WHERE versao = :versao');
-        $statement->execute(['versao' => '1.7.0']);
-        if ($statement->fetchColumn() !== '1.7.0') throw new RuntimeException('Schema esperado ausente.');
+        $statement->execute(['versao' => '1.9.0']);
+        if ($statement->fetchColumn() !== '1.9.0') throw new RuntimeException('Schema esperado ausente.');
         $statement->closeCursor();
         $collation=$profile['collation'];
         $count = $pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_type='BASE TABLE' AND engine='InnoDB' AND table_collation='$collation'")->fetchColumn();
-        if ((int)$count !== 28) throw new RuntimeException('Inventário do schema divergente.');
-        echo "OK: schema 1.7.0 e 28 tabelas InnoDB/utf8mb4 encontrados.\n";
+        if ((int)$count !== 30) throw new RuntimeException('Inventário do schema divergente.');
+        echo "OK: schema 1.9.0 e 30 tabelas InnoDB/utf8mb4 encontrados.\n";
     }
 } catch (DatabaseConnectionException $error) {
     fwrite(STDERR, 'FALHA: ' . $error->getMessage() . "\n");

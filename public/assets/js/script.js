@@ -1,95 +1,17 @@
-        // --- GERENCIAMENTO DE TEMA (MODO ESCURO / CLARO) ---
-        let currentTheme = localStorage.getItem('hydro_theme') || 'light';
-
-        function initTheme() {
-            setTheme(currentTheme);
-        }
-
-        function toggleTheme() {
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            setTheme(newTheme);
-        }
-
-        function setTheme(theme) {
-            currentTheme = theme;
-            localStorage.setItem('hydro_theme', theme);
-
-            const html = document.documentElement;
-
-            // Desliga as transições da página inteira por um instante: evita que o
-            // navegador anime centenas de elementos com dark: ao mesmo tempo.
-            html.classList.add('theme-switching');
-
-            // Aplica a classe 'dark' já com as transições desligadas -> troca instantânea.
-            html.classList.toggle('dark', theme === 'dark');
-
-            // Força o navegador a processar o novo estilo agora (sem isso, o
-            // "remove" logo abaixo seria agrupado junto com a troca e as
-            // transições nunca chegariam a ser desligadas de fato).
-            void html.offsetHeight;
-
-            // Religa as transições logo depois que o novo tema já foi pintado na
-            // tela, para que hovers e outras interações continuem suaves normalmente.
-            requestAnimationFrame(() => {
-                requestAnimationFrame(() => html.classList.remove('theme-switching'));
-            });
-
-            const btnLight = document.getElementById('theme-btn-light');
-            const btnDark = document.getElementById('theme-btn-dark');
-            if (btnLight && btnDark) {
-                const activeCls = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-hydro-500 text-white shadow-sm";
-                const inactiveCls = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white";
-                btnLight.className = theme === 'dark' ? inactiveCls : activeCls;
-                btnDark.className = theme === 'dark' ? activeCls : inactiveCls;
-            }
-
-            // Atualiza as cores dos gráficos já existentes (sem destruir/recriar).
-            requestAnimationFrame(updateChartsTheme);
-        }
-
-        // Atualiza apenas as cores dos gráficos Chart.js já instanciados, in-place.
-        // Muito mais rápido do que destruir e recriar os gráficos a cada troca de tema.
-        function updateChartsTheme() {
-            const textColor = getChartTextColor();
-            const gridColor = getChartGridColor();
-
-            [chartConsumoDash, chartStatusDash, chartConsumoComp].forEach(chart => {
-                if (!chart) return;
-                if (chart.options.scales) {
-                    if (chart.options.scales.x) {
-                        chart.options.scales.x.ticks.color = textColor;
-                        chart.options.scales.x.grid.color = gridColor;
-                    }
-                    if (chart.options.scales.y) {
-                        chart.options.scales.y.ticks.color = textColor;
-                        chart.options.scales.y.grid.color = gridColor;
-                    }
-                }
-                if (chart.options.plugins && chart.options.plugins.legend) {
-                    chart.options.plugins.legend.labels.color = textColor;
-                }
-            });
-
-            // O gráfico comparativo de consumo tem uma cor de barra que também
-            // depende do tema.
-            if (chartConsumoComp) {
-                chartConsumoComp.data.datasets[0].backgroundColor = currentTheme === 'dark' ? '#475569' : '#cbd5e1';
-            }
-
-            // 'none' desativa a animação de atualização, tornando a troca instantânea.
-            [chartConsumoDash, chartStatusDash, chartConsumoComp].forEach(chart => {
-                if (chart) chart.update('none');
-            });
-        }
+        // Compatibilidade com as chamadas existentes; o estado pertence a HydroTheme.
+        function initTheme() { HydroTheme.syncControls(); }
+        function setTheme(theme) { return HydroTheme.setPreference(theme); }
+        function toggleTheme() { setTheme(HydroTheme.resolved === 'dark' ? 'light' : 'dark'); }
+        function updateChartsTheme() { if (typeof HydroUI !== 'undefined') HydroUI.refreshTheme(); }
 
         // Identidade e CSRF existem somente em memória; sessão autenticada fica no servidor.
-        localStorage.removeItem('hydro_user'); // Remove o perfil demonstrativo de versões anteriores.
+        try { localStorage.removeItem('hydro_user'); } catch (_) { /* Armazenamento bloqueado não impede a sessão PHP. */ }
         let currentUser = null;
         let plantas = [];
         let csrfToken = '';
         let editingPlantaId = null;
         let authReady = false;
-        const defaultAvatar = 'assets/images/ImagemLogoSite.png';
+        const defaultAvatar = 'assets/images/avatar-placeholder.svg';
 
         async function refreshCsrf() {
             const response = await fetch('php/api/session.php', { credentials: 'same-origin', cache: 'no-store' });
@@ -102,6 +24,9 @@
             if (method !== 'GET' && !csrfToken) await refreshCsrf();
             const requestUser = currentUser?.id;
             const requestToken = csrfToken;
+            const contextEpoch=typeof workspaceEpoch==='number'?workspaceEpoch:0;
+            const domainRequest=!/php\/api\/(auth\/|session\.php|perfil\.php)/.test(path);
+            const staleView=()=>domainRequest && typeof workspaceEpoch==='number' && contextEpoch!==workspaceEpoch;
             const sessionCurrent = () => currentUser?.id === requestUser && csrfToken === requestToken;
             const options = { method, credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } };
             if (signal) options.signal = signal;
@@ -120,6 +45,7 @@
                 const disposition = response.headers.get('Content-Disposition') || '';
                 const candidate = /filename="([^"]+)"/i.exec(disposition)?.[1] || '';
                 const filename = /^hydroponex_relatorio_\d{4}-\d{2}-\d{2}_\d{4}-\d{2}-\d{2}\.pdf$/.test(candidate) ? candidate : 'hydroponex_relatorio.pdf';
+                if(staleView())throw new Error('A visão mudou. Solicite os dados novamente.');
                 return { blob, filename };
             }
             let data;
@@ -140,6 +66,7 @@
             }
             if (sessionCurrent() && data.csrfToken) csrfToken = data.csrfToken;
             if (responseType === 'pdf') throw new Error('O servidor retornou JSON em vez do PDF. Nenhum arquivo foi baixado.');
+            if(staleView())throw new Error('A visão mudou. Solicite os dados novamente.');
             return data;
         }
 
@@ -182,7 +109,7 @@
                 if (window.location.hash === '#dashboard') renderDashboard();
             } catch (error) {
                 if (garden === selectedHortaId && version === gardensContextVersion) {
-                    plantas = []; renderTablePlantas(); setFeedback('plantas-feedback', error.message);
+                    plantas = []; renderTablePlantas(); setFeedback('plantas-feedback', error.message, 'error');
                 }
                 throw error;
             }
@@ -214,9 +141,9 @@
             lucide.createIcons();
             updateUserUI();
             try { await initializeApi(); }
-            catch (_) { setFeedback('login-feedback', 'Não foi possível conectar ao servidor. Confira a configuração local.'); }
+            catch (_) { setFeedback('login-feedback', 'Não foi possível conectar ao servidor. Confira a configuração local.', 'error'); }
             authReady = true;
-            const hash = window.location.hash.replace('#', '') || (currentUser && !administrativeWorkspace() ? 'operacao' : 'landing');
+            const hash = window.location.hash.replace('#', '') || (currentUser ? workspaceHome() : 'landing');
             navigateTo(hash);
             if (currentUser) startSensorSimulator();
             window.addEventListener('hashchange', () => {
@@ -236,9 +163,11 @@
         function navigateTo(pageId) {
             const publicPages = ['landing', 'login', 'cadastro', 'recuperar-senha'];
             if (!currentUser && !publicPages.includes(pageId)) pageId = 'login';
-            if (currentUser && !administrativeWorkspace() && ['dashboard','hortas','plantas','infraestrutura','monitoramento','consumo','equipe','tarefas','relatorios'].includes(pageId)) {
+            if (currentUser?.area === 'tecnica' && ![...publicPages,'perfil','configuracoes','tecnica','monitoramento'].includes(pageId)) pageId = 'tecnica';
+            if (currentUser && currentUser.area !== 'tecnica' && pageId === 'tecnica') pageId = workspaceHome();
+            if (currentUser && currentUser.area==='agricultor' && ['dashboard','hortas','plantas','infraestrutura','monitoramento','consumo','equipe','tarefas','relatorios'].includes(pageId)) {
                 operationalMode = pageId === 'hortas' ? 'hortas' : (pageId === 'plantas' ? 'problemas' : 'inicio');
-                pageId = 'operacao';
+                pageId = workspaceHome();
             }
             if (pageId === 'equipe' && !administrativeWorkspace()) pageId = 'hortas';
             if (window.location.hash !== '#' + pageId) window.location.hash = pageId;
@@ -254,7 +183,9 @@
             }
 
             const isPublicPage = ['landing', 'login', 'cadastro', 'recuperar-senha'].includes(pageId);
+            document.getElementById('workspace-context').classList.toggle('hidden', isPublicPage);
             document.getElementById('horta-context').classList.toggle('hidden', isPublicPage || ['perfil','configuracoes','relatorios'].includes(pageId));
+            for(const button of document.querySelectorAll('[data-garden-manage]'))button.hidden=currentUser?.area==='tecnica';
             document.getElementById('horta-selection-controls').style.display = pageId === 'operacao' ? 'none' : '';
             document.getElementById('horta-context-feedback').hidden = pageId === 'operacao';
             const appSidebar = document.getElementById('app-sidebar');
@@ -282,7 +213,9 @@
             if (pageId !== 'operacao') clearOperational();
             if (pageId !== 'tarefas') clearManagedTasks();
             if (pageId !== 'relatorios') suspendReports();
-            if (pageId === 'relatorios') {
+            if (pageId === 'tecnica') {
+                loadTechnical();
+            } else if (pageId === 'relatorios') {
                 loadReports();
             } else if (pageId === 'tarefas') {
                 loadTasks();
@@ -310,6 +243,7 @@
         }
 
         function updateActiveNavLinks(pageId) {
+            if (typeof HydroUI !== 'undefined') { HydroUI.updateNavigation(pageId); return; }
             document.querySelectorAll('.nav-link').forEach(btn => {
                 if (btn.dataset.page === pageId) {
                     btn.classList.add('bg-hydro-50', 'dark:bg-hydro-950/60', 'text-hydro-700', 'dark:text-hydro-400', 'font-bold');
@@ -322,19 +256,21 @@
         }
 
         // --- PERFIL E AUTENTICAÇÃO ---
-        function setFeedback(id, message) {
+        function setFeedback(id, message, kind) {
             const element = document.getElementById(id);
-            if (element) element.textContent = message;
+            if (typeof HydroUI !== 'undefined') HydroUI.feedback(element, message, kind);
+            else if (element) element.textContent = message;
         }
 
         function updateUserUI() {
             renderWorkspace();
             document.getElementById('header-user-name').textContent = currentUser?.nome || 'Visitante';
             document.getElementById('dash-user-name').textContent = currentUser?.nome || 'usuário';
-            document.getElementById('header-avatar').src = currentUser?.avatar_url || defaultAvatar;
+            HydroMedia.avatar(document.getElementById('header-avatar'), currentUser?.avatar_url);
         }
 
         function clearAuthentication() {
+            const wasAuthenticated=Boolean(currentUser);workspaceEpoch++;document.getElementById('view-dialog').close();
             currentUser = null; plantas = []; csrfToken = '';
             resetReports();
             clearGardens();
@@ -346,6 +282,7 @@
             document.querySelectorAll('#view-perfil input').forEach(input => { input.value = ''; });
             document.getElementById('profile-avatar-preview').src = defaultAvatar;
             closeModalNovaPlanta(); closeMobileMenu(); updateUserUI();
+            if(wasAuthenticated)announceWorkspace();
         }
 
         async function authForm(event, feedback, action) {
@@ -353,10 +290,11 @@
             const button = event.target.querySelector('button[type="submit"]');
             if (button.disabled) return;
             button.disabled = true;
+            if (typeof HydroUI !== 'undefined') HydroUI.loading(button, true);
             setFeedback(feedback, '');
             try { await action(); }
-            catch (error) { setFeedback(feedback, error.message || 'Não foi possível concluir a operação.'); }
-            finally { button.disabled = false; }
+            catch (error) { setFeedback(feedback, error.message || 'Não foi possível concluir a operação.', 'error'); }
+            finally { button.disabled = false; if (typeof HydroUI !== 'undefined') HydroUI.loading(button, false); }
         }
 
         async function handleLogin(event) {
@@ -372,11 +310,13 @@
                 } finally { password.value = ''; }
                 currentUser = response.data;
                 updateUserUI();
-                navigateTo(administrativeWorkspace() ? 'dashboard' : 'operacao');
+                navigateTo(workspaceHome());
                 try { await initializeGardens(); }
                 catch (error) { showApiError(error.message); }
                 if (!currentUser?.hortas.length && administrativeWorkspace()) navigateTo('hortas');
                 if (document.getElementById('toggle-simulador').checked) startSensorSimulator();
+                announceWorkspace();
+                if(response.data.selecionar_visao)openViewSelector();
             });
         }
 
@@ -385,16 +325,17 @@
                 const password = document.getElementById('register-password');
                 let response;
                 try {
+                    const selection=registrationSelection(event.target);
                     response = await backendRequest('php/api/auth/cadastro.php', 'POST', {
                         nome: document.getElementById('register-name').value,
                         email: document.getElementById('register-email').value,
                         senha: password.value,
-                        perfil_entrada: event.target.elements.perfil_entrada.value
+                        ...selection
                     });
                 } finally { password.value = ''; }
                 document.getElementById('login-email').value = document.getElementById('register-email').value;
-                document.getElementById('login-area').value = event.target.elements.perfil_entrada.value === 'agricultor' ? 'agricultor' : 'administrativa';
-                setFeedback('login-feedback', response.message);
+                document.getElementById('login-area').value = '';
+                setFeedback('login-feedback', response.message, 'success');
                 navigateTo('login');
             });
         }
@@ -416,20 +357,16 @@
 
         function loadProfileForm() {
             if (!currentUser) return;
+            document.getElementById('profile-functions').textContent=(currentUser.perfis||[]).map(p=>profileLabels[p]||p).join(' · ');
             document.getElementById('profile-name').value = currentUser.nome;
             document.getElementById('profile-email').value = currentUser.email;
             document.getElementById('profile-avatar-url').value = currentUser.avatar_url || '';
-            document.getElementById('profile-avatar-preview').src = currentUser.avatar_url || defaultAvatar;
+            HydroMedia.avatar(document.getElementById('profile-avatar-preview'), currentUser.avatar_url);
             document.querySelectorAll('#view-perfil input[type="password"]').forEach(input => { input.value = ''; });
         }
 
         function updateProfileAvatarPreview(value) {
-            try {
-                const url = new URL(value);
-                if (url.protocol === 'https:' && !url.username && !url.password) document.getElementById('profile-avatar-preview').src = url.href;
-            } catch (_) {
-                if (!value) document.getElementById('profile-avatar-preview').src = defaultAvatar;
-            }
+            HydroMedia.avatar(document.getElementById('profile-avatar-preview'), value);
         }
 
         async function handleSaveProfile(event) {
@@ -451,7 +388,7 @@
                     const response = await backendRequest('php/api/perfil.php', 'PATCH', payload);
                     currentUser = response.data;
                     updateUserUI();
-                    setFeedback('profile-feedback', response.message);
+                    setFeedback('profile-feedback', response.message, 'success');
                 } finally {
                     currentPassword.value = newPassword.value = confirmation.value = '';
                 }
@@ -469,7 +406,7 @@
                 } finally { password.value = ''; }
                 clearAuthentication();
                 navigateTo('login');
-                setFeedback('login-feedback', 'Sua conta foi excluída.');
+                setFeedback('login-feedback', 'Sua conta foi excluída.', 'success');
                 try { await refreshCsrf(); } catch (_) { /* Refeito antes de enviar outro formulário. */ }
             });
         }
@@ -498,7 +435,7 @@
                         <td class="p-4 text-slate-600 dark:text-slate-300">${escapeHtml(p.temp)} °C</td>
                         <td class="p-4 text-slate-600 dark:text-slate-300">${escapeHtml(p.nutrientes)} ppm</td>
                         <td class="p-4">
-                            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${p.status === 'Normal' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : p.status === 'Atenção' ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'}">
+                            <span data-ui-status="${p.status === 'Normal' ? 'success' : p.status === 'Atenção' ? 'warning' : 'error'}" class="px-2.5 py-1 rounded-full text-xs font-bold ${p.status === 'Normal' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : p.status === 'Atenção' ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'}">
                                 ${escapeHtml(p.status)}
                             </span>
                         </td>
@@ -557,11 +494,11 @@
 
         // --- RENDERIZAÇÃO ADAPTATIVA DE GRÁFICOS (CHART.JS) PARA MODO ESCURO ---
         function getChartTextColor() {
-            return currentTheme === 'dark' ? '#94a3b8' : '#64748b';
+            return getComputedStyle(document.documentElement).getPropertyValue('--ui-chart-text').trim();
         }
 
         function getChartGridColor() {
-            return currentTheme === 'dark' ? 'rgba(51, 65, 85, 0.4)' : 'rgba(226, 232, 240, 0.8)';
+            return getComputedStyle(document.documentElement).getPropertyValue('--ui-chart-grid').trim();
         }
 
         function renderConsumoPage() { renderMonitoringDashboard(); }

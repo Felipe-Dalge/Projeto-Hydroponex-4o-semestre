@@ -1,0 +1,42 @@
+/* Tokens compartilhados: Tailwind e gráficos leem esta mesma fonte. */
+:root {
+ color-scheme:light;
+ --hydro-50:#f0fdf4;--hydro-100:#dcfce7;--hydro-200:#bbf7d0;--hydro-300:#86efac;--hydro-400:#4ade80;--hydro-500:#22c55e;--hydro-600:#16a34a;--hydro-700:#15803d;--hydro-800:#166534;--hydro-900:#14532d;--hydro-950:#052e16;
+ --water-50:#f0f9ff;--water-100:#e0f2fe;--water-200:#bae6fd;--water-300:#7dd3fc;--water-400:#38bdf8;--water-500:#0ea5e9;--water-600:#0284c7;--water-700:#0369a1;--water-800:#075985;--water-900:#0c4a6e;--water-950:#082f49;
+ --darkbg-700:#334155;--darkbg-800:#1e293b;--darkbg-900:#0f172a;
+ --ui-inverse-surface:var(--darkbg-900);--ui-inverse-text:#cbd5e1;--ui-gradient-start:var(--hydro-700);--ui-gradient-end:var(--water-700);
+ --ui-background:#f8fafc;--ui-surface:#fff;--ui-surface-muted:#f1f5f9;--ui-text:#0f172a;--ui-muted:#475569;--ui-placeholder:#64748b;--ui-border:#e2e8f0;--ui-control-border:#64748b;--ui-control-bg:#fff;
+ --ui-primary:var(--hydro-700);--ui-primary-hover:var(--hydro-800);--ui-on-primary:#fff;
+ --ui-info:var(--water-800);--ui-info-bg:var(--water-50);--ui-info-border:var(--water-200);--ui-info-solid:var(--water-700);--ui-info-hover:var(--water-800);--ui-on-info:#fff;
+ --ui-success:#166534;--ui-success-bg:#f0fdf4;--ui-success-border:#86efac;
+ --ui-warning:#92400e;--ui-warning-bg:#fffbeb;--ui-warning-border:#fcd34d;
+ --ui-danger:#b91c1c;--ui-danger-hover:#991b1b;--ui-danger-bg:#fef2f2;--ui-danger-border:#fca5a5;--ui-on-danger:#fff;
+ --ui-neutral:#475569;--ui-neutral-bg:#f1f5f9;--ui-neutral-border:#cbd5e1;
+ --ui-focus:var(--water-700);--ui-overlay:rgb(15 23 42 / .58);--ui-nav-active-bg:var(--hydro-50);--ui-nav-active:var(--hydro-800);--ui-nav-hover:var(--ui-surface-muted);
+ --ui-shadow:0 1px 2px rgb(15 23 42 / .04),0 6px 18px rgb(15 23 42 / .025);--ui-dialog-shadow:0 20px 60px rgb(15 23 42 / .2);
+ --ui-cultivation-ink:var(--ui-primary);--ui-cultivation-soft:var(--ui-success-bg);--ui-cultivation-line:var(--ui-success-border);
+ --ui-water-ink:var(--ui-info);--ui-water-soft:var(--ui-info-bg);--ui-water-line:var(--ui-info-border);
+ --ui-workspace-ink:var(--ui-primary);--ui-workspace-soft:var(--ui-success-bg);--ui-workspace-line:var(--ui-success-border);
+ --ui-hover-shadow:0 3px 12px rgb(15 23 42 / .075);--ui-stat-number:2rem;
+ --ui-font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ --ui-text-xs:.75rem;--ui-text-sm:.875rem;--ui-text-base:.9375rem;--ui-text-lg:1.125rem;--ui-title:clamp(1.5rem,2vw,1.875rem);--ui-section:1.125rem;--ui-number:1.75rem;
+ --ui-space-1:.25rem;--ui-space-2:.5rem;--ui-space-3:.75rem;--ui-space-4:1rem;--ui-space-6:1.5rem;--ui-space-8:2rem;--ui-space-12:3rem;
+ --ui-radius-sm:.5rem;--ui-radius-control:.75rem;--ui-radius-card:1rem;--ui-radius-panel:1.25rem;--ui-control-height:2.75rem;--ui-icon-size:1.125rem;--ui-motion:140ms;
+ --ui-chart-tooltip-bg:var(--ui-surface);--ui-chart-tooltip-text:var(--ui-text);
+ --ui-chart-blue:var(--water-700);--ui-chart-green:var(--hydro-700);--ui-chart-amber:#a16207;--ui-chart-red:#be123c;--ui-chart-neutral:#475569;--ui-chart-text:var(--ui-muted);--ui-chart-grid:var(--ui-border);
+}
+.dark {
+ color-scheme:dark;
+ --ui-gradient-start:var(--hydro-300);--ui-gradient-end:var(--water-300);
+ --ui-background:var(--darkbg-900);--ui-surface:var(--darkbg-800);--ui-surface-muted:var(--darkbg-700);--ui-text:#f1f5f9;--ui-muted:#cbd5e1;--ui-placeholder:#94a3b8;--ui-border:#475569;--ui-control-border:#64748b;--ui-control-bg:#111c30;
+ --ui-primary:var(--hydro-300);--ui-primary-hover:var(--hydro-200);--ui-on-primary:var(--hydro-950);
+ --ui-info:var(--water-200);--ui-info-bg:#102d42;--ui-info-border:#155e75;--ui-info-solid:var(--water-300);--ui-info-hover:var(--water-200);--ui-on-info:var(--water-950);
+ --ui-success:#86efac;--ui-success-bg:#103925;--ui-success-border:#166534;--ui-warning:#fde68a;--ui-warning-bg:#422f0c;--ui-warning-border:#92400e;
+ --ui-danger:#fecaca;--ui-danger-hover:#fca5a5;--ui-danger-bg:#451a1a;--ui-danger-border:#991b1b;--ui-on-danger:#450a0a;
+ --ui-neutral:#cbd5e1;--ui-neutral-bg:#28364a;--ui-neutral-border:#64748b;--ui-focus:var(--water-300);--ui-nav-active-bg:var(--hydro-950);--ui-nav-active:var(--hydro-200);--ui-nav-hover:var(--darkbg-700);
+ --ui-shadow:0 1px 0 rgb(255 255 255 / .03);--ui-dialog-shadow:0 20px 60px rgb(0 0 0 / .45);
+ --ui-chart-blue:var(--water-300);--ui-chart-green:var(--hydro-300);--ui-chart-amber:#fcd34d;--ui-chart-red:#fda4af;--ui-chart-neutral:#cbd5e1;
+}
+
+/* A visão altera somente os acentos de orientação, nunca permissões ou visibilidade. */
+html[data-workspace="tecnica"] {--ui-workspace-ink:var(--ui-water-ink);--ui-workspace-soft:var(--ui-water-soft);--ui-workspace-line:var(--ui-water-line)}

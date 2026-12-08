@@ -12,10 +12,10 @@ auth_api(['GET', 'POST', 'PATCH', 'DELETE'], function (): void {
     if (!$gardens) auth_error(403, 'Sua conta não gerencia acessos a nenhuma horta.');
 
     if ($method === 'GET') {
-        $s = $pdo->prepare("SELECT u.id_usuario,u.nome,u.email,h.id_horta,h.nome AS horta,m.criado_em AS vinculado_em
+        $s = $pdo->prepare("SELECT u.id_usuario,u.nome,u.email,h.id_horta,h.nome AS horta,m.papel,m.criado_em AS vinculado_em
             FROM usuario_horta dono
             JOIN horta h ON h.id_horta=dono.id_horta AND h.arquivada_em IS NULL
-            JOIN usuario_horta m ON m.id_horta=h.id_horta AND m.papel='agricultor'
+            JOIN usuario_horta m ON m.id_horta=h.id_horta AND m.papel IN ('agricultor','tecnico')
             JOIN usuario u ON u.id_usuario=m.id_usuario AND u.ativo=1 AND u.excluido_em IS NULL
             WHERE dono.id_usuario=? AND dono.papel='proprietario' ORDER BY u.nome,u.id_usuario,h.nome,h.id_horta");
         $s->execute([$issuer]);
@@ -24,7 +24,7 @@ auth_api(['GET', 'POST', 'PATCH', 'DELETE'], function (): void {
             $key = $row['id_usuario'];
             $members[$key] ??= ['id_usuario' => $key, 'nome' => $row['nome'], 'email' => $row['email'], 'hortas' => []];
             $members[$key]['hortas'][] = ['id_horta' => $row['id_horta'], 'nome' => $row['horta'],
-                'vinculado_em' => $row['vinculado_em'], 'estado' => 'ativo'];
+                'vinculado_em' => $row['vinculado_em'], 'estado' => 'ativo', 'papel'=>$row['papel']];
         }
         $s = $pdo->prepare("SELECT c.id_convite,c.email,c.papel,c.criado_em,c.expira_em,c.aceito_em,c.recusado_em,c.cancelado_em,
             CASE WHEN c.aceito_em IS NOT NULL THEN 'aceito' WHEN c.recusado_em IS NOT NULL THEN 'recusado'
@@ -48,9 +48,12 @@ auth_api(['GET', 'POST', 'PATCH', 'DELETE'], function (): void {
                 $invites[$key]['hortas'][] = ['id_horta' => $row['id_horta'], 'nome' => $row['horta']];
             }
         }
+        $farmers=[];
+        foreach($members as $member){$member['hortas']=array_values(array_filter($member['hortas'],static fn(array $h):bool=>$h['papel']==='agricultor'));if($member['hortas'])$farmers[]=$member;}
         send_json(['success' => true, 'data' => [
             'hortas' => $gardens,
-            'agricultores' => array_values($members),
+            'agricultores' => $farmers,
+            'membros' => array_values($members),
             'convites' => array_values(array_filter($invites, static fn(array $invite): bool => (bool)$invite['hortas'])),
         ]]);
     }
@@ -60,6 +63,6 @@ auth_api(['GET', 'POST', 'PATCH', 'DELETE'], function (): void {
         team_cancel($pdo, $issuer, garden_id($data['id_convite'] ?? null));
         send_json(['success' => true]);
     }
-    $delivery = team_prepare_delivery($pdo, $issuer, auth_body($method === 'POST' ? ['email', 'hortas'] : ['id_convite']), $method === 'PATCH');
+    $delivery = team_prepare_delivery($pdo, $issuer, auth_body($method === 'POST' ? ['email', 'hortas', 'papel'] : ['id_convite']), $method === 'PATCH');
     send_json(['success' => true, 'data' => team_deliver($pdo, $delivery)], $method === 'POST' ? 201 : 200);
 });

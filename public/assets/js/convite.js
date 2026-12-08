@@ -2,10 +2,12 @@
 
 let inviteToken = location.hash.slice(1);
 history.replaceState(null, '', location.pathname);
+// Outro link de convite na mesma aba é um novo documento, sem reutilizar o token anterior.
+window.addEventListener('hashchange',()=>{if(location.hash)location.reload();});
 let inviteCsrf = '';
 let inviteBusy = false;
 const byId = id => document.getElementById(id);
-const statusText = message => { byId('invite-status').textContent = message; };
+const statusText = (message, kind) => { HydroUI.feedback(byId('invite-status'), message, kind); };
 
 async function inviteRequest(path, data) {
     const options = { credentials: 'same-origin', headers: { Accept: 'application/json' } };
@@ -47,6 +49,9 @@ async function lookupOffer() {
     showInviteForm(null);
     byId('invite-switch-account').hidden = false;
     const offer = await inviteRequest('convite_email.php', { token: inviteToken, acao: 'consultar' });
+    byId('invite-offer-role').textContent=offer.papel==='tecnico'?'Ao aceitar, você recebe acesso técnico somente às hortas listadas. Configuração dos sensores depende de autorização adicional.':'Ao aceitar, você confirma o e-mail e recebe acesso como agricultor às hortas listadas.';
+    byId('invite-enable-technical-label').hidden=!offer.requer_funcao_tecnica;
+    byId('invite-enable-technical').checked=false;
     byId('invite-offer-gardens').replaceChildren(...offer.hortas.map(garden => {
         const item = document.createElement('li');
         item.textContent = garden.nome;
@@ -60,13 +65,13 @@ async function inviteOperation(operation) {
     if (inviteBusy) return;
     inviteBusy = true;
     const buttons = Array.from(document.querySelectorAll('button'));
-    buttons.forEach(button => { button.disabled = true; });
+    buttons.forEach(button => { button.disabled = true; HydroUI.loading(button, true); });
     statusText('Aguarde…');
     try { await operation(); }
-    catch (error) { statusText(error.message); }
+    catch (error) { statusText(error.message, 'error'); }
     finally {
         inviteBusy = false;
-        buttons.forEach(button => { button.disabled = false; });
+        buttons.forEach(button => { button.disabled = false; HydroUI.loading(button, false); });
     }
 }
 
@@ -82,7 +87,7 @@ for (const [mode, route] of [['login', 'login'], ['register', 'cadastro']]) {
         const data = Object.fromEntries(new FormData(form));
         form.elements.senha.value = '';
         inviteOperation(async () => {
-            if (mode === 'register') data.perfil_entrada = 'agricultor';
+            if (mode === 'register') {data.perfis=[data.funcao];data.modalidade='individual';delete data.funcao;}
             await inviteRequest(`auth/${route}.php`, data);
             if (mode === 'login') {
                 await lookupOffer();
@@ -105,7 +110,8 @@ byId('invite-switch-account').onclick = () => inviteOperation(async () => {
 });
 for (const [button, action] of [['invite-accept', 'aceitar'], ['invite-decline', 'recusar']]) {
     byId(button).onclick = () => inviteOperation(async () => {
-        await inviteRequest('convite_email.php', { token: inviteToken, acao: action });
+        await inviteRequest('convite_email.php', { token: inviteToken, acao: action,habilitar_funcao_tecnica:byId('invite-enable-technical').checked });
+        if(typeof BroadcastChannel==='function'){const channel=new BroadcastChannel('hydroponex-visoes');channel.postMessage({type:'atualizar-visao'});channel.close();}
         inviteToken = '';
         byId('invite-offer').hidden = true;
         byId('invite-switch-account').hidden = true;

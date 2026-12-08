@@ -10,6 +10,8 @@ erDiagram
     cep o|--o{ horta : endereco
     usuario o|--o{ cultura : cria_catalogo_pessoal
     usuario o|--o{ nutriente : cria_catalogo_pessoal
+    usuario ||--|{ usuario_perfil : funcoes_da_conta
+    perfil_funcional ||--o{ usuario_perfil : catalogo
     usuario ||--o{ usuario_horta : participa
     horta ||--o{ usuario_horta : membros
     horta ||--o{ horta_convite : convites
@@ -31,6 +33,7 @@ erDiagram
     usuario ||--o{ horta_tarefa : cria
     usuario o|--o{ horta_tarefa : responsavel_opcional
     usuario ||--o{ horta_registro : registra
+    sensor o|--o{ horta_registro : inspecao_manutencao_calibracao
     usuario ||--o{ token_usuario : recebe
     horta ||--o{ horta_cultura : habilita
     cultura ||--o{ horta_cultura : catalogo
@@ -265,3 +268,11 @@ O schema 1.5.0 adiciona convites por e-mail. Cada convite pode oferecer várias 
 O schema 1.6.0 vincula opcionalmente tarefas e registros a uma planta da mesma horta e registra a data das novas conclusões. [Painel operacional](../apis/OPERACIONAL.md)
 
 O schema 1.7.0 amplia a tarefa com responsável opcional, prioridade, prazo, versão e leitura de origem. Histórico e intervenções usam a chave composta da tarefa e da horta. A atribuição exige vínculo operacional atual no momento da gravação, mas a referência ao usuário permanece após revogação para preservar a autoria. [Tarefas e transições](../apis/TAREFAS.md)
+
+## Funções multifuncionais — 1.8.0
+
+usuario_perfil (PK id_usuario/perfil, FK ao catálogo) permite 1–3 funções por conta, mínimo mantido pela aplicação e validado no diagnóstico. Trigger associa perfil_entrada em INSERTs legados. usuario_horta mantém um papel por vínculo e acrescenta técnico, tecnico_parametros e tecnico_estado. As flags são falsas inicialmente e não promovem conta ou papel. horta_registro admite inspeção/manutenção/calibração e FK composta (id_sensor,id_horta), sem apagar histórico. [Invariantes e migração](../apis/PERFIS_MULTIFUNCIONAIS.md).
+
+## Etapa 2 — 1.9.0
+
+usuario.ultima_area guarda preferência nullable validada no servidor, sem FK ou concessão de acesso. equipe_convite.papel também aceita técnico. As associações usuario_perfil e usuario_horta continuam independentes; aceite técnico pode acrescentar a função com consentimento e mudar somente os vínculos oferecidos. [Modelo e fluxo](../apis/VISOES.md).

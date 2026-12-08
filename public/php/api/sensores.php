@@ -7,7 +7,8 @@ auth_api(['GET','POST','PATCH','PUT','DELETE'],function():void {
     if($method==='GET') {
         if($id!==null)send_json(['success'=>true,'data'=>monitoring_sensor($pdo,$h,$id)]);
         $s=$pdo->prepare('SELECT s.*,EXISTS(SELECT 1 FROM monitoramento_sensor ms WHERE ms.id_sensor=s.id_sensor) AS possui_leituras FROM sensor s WHERE s.id_horta=? ORDER BY s.id_sensor');$s->execute([$h]);
-        send_json(['success'=>true,'data'=>$s->fetchAll(),'tipos'=>MEASUREMENT_TYPES,'pode_editar'=>horta_allows($access['papel'], 'sensores.gerenciar')]);
+        send_json(['success'=>true,'data'=>$s->fetchAll(),'tipos'=>MEASUREMENT_TYPES,'pode_editar'=>horta_allows($access['papel'], 'sensores.gerenciar'),
+            'permissoes_tecnicas'=>['parametros'=>horta_access_allows($access,'sensores.parametros'),'estado'=>horta_access_allows($access,'sensores.estado')]]);
     }
     require_csrf();$data=auth_body($method==='DELETE'?['confirmacao']:['nome','tipo','unidade','status','id_reservatorio','id_estrutura','id_planta','id_nutriente','limite_min','limite_max']);
     if($method==='POST'&&$id!==null)auth_error(422,'Identificador é gerado pelo servidor.');
@@ -15,7 +16,15 @@ auth_api(['GET','POST','PATCH','PUT','DELETE'],function():void {
     if($method==='DELETE'&&($data['confirmacao']??null)!=='EXCLUIR')auth_error(422,'Confirme a exclusão.');
     $pdo->beginTransaction();
     try {
-        garden_lock_user($pdo);garden_access($pdo,$h,$uid,'sensores.gerenciar',true);$old=$id!==null?monitoring_sensor($pdo,$h,$id,true):null;
+        garden_lock_user($pdo);
+        $access=garden_access($pdo,$h,$uid,'sensores.consultar',true);
+        if (!horta_allows($access['papel'],'sensores.gerenciar')) {
+            // Técnico não cadastra/exclui sensores nem altera tipo, unidade, alvo ou nome.
+            if (!in_array($method,['PATCH','PUT'],true) || !$data || array_diff(array_keys($data),['limite_min','limite_max','status'])) auth_error(403,'Permissão administrativa necessária para gerenciar o sensor.');
+            if (array_intersect(array_keys($data),['limite_min','limite_max']) && !horta_access_allows($access,'sensores.parametros')) auth_error(403,'Configuração de parâmetros não autorizada nesta horta.');
+            if (array_key_exists('status',$data) && !horta_access_allows($access,'sensores.estado')) auth_error(403,'Alteração do estado não autorizada nesta horta.');
+        }
+        $old=$id!==null?monitoring_sensor($pdo,$h,$id,true):null;
         if($method==='DELETE') {
             if($old['possui_leituras'])auth_error(409,'Sensor possui histórico: inative-o para preservar suas leituras.');
             $s=$pdo->prepare('DELETE FROM sensor WHERE id_sensor=? AND id_horta=?');$s->execute([$id,$h]);$pdo->commit();send_json(['success'=>true,'message'=>'Sensor excluído.']);

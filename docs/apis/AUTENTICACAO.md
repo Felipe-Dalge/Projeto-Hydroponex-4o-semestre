@@ -1,12 +1,18 @@
 # Cadastro, sessão e perfil — Hydroponex
 
-> Versão atual: schema 1.7.0. Para atualizar uma base existente, siga o [guia de migração](../banco-de-dados/MIGRACAO_MARIADB.md). Instalação nova já incorpora as mudanças. Consulte [monitoramento](MONITORAMENTO.md) e [infraestrutura](INFRAESTRUTURA.md).
+> Contrato 1.9: [modalidades, visões e convites técnicos](VISOES.md).
+
+
+> Atualização 1.8.0: funções combináveis e visão técnica; [contrato atual, compatibilidade e permissões](PERFIS_MULTIFUNCIONAIS.md). As migrações antigas descritas abaixo permanecem como histórico.
+
+
+> Versão atual: schema 1.9.0. Para atualizar uma base existente, siga o [guia de migração](../banco-de-dados/MIGRACAO_MARIADB.md). Instalação nova já incorpora as mudanças. Consulte [monitoramento](MONITORAMENTO.md) e [infraestrutura](INFRAESTRUTURA.md).
 
 **Atualização de plantas:** a API é exclusivamente o banco relacional e exige horta selecionada. O JSON pessoal das etapas anteriores está preservado para migração, sem fallback. Veja [PLANTAS.md](PLANTAS.md) e [HORTAS.md](HORTAS.md).
 
 ## Preparar e executar
 
-Use PHP 8.1+ e o schema 1.7.0. Para XAMPP, siga a [instalação rápida](../instalacao/INSTALACAO_RAPIDA.md). Para execução pelo servidor embutido, siga o [guia de desenvolvimento](../desenvolvimento/README.md) e configure `HYDROPONEX_AUTH_KEY` com uma chave estável de 64 caracteres hexadecimais. As credenciais e a chave ficam no ambiente privado da aplicação.
+Use PHP 8.1+ e o schema 1.9.0. Para XAMPP, siga a [instalação rápida](../instalacao/INSTALACAO_RAPIDA.md). Para execução pelo servidor embutido, siga o [guia de desenvolvimento](../desenvolvimento/README.md) e configure `HYDROPONEX_AUTH_KEY` com uma chave estável de 64 caracteres hexadecimais. As credenciais e a chave ficam no ambiente privado da aplicação.
 
 Abra [http://localhost:8000/](http://localhost:8000/), escolha **Criar Conta**, informe nome, e-mail e senha de 12 a 72 bytes, conclua e faça login. Não há login automático após cadastro. Em **Perfil**, altere nome/foto; para mudar e-mail ou senha, informe também a senha atual. Para excluir, informe senha atual e digite `EXCLUIR` no formulário específico.
 
@@ -19,8 +25,8 @@ Respostas JSON: `success`, `message` quando aplicável, `data` para usuário/pla
 | Método e rota | Acesso e corpo |
 | --- | --- |
 | `GET /php/api/session.php` | Público. Inicia sessão anônima e fornece CSRF; não autentica nem expõe dados pessoais. |
-| `POST /php/api/auth/cadastro.php` | Público + CSRF. `{nome,email,senha}`. Retorna 202 tanto para novo cadastro quanto para duplicata, sem enumerar usuários. |
-| `POST /php/api/auth/login.php` | Público + CSRF. `{email,senha}`. Sucesso 200 com dados seguros e novo CSRF; ID da sessão regenerado. |
+| `POST /php/api/auth/cadastro.php` | Público + CSRF. `{nome,email,senha,perfis}` com uma ou mais funções; contrato singular anterior preservado. Retorna 202 tanto para novo cadastro quanto para duplicata, sem enumerar usuários. |
+| `POST /php/api/auth/login.php` | Público + CSRF. `{email,senha,area?}`. Sucesso 200 com dados seguros e novo CSRF; ID da sessão regenerado. |
 | `POST /php/api/auth/logout.php` | Autenticado + CSRF. `{}`. Destrói dados da sessão e expira seu cookie; encerra esta sessão, não todas as sessões. |
 | `GET /php/api/auth/me.php` | Autenticado. Recupera exclusivamente a própria identidade e papéis nas hortas ativas. |
 | `GET /php/api/perfil.php` | Autenticado. Mesmo conjunto seguro de dados próprios. Parâmetro `id` na URL não seleciona terceiros. |
@@ -86,7 +92,7 @@ O router e os arquivos `.htaccess` continuam bloqueando storage/config/services.
 1. Para verificar ambiente/schema: `php scripts/test_connection.php --schema`.
 2. Para configuração sem servidor: `php tests/configuracao.php`.
 3. Para integridade (somente desenvolvimento): `php tests/integridade.php`.
-4. Para integração HTTP de autenticação/autorização: disponibilize um **banco separado**, com schema 1.1.0, sem usuários e nome terminado em `_test` ou `_tests`; configure ambiente e chave para ele. Requer Python >= 3.10, somente biblioteca padrão.
+4. Para integração HTTP de autenticação/autorização: disponibilize um **banco separado**, com schema 1.8.0, sem usuários e nome terminado em `_test` ou `_tests`; configure ambiente e chave para ele. Requer Python >= 3.10, somente biblioteca padrão.
 
 ```powershell
 # Executar da raiz, com ambiente apontando exclusivamente ao banco de testes.

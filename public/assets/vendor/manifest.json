@@ -1,0 +1,34 @@
+[
+  {
+    "file": "tailwind-3.4.17.min.js",
+    "version": "3.4.17",
+    "source": "https://cdn.tailwindcss.com",
+    "provenance": "Cópia CDN previamente usada nos testes; versão identificada no próprio bundle.",
+    "license_file": "TAILWIND-LICENSE.txt",
+    "license_source": "https://raw.githubusercontent.com/tailwindlabs/tailwindcss/v3.4.17/LICENSE",
+    "sha256": "176e894661aa9cdc9a5cba6c720044cbbf7b8bd80d1c9a142a7c24b1b6c50d15",
+    "bytes": 407279
+  },
+  {
+    "file": "chart-4.6.2.umd.min.js",
+    "version": "4.6.2",
+    "source": "https://cdn.jsdelivr.net/npm/chart.js",
+    "provenance": "Cópia CDN previamente usada nos testes; versão identificada no próprio bundle.",
+    "license_file": "CHART-LICENSE.txt",
+    "license_source": "https://raw.githubusercontent.com/chartjs/Chart.js/v4.6.2/LICENSE.md",
+    "sha256": "65b310e9dbbe639aad020fb2e28bdf155c31ff43b8935b71092c26d4c92b7e5b",
+    "bytes": 212590,
+    "processing": "Removida somente a diretiva sourceMappingURL para não solicitar mapas ausentes; código e avisos de licença preservados."
+  },
+  {
+    "file": "lucide-1.85.0.min.js",
+    "version": "1.85.0",
+    "source": "https://unpkg.com/lucide@latest",
+    "provenance": "Cópia CDN previamente usada nos testes; versão identificada no próprio bundle.",
+    "license_file": "LUCIDE-LICENSE.txt",
+    "license_source": "https://raw.githubusercontent.com/lucide-icons/lucide/1.85.0/LICENSE",
+    "sha256": "21c9151cb08881de3249d46ed69a1e5557b24a63456b7fee241a6ba6755088a1",
+    "bytes": 517303,
+    "processing": "Removida somente a diretiva sourceMappingURL para não solicitar mapas ausentes; código e avisos de licença preservados."
+  }
+]

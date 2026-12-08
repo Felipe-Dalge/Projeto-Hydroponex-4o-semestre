@@ -1,5 +1,8 @@
 # Equipe e convites por e-mail
 
+> Contrato 1.9: [modalidades, visões e convites técnicos](VISOES.md).
+
+
 Em **Equipe**, o proprietário vê os agricultores com vínculo ativo nas hortas que administra e os convites emitidos pela própria conta. Para convidar, informe o e-mail e selecione até 30 hortas. O convite concede o papel de agricultor nas hortas selecionadas. Os demais papéis continuam disponíveis para alteração de vínculos em **Trabalho na horta**.
 
 ## Aceitação e revogação

@@ -19,7 +19,7 @@ function collaboration_write(PDO $pdo, callable $write): array
 
 function collaboration_role(mixed $role): string
 {
-    if (!in_array($role, HORTA_MANAGED_ROLES, true)) auth_error(422, 'Selecione gestor, agricultor ou leitor.');
+    if (!in_array($role, HORTA_MANAGED_ROLES, true)) auth_error(422, 'Selecione gestor, agricultor, leitor ou técnico.');
     return $role;
 }
 
@@ -57,6 +57,7 @@ function accept_garden_invitation(PDO $pdo, mixed $code): array
         if (!$invite || !hash_equals(strtolower($invite['email']), strtolower($actor['email']))) {
             auth_error(404, 'Convite indisponível para esta conta.');
         }
+        if ($invite['papel']==='tecnico' && !in_array('tecnico',$actor['perfis'],true)) auth_error(409,'Convite técnico exige função Técnico. Solicite um convite por e-mail para confirmar sua ativação.');
         $member = $pdo->prepare('SELECT 1 FROM usuario_horta WHERE id_horta=? AND id_usuario=?');
         $member->execute([$gardenId, $actor['id_usuario']]);
         if ($member->fetchColumn()) auth_error(409, 'Sua conta já tem acesso a esta horta.');

@@ -14,12 +14,15 @@ function renderOperationalNavigation() {
                 button.classList.toggle('hidden', !administrativeWorkspace());
                 button.classList.toggle('flex', administrativeWorkspace());
             }
+            if((button.getAttribute('onclick')||'').includes("navigateTo('colaboracao')"))button.classList.toggle('hidden',currentUser?.area==='tecnica');
         }
     }
     for (const button of document.querySelectorAll('[data-operation-only]')) {
-        button.classList.toggle('hidden', administrativeWorkspace());
-        button.classList.toggle('flex', !administrativeWorkspace());
+        button.classList.toggle('hidden', currentUser?.area !== 'agricultor');
+        button.classList.toggle('flex', currentUser?.area === 'agricultor');
     }
+    for (const button of document.querySelectorAll('[data-technical-nav]')) button.classList.toggle('hidden',currentUser?.area!=='tecnica');
+    for (const button of document.querySelectorAll('[data-operation-nav]')) button.classList.toggle('hidden',currentUser?.area==='tecnica');
     for (const button of document.querySelectorAll('[data-task-admin-nav], [data-reports-nav]')) {
         button.classList.toggle('hidden', !administrativeWorkspace());
         button.classList.toggle('flex', administrativeWorkspace());
@@ -120,7 +123,7 @@ async function loadOperational(page = 1) {
             document.getElementById('op-next').onclick = () => loadOperational(page + 1);
         }
     } catch (error) {
-        if (operationalCurrent(user, version)) setFeedback('op-feedback', error.message);
+        if (operationalCurrent(user, version)) setFeedback('op-feedback', error.message, 'error');
     }
 }
 
@@ -129,7 +132,8 @@ function renderOperationalSummary(summary) {
         pendentes: 'Minhas tarefas pendentes', em_andamento: 'Minhas tarefas em andamento', concluidas_recentes: 'Concluídas nos últimos 7 dias' };
     document.getElementById('op-stats').replaceChildren(...Object.entries(labels).map(([key, label]) => {
         const card = operationalText('div', '', 'op-card');
-        card.append(operationalText('p', label, 'text-sm'), operationalText('strong', summary[key], 'text-2xl'));
+        const style={hortas:['leaf','cultivation'],alerta:['circle-alert','error'],atencao:['triangle-alert','warning'],pendentes:['list-todo','neutral'],em_andamento:['clipboard-list','water'],concluidas_recentes:['circle-check','success']}[key];
+        HydroUI.metric(card,label,summary[key],{icon:style[0],accent:style[1]});
         return card;
     }));
 }
@@ -137,7 +141,7 @@ function renderOperationalSummary(summary) {
 function renderOperationalGardens(gardens) {
     const list = document.getElementById('op-gardens');
     for (const garden of gardens) {
-        const card = operationalText('article', '', 'op-card');
+        const card = operationalText('article', '', 'op-card');card.dataset.resourceIcon='leaf';card.dataset.accent='cultivation';
         card.append(operationalText('h2', garden.nome, 'text-lg font-bold'),
             operationalText('p', garden.localizacao || 'Localização não informada'),
             operationalText('p', `${garden.plantas} plantas · ${garden.alerta} em Alerta · ${garden.atencao} em Atenção`),
@@ -163,8 +167,10 @@ function renderOperationalPlants(plants) {
     const list = document.getElementById('op-plants');
     if (!plants.length) list.append(operationalText('p', 'Nenhuma planta corresponde aos filtros selecionados.'));
     for (const plant of plants) {
-        const card = operationalText('article', '', 'op-card');
-        card.append(operationalText('strong', plant.status_planta, plant.status_planta === 'Alerta' ? 'text-red-700 dark:text-red-300' : 'text-amber-800 dark:text-amber-300'),
+        const card = operationalText('article', '', 'op-card');card.dataset.resourceIcon='sprout';card.dataset.accent='cultivation';
+        const status=operationalText('strong', plant.status_planta);
+        HydroUI.badge(status,plant.status_planta==='Alerta'?'error':plant.status_planta==='Atenção'?'warning':'success');
+        card.append(status,
             operationalText('h2', plant.nome, 'text-lg font-bold'),
             operationalText('p', `${plant.horta} · ${plant.localizacao}${plant.estrutura ? ' · ' + plant.estrutura : ''}`),
             operationalText('p', operationalIndicators(plant)),
@@ -242,7 +248,7 @@ async function showOperationalPlant(garden, plant, reset = true) {
                 for (const reading of next.data) readings.append(operationalText('li', operationalReadingText(reading)));
                 cursor = next.proximo_cursor;
                 more.hidden = !cursor;
-            } catch (error) { if (current()) setFeedback('op-detail-feedback', error.message); }
+            } catch (error) { if (current()) setFeedback('op-detail-feedback', error.message, 'error'); }
             finally { more.disabled = false; }
         });
         more.hidden = !cursor;
@@ -263,7 +269,7 @@ async function showOperationalPlant(garden, plant, reset = true) {
                 appendRecords(next.data.itens);
                 recordPage++;
                 nextRecords.hidden = !next.data.mais;
-            } catch (error) { if (current()) setFeedback('op-detail-feedback', error.message); }
+            } catch (error) { if (current()) setFeedback('op-detail-feedback', error.message, 'error'); }
             finally { nextRecords.disabled = false; }
         });
         nextRecords.hidden = !data.registros.mais;
@@ -278,7 +284,7 @@ async function showOperationalPlant(garden, plant, reset = true) {
         document.getElementById('op-record-form').classList.toggle('hidden', !data.pode_registrar);
         setFeedback('op-detail-feedback', '');
     } catch (error) {
-        if (current()) setFeedback('op-detail-feedback', error.message);
+        if (current()) setFeedback('op-detail-feedback', error.message, 'error');
     }
 }
 
@@ -292,7 +298,7 @@ async function saveOperationalRecord(event) {
         await backendRequest(collaborationUrl('registros', context.garden), 'POST', { ...data, id_planta: context.plant });
         if (currentUser?.id !== user || operationalDetail !== context) return;
         await showOperationalPlant(context.garden, context.plant);
-        setFeedback('op-detail-feedback', 'Registro salvo para esta planta.');
+        setFeedback('op-detail-feedback', 'Registro salvo para esta planta.', 'success');
     });
 }
 

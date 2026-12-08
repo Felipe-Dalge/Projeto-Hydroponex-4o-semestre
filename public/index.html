@@ -3,13 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <script src="assets/js/media.js"></script>
     <title>Hydroponex - Agricultura Inteligente & Sustentável</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/theme.js"></script>
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <!-- Bibliotecas locais com versões fixas; licenças em assets/vendor/ -->
+    <script src="assets/vendor/tailwind-3.4.17.min.js"></script>
+    <!-- Gráficos -->
+    <script src="assets/vendor/chart-4.6.2.umd.min.js"></script>
+    <!-- Ícones -->
+    <script src="assets/vendor/lucide-1.85.0.min.js"></script>
     <!-- Configuração do Tailwind (Cores, Fontes e Dark Mode por Classe) -->
     <script src="assets/js/tailwind.config.js"></script>
     <link rel="stylesheet" href="assets/css/style.css">
@@ -21,27 +26,25 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
-                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700">
+                    <button id="mobile-menu-btn" aria-label="Abrir menu de navegação" aria-controls="mobile-sidebar" aria-expanded="false" data-ui-icon-only="true" class="md:hidden p-2 rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700">
                         <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
-                    <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('dashboard')">
+                    <button type="button" class="ui-brand" aria-label="Página inicial do Hydroponex" onclick="navigateTo('dashboard')">
                         <div class="p-2 bg-hydro-500 text-white rounded-xl shadow-md shadow-hydro-500/20">
                             <i data-lucide="sprout" class="w-6 h-6"></i>
                         </div>
-                        <span class="text-xl font-bold bg-gradient-to-r from-hydro-700 to-water-600 dark:from-hydro-400 dark:to-water-400 bg-clip-text text-transparent">Hydroponex</span>
-                    </div>
+                        <span class="hidden sm:inline text-xl font-bold bg-gradient-to-r from-hydro-700 to-water-600 dark:from-hydro-400 dark:to-water-400 bg-clip-text text-transparent">Hydroponex</span>
+                    </button>
                 </div>
 
                 <!-- Perfil & Botão do Tema no Canto Superior -->
                 <div class="flex items-center gap-3 sm:gap-4">
+                    <button id="switch-view-button" type="button" onclick="openViewSelector()" aria-haspopup="dialog" class="text-xs sm:text-sm font-semibold px-2 py-2 rounded-xl border border-hydro-400 text-hydro-700 dark:text-hydro-300" hidden>Alternar visão</button>
                     <!-- Alternador Rápido de Tema Header -->
-                    <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-darkbg-700 text-slate-600 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-600 transition-all">
-                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
-                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
-                    </button>
+                    <div class="theme-control"><label class="ui-sr-only" for="theme-selector-1">Tema de cores</label><svg class="ui-icon" data-theme-icon="light" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#sun"></use></svg><svg class="ui-icon" data-theme-icon="dark" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#moon"></use></svg><svg class="ui-icon" data-theme-icon="system" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#monitor"></use></svg><select id="theme-selector-1" data-theme-select aria-label="Tema de cores"><option value="light">Claro</option><option value="dark">Escuro</option><option value="system">Sistema</option></select></div>
 
-                    <div class="flex items-center gap-3 pl-3 border-l border-slate-200 dark:border-slate-700">
-                        <img id="header-avatar" src="assets/images/ImagemLogoSite.png" alt="Avatar" class="w-9 h-9 rounded-full object-cover ring-2 ring-hydro-400">
+                    <div class="hidden sm:flex items-center gap-3 pl-3 border-l border-slate-200 dark:border-slate-700">
+                        <img id="header-avatar" data-media-kind="avatar" referrerpolicy="no-referrer" src="assets/images/avatar-placeholder.svg" alt="Avatar" class="w-9 h-9 rounded-full object-cover ring-2 ring-hydro-400">
                         <div class="hidden sm:block text-left">
                             <p id="header-user-name" class="text-sm font-semibold text-slate-700 dark:text-slate-200">Visitante</p>
                             <p class="text-xs text-slate-500 dark:text-slate-400">Produtor Hidropônico</p>
@@ -57,35 +60,29 @@
         <!-- MENU LATERAL (SIDEBAR - App View) -->
         <aside id="app-sidebar" class="hidden md:flex md:flex-col w-64 bg-white dark:bg-darkbg-800 border-r border-slate-200 dark:border-slate-700/80 shrink-0 transition-colors duration-300">
             <div class="flex flex-col justify-between h-full p-4">
-                <nav class="space-y-1">
-                    <button onclick="openOperational('inicio')" data-operation-nav class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300"><i data-lucide="sprout" class="w-5 h-5"></i> Painel do agricultor</button>
-                    <button onclick="openOperational('hortas')" data-operation-only class="nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">Minhas hortas</button>
-                    <button onclick="openOperational('problemas')" data-operation-only class="nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">Plantas com problemas</button>
-                    <button onclick="openOperational('tarefas')" data-operation-only class="nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">Minhas tarefas</button>
-                    <button onclick="navigateTo('dashboard')" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-page="dashboard">
-                        <i data-lucide="home" class="w-5 h-5"></i>  Início
-                    </button>
-                    <button onclick="navigateTo('infraestrutura')" data-page="infraestrutura" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50"><i data-lucide="warehouse" class="w-5 h-5"></i> Cultivo e infraestrutura</button>
-                    <button onclick="navigateTo('hortas')" data-page="hortas" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50"><i data-lucide="leaf" class="w-5 h-5"></i> Minhas Hortas</button>
-                    <button onclick="navigateTo('colaboracao')" data-page="colaboracao" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50"><i data-lucide="users" class="w-5 h-5"></i> Trabalho na horta</button>
-                    <button onclick="navigateTo('tarefas')" data-task-admin-nav class="nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">Tarefas</button>
-                    <button type="button" onclick="navigateTo('relatorios')" data-page="relatorios" data-reports-nav class="nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">Central de Relatórios</button>
-                    <button onclick="navigateTo('equipe')" data-page="equipe" data-team-nav class="nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50"><i data-lucide="users-round" class="w-5 h-5"></i> Equipe</button>
-                    <button onclick="navigateTo('plantas')" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-page="plantas">
-                        <i data-lucide="sprout" class="w-5 h-5"></i>  Plantas
-                    </button>
-                    <button onclick="navigateTo('monitoramento')" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-page="monitoramento">
-                        <i data-lucide="activity" class="w-5 h-5"></i>  Monitoramento
-                    </button>
-                    <button onclick="navigateTo('consumo')" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-page="consumo">
-                        <i data-lucide="droplet" class="w-5 h-5"></i>  Consumo de água
-                    </button>
-                    <button onclick="navigateTo('perfil')" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-page="perfil">
-                        <i data-lucide="user" class="w-5 h-5"></i>  Perfil
-                    </button>
-                    <button onclick="navigateTo('configuracoes')" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-page="configuracoes">
-                        <i data-lucide="settings" class="w-5 h-5"></i>  Configurações
-                    </button>
+                <div class="workspace-stamp" data-workspace-label hidden></div>
+                    <nav aria-label="Navegação principal" class="space-y-1">
+                    <button onclick="openTechnical('inicio')" data-technical-nav class="ui-nav nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="technical:inicio"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#layout-dashboard"></use></svg><span>Painel técnico</span></button>
+<button onclick="openTechnical('sensores')" data-technical-nav class="ui-nav nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="technical:sensores"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#radio"></use></svg><span>Sensores</span></button>
+<button onclick="openTechnical('monitoramento')" data-technical-nav class="ui-nav nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="technical:monitoramento"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#activity"></use></svg><span>Monitoramento</span></button>
+<button onclick="openTechnical('manutencao')" data-technical-nav class="ui-nav nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="technical:manutencao"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#wrench"></use></svg><span>Manutenção e inspeções</span></button>
+<button onclick="openTechnical('historico')" data-technical-nav class="ui-nav nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="technical:historico"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#history"></use></svg><span>Histórico técnico</span></button>
+                    <button onclick="openOperational('inicio')" data-operation-nav class="ui-nav nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="operation:inicio"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#layout-dashboard"></use></svg><span>Operação agrícola</span></button>
+                    <button onclick="openOperational('hortas')" data-operation-only class="ui-nav nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="operation:hortas"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#leaf"></use></svg><span>Hortas</span></button>
+                    <button onclick="openOperational('problemas')" data-operation-only class="ui-nav nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="operation:problemas"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#triangle-alert"></use></svg><span>Plantas com problemas</span></button>
+                    <button onclick="openOperational('tarefas')" data-operation-only class="ui-nav nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="operation:tarefas"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#list-todo"></use></svg><span>Tarefas</span></button>
+                    <button onclick="navigateTo('dashboard')" class="ui-nav nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-page="dashboard" data-ui-nav="page:dashboard"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#layout-dashboard"></use></svg><span>Painel administrativo</span></button>
+                    <button onclick="navigateTo('infraestrutura')" data-page="infraestrutura" class="ui-nav nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-ui-nav="page:infraestrutura"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#warehouse"></use></svg><span>Cultivo e infraestrutura</span></button>
+                    <button onclick="navigateTo('hortas')" data-page="hortas" class="ui-nav nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-ui-nav="page:hortas"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#leaf"></use></svg><span>Hortas</span></button>
+                    <button onclick="navigateTo('colaboracao')" data-page="colaboracao" class="ui-nav nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-ui-nav="page:colaboracao"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#clipboard-list"></use></svg><span>Trabalho na horta</span></button>
+                    <button onclick="navigateTo('tarefas')" data-task-admin-nav class="ui-nav nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="page:tarefas"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#list-todo"></use></svg><span>Tarefas</span></button>
+                    <button type="button" onclick="navigateTo('relatorios'); closeMobileMenu();" data-page="relatorios" data-reports-nav class="ui-nav nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="page:relatorios"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#file-chart-column"></use></svg><span>Central de Relatórios</span></button>
+                    <button onclick="navigateTo('equipe')" data-page="equipe" data-team-nav class="ui-nav nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-ui-nav="page:equipe"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#users-round"></use></svg><span>Equipe</span></button>
+                    <button onclick="navigateTo('plantas')" class="ui-nav nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-page="plantas" data-ui-nav="page:plantas"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#sprout"></use></svg><span>Plantas</span></button>
+                    <button onclick="navigateTo('monitoramento')" class="ui-nav nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-page="monitoramento" data-ui-nav="page:monitoramento"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#activity"></use></svg><span>Monitoramento</span></button>
+                    <button onclick="navigateTo('consumo')" class="ui-nav nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-page="consumo" data-ui-nav="page:consumo"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#droplets"></use></svg><span>Consumo de água</span></button>
+                    <button onclick="navigateTo('perfil')" class="ui-nav nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-page="perfil" data-ui-nav="page:perfil"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#user-round"></use></svg><span>Perfil</span></button>
+                    <button onclick="navigateTo('configuracoes')" class="ui-nav nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50" data-page="configuracoes" data-ui-nav="page:configuracoes"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#settings"></use></svg><span>Configurações</span></button>
                 </nav>
 
                 <div class="pt-4 border-t border-slate-100 dark:border-slate-700/80 space-y-2">
@@ -97,41 +94,43 @@
         </aside>
 
         <!-- MENU MOBILE SOBREPOSTO -->
-        <div id="mobile-sidebar" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden md:hidden">
+        <div id="mobile-sidebar" role="dialog" aria-modal="true" aria-label="Menu de navegação" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden md:hidden">
             <div class="w-64 bg-white dark:bg-darkbg-800 h-full p-4 flex flex-col justify-between">
                 <div class="space-y-4">
                     <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-700">
                         <span class="font-bold text-slate-800 dark:text-white flex items-center gap-2">
                             <i data-lucide="sprout" class="text-hydro-500"></i> Hydroponex
                         </span>
-                        <button id="close-mobile-menu" class="p-1 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700"><i data-lucide="x"></i></button>
+                        <button id="close-mobile-menu" aria-label="Fechar menu de navegação" data-ui-icon-only="true" class="p-1 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700"><i data-lucide="x"></i></button>
                     </div>
-                    <nav class="space-y-1">
-                        <button onclick="openOperational('inicio'); closeMobileMenu();" data-operation-nav class="nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">Painel do agricultor</button>
-                        <button onclick="openOperational('hortas'); closeMobileMenu();" data-operation-only class="nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300">Minhas hortas</button>
-                        <button onclick="openOperational('problemas'); closeMobileMenu();" data-operation-only class="nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300">Plantas com problemas</button>
-                        <button onclick="openOperational('tarefas'); closeMobileMenu();" data-operation-only class="nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300">Minhas tarefas</button>
-                        <button onclick="navigateTo('dashboard'); closeMobileMenu();" class="nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">🏠 Início</button>
-                        <button onclick="navigateTo('infraestrutura'); closeMobileMenu();" class="nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300">🛠️ Cultivo e infraestrutura</button>
-                        <button onclick="navigateTo('hortas'); closeMobileMenu();" class="nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300">🌿 Minhas Hortas</button>
-                        <button onclick="navigateTo('colaboracao'); closeMobileMenu();" class="nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300">Trabalho na horta</button>
-                        <button onclick="navigateTo('tarefas'); closeMobileMenu();" data-task-admin-nav class="nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300">Tarefas</button>
-                        <button type="button" onclick="navigateTo('relatorios')" data-page="relatorios" data-reports-nav class="nav-link hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">Central de Relatórios</button>
-                        <button onclick="navigateTo('equipe'); closeMobileMenu();" data-team-nav class="nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300">Equipe</button>
-                        <button onclick="navigateTo('plantas'); closeMobileMenu();" class="nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">🌱 Plantas</button>
-                        <button onclick="navigateTo('monitoramento'); closeMobileMenu();" class="nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">📊 Monitoramento</button>
-                        <button onclick="navigateTo('consumo'); closeMobileMenu();" class="nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">💧 Consumo de água</button>
-                        <button onclick="navigateTo('perfil'); closeMobileMenu();" class="nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">👤 Perfil</button>
-                        <button onclick="navigateTo('configuracoes'); closeMobileMenu();" class="nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300">⚙️ Configurações</button>
+                    <div class="workspace-stamp" data-workspace-label hidden></div>
+                    <nav aria-label="Navegação principal" class="space-y-1">
+                        <button onclick="openTechnical('inicio')" data-technical-nav class="ui-nav nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="technical:inicio"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#layout-dashboard"></use></svg><span>Painel técnico</span></button>
+<button onclick="openTechnical('sensores')" data-technical-nav class="ui-nav nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="technical:sensores"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#radio"></use></svg><span>Sensores</span></button>
+<button onclick="openTechnical('monitoramento')" data-technical-nav class="ui-nav nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="technical:monitoramento"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#activity"></use></svg><span>Monitoramento</span></button>
+<button onclick="openTechnical('manutencao')" data-technical-nav class="ui-nav nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="technical:manutencao"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#wrench"></use></svg><span>Manutenção e inspeções</span></button>
+<button onclick="openTechnical('historico')" data-technical-nav class="ui-nav nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="technical:historico"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#history"></use></svg><span>Histórico técnico</span></button>
+                        <button onclick="openOperational('inicio'); closeMobileMenu();" data-operation-nav class="ui-nav nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="operation:inicio"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#layout-dashboard"></use></svg><span>Operação agrícola</span></button>
+                        <button onclick="openOperational('hortas'); closeMobileMenu();" data-operation-only class="ui-nav nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="operation:hortas"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#leaf"></use></svg><span>Hortas</span></button>
+                        <button onclick="openOperational('problemas'); closeMobileMenu();" data-operation-only class="ui-nav nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="operation:problemas"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#triangle-alert"></use></svg><span>Plantas com problemas</span></button>
+                        <button onclick="openOperational('tarefas'); closeMobileMenu();" data-operation-only class="ui-nav nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="operation:tarefas"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#list-todo"></use></svg><span>Tarefas</span></button>
+                        <button onclick="navigateTo('dashboard'); closeMobileMenu();" class="ui-nav nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="page:dashboard"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#layout-dashboard"></use></svg><span>Painel administrativo</span></button>
+                        <button onclick="navigateTo('infraestrutura'); closeMobileMenu();" class="ui-nav nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="page:infraestrutura"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#warehouse"></use></svg><span>Cultivo e infraestrutura</span></button>
+                        <button onclick="navigateTo('hortas'); closeMobileMenu();" class="ui-nav nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="page:hortas"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#leaf"></use></svg><span>Hortas</span></button>
+                        <button onclick="navigateTo('colaboracao'); closeMobileMenu();" class="ui-nav nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="page:colaboracao"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#clipboard-list"></use></svg><span>Trabalho na horta</span></button>
+                        <button onclick="navigateTo('tarefas'); closeMobileMenu();" data-task-admin-nav class="ui-nav nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="page:tarefas"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#list-todo"></use></svg><span>Tarefas</span></button>
+                        <button type="button" onclick="navigateTo('relatorios'); closeMobileMenu();" data-page="relatorios" data-reports-nav class="ui-nav nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="page:relatorios"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#file-chart-column"></use></svg><span>Central de Relatórios</span></button>
+                        <button onclick="navigateTo('equipe'); closeMobileMenu();" data-team-nav class="ui-nav nav-link-mobile hidden w-full items-center gap-3 px-3 py-2.5 text-sm rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="page:equipe"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#users-round"></use></svg><span>Equipe</span></button>
+                        <button onclick="navigateTo('plantas'); closeMobileMenu();" class="ui-nav nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="page:plantas"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#sprout"></use></svg><span>Plantas</span></button>
+                        <button onclick="navigateTo('monitoramento'); closeMobileMenu();" class="ui-nav nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="page:monitoramento"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#activity"></use></svg><span>Monitoramento</span></button>
+                        <button onclick="navigateTo('consumo'); closeMobileMenu();" class="ui-nav nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="page:consumo"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#droplets"></use></svg><span>Consumo de água</span></button>
+                        <button onclick="navigateTo('perfil'); closeMobileMenu();" class="ui-nav nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="page:perfil"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#user-round"></use></svg><span>Perfil</span></button>
+                        <button onclick="navigateTo('configuracoes'); closeMobileMenu();" class="ui-nav nav-link-mobile w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300" data-ui-nav="page:configuracoes"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#settings"></use></svg><span>Configurações</span></button>
                     </nav>
                 </div>
                 <div class="space-y-2 border-t border-slate-100 dark:border-slate-700 pt-4">
-                    <button onclick="toggleTheme()" class="w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700">
-                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
-                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
-                        Modo <span class="dark:hidden">Escuro</span><span class="hidden dark:inline">Claro</span>
-                    </button>
-                    <button onclick="logout(); closeMobileMenu();" class="w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-red-600 dark:text-red-400 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/30">🚪 Sair</button>
+                    <div class="theme-control"><label class="ui-sr-only" for="theme-selector-2">Tema de cores</label><svg class="ui-icon" data-theme-icon="light" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#sun"></use></svg><svg class="ui-icon" data-theme-icon="dark" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#moon"></use></svg><svg class="ui-icon" data-theme-icon="system" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#monitor"></use></svg><select id="theme-selector-2" data-theme-select aria-label="Tema de cores"><option value="light">Claro</option><option value="dark">Escuro</option><option value="system">Sistema</option></select></div>
+                    <button onclick="logout(); closeMobileMenu();" class="w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-red-600 dark:text-red-400 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/30"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#log-out"></use></svg><span>Sair</span></button>
                 </div>
             </div>
         </div>
@@ -139,16 +138,16 @@
         <!-- CONTEÚDO PRINCIPAL (CONTAINER DINÂMICO DE VIEWS) -->
         <main class="flex-1 overflow-y-auto custom-scrollbar bg-slate-50 dark:bg-darkbg-900 transition-colors duration-300 relative">
 
+            <div id="workspace-context" class="hidden max-w-7xl mx-auto px-6 pt-6 flex flex-wrap items-center gap-3">
+                <label class="text-sm font-semibold" for="area-selector">Área de trabalho</label>
+                <select id="area-selector" onchange="switchWorkspace(this.value)" class="max-w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-800 px-3 py-2 text-sm"></select>
+                <p id="area-feedback" role="status" class="text-sm text-slate-500"></p>
+            </div>
             <div id="horta-context" class="hidden max-w-7xl mx-auto px-6 pt-6">
-                <div id="horta-selection-controls" class="bg-white dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex flex-col sm:flex-row gap-3 sm:items-center">
-                    <label for="horta-selector" class="text-sm font-semibold text-slate-700 dark:text-slate-200">Horta selecionada</label>
-                    <select id="horta-selector" onchange="selectHorta(this.value, !['#infraestrutura','#monitoramento','#dashboard','#consumo','#colaboracao','#tarefas'].includes(window.location.hash))" class="min-w-0 flex-1 p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-darkbg-900 dark:text-white"></select>
-                    <button onclick="navigateTo('hortas')" class="text-sm font-semibold text-hydro-600">Gerenciar hortas</button>
-                </div>
-                <div class="mt-3 flex flex-wrap items-center gap-3">
-                    <label for="area-selector" class="text-sm font-semibold">Área de trabalho</label>
-                    <select id="area-selector" onchange="switchWorkspace(this.value)" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-800 px-3 py-2 text-sm"></select>
-                    <p id="area-feedback" role="status" class="text-sm text-slate-500"></p>
+                <div id="horta-selection-controls" class="ui-card bg-white dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex flex-col sm:flex-row gap-3 sm:items-center" data-ui-card="context">
+                    <label class="text-sm font-semibold text-slate-700 dark:text-slate-200" for="horta-selector">Horta selecionada</label>
+                    <select id="horta-selector" onchange="selectHorta(this.value, !['#infraestrutura','#monitoramento','#dashboard','#consumo','#colaboracao','#tarefas','#tecnica'].includes(window.location.hash))" class="min-w-0 flex-1 p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-darkbg-900 dark:text-white"></select>
+                    <button data-garden-manage onclick="navigateTo('hortas')" class="text-sm font-semibold text-hydro-600">Gerenciar hortas</button>
                 </div>
                 <p id="horta-context-feedback" role="status" aria-live="polite" class="text-sm text-slate-500 mt-2"></p>
             </div>
@@ -164,10 +163,7 @@
                         <span class="text-2xl font-bold text-slate-900 dark:text-white">Hydroponex</span>
                     </div>
                     <div class="flex items-center gap-3 sm:gap-4">
-                        <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-white dark:bg-darkbg-800 text-slate-600 dark:text-amber-400 shadow-sm border border-slate-200 dark:border-slate-700">
-                            <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
-                            <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
-                        </button>
+                        <div class="theme-control"><label class="ui-sr-only" for="theme-selector-3">Tema de cores</label><svg class="ui-icon" data-theme-icon="light" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#sun"></use></svg><svg class="ui-icon" data-theme-icon="dark" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#moon"></use></svg><svg class="ui-icon" data-theme-icon="system" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#monitor"></use></svg><select id="theme-selector-3" data-theme-select aria-label="Tema de cores"><option value="light">Claro</option><option value="dark">Escuro</option><option value="system">Sistema</option></select></div>
                         <button onclick="navigateTo('login')" class="px-5 py-2.5 text-sm font-semibold text-hydro-700 dark:text-hydro-400 bg-hydro-50 dark:bg-hydro-950/50 hover:bg-hydro-100 dark:hover:bg-hydro-900/50 rounded-xl transition-all">Acessar Sistema</button>
                         <button onclick="navigateTo('cadastro')" class="hidden sm:block px-5 py-2.5 text-sm font-semibold text-white bg-hydro-500 hover:bg-hydro-600 rounded-xl shadow-md shadow-hydro-500/20 transition-all">Cadastrar-se</button>
                     </div>
@@ -196,7 +192,7 @@
                     </div>
                     <div class="relative">
                         <div class="absolute -inset-1 bg-gradient-to-r from-hydro-400 to-water-400 rounded-3xl blur-2xl opacity-30"></div>
-                        <img src="https://ibb.co/FkNnjqC8/Imagem-Logo-Site.png" alt="Horta Hidropônica Tecnológica" ... class="relative rounded-3xl shadow-2xl object-cover w-full h-[415px] border border-white dark:border-slate-600">
+                        <img src="assets/images/ImagemLogoSite.png" data-media-kind="garden" alt="Identidade visual do Hydroponex em uma estufa hidropônica" width="1078" height="784" fetchpriority="high" decoding="async" class="media-brand relative rounded-3xl shadow-2xl object-contain w-full h-auto max-h-[415px] border border-white dark:border-slate-600">
                     </div>
                 </div>
 
@@ -272,12 +268,11 @@
             </section>
 
             <!-- 2. PÁGINA DE LOGIN -->
-            <section id="view-login" class="view-page hidden min-h-screen flex items-center justify-center p-6 bg-slate-100 dark:bg-darkbg-900">
-                <div class="w-full max-w-md bg-white dark:bg-darkbg-800 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-8">
+            <section id="view-login" class="auth-page view-page hidden min-h-screen flex items-center justify-center p-6 bg-slate-100 dark:bg-darkbg-900">
+                <div class="ui-card w-full max-w-md bg-white dark:bg-darkbg-800 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-8" data-ui-card="panel">
+                    <div class="flex justify-end mb-4"><div class="theme-control"><label class="ui-sr-only" for="theme-login">Tema de cores</label><svg class="ui-icon" data-theme-icon="light" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#sun"></use></svg><svg class="ui-icon" data-theme-icon="dark" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#moon"></use></svg><svg class="ui-icon" data-theme-icon="system" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#monitor"></use></svg><select id="theme-login" data-theme-select aria-label="Tema de cores"><option value="light">Claro</option><option value="dark">Escuro</option><option value="system">Sistema</option></select></div></div>
                     <div class="text-center mb-8">
-                        <div class="inline-flex p-3 bg-hydro-500 text-white rounded-2xl shadow-md shadow-hydro-500/30 mb-3">
-                            <i data-lucide="sprout" class="w-8 h-8"></i>
-                        </div>
+                        <div class="auth-mark" aria-hidden="true"><svg class="ui-icon"><use href="assets/images/ui-icons.svg#sprout"></use></svg><span><svg class="ui-icon"><use href="assets/images/ui-icons.svg#droplets"></use></svg></span></div>
                         <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Acessar Hydroponex</h2>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Gerencie sua horta sustentável</p>
                     </div>
@@ -289,16 +284,17 @@
                             <option value="">Minha área disponível</option>
                             <option value="administrativa">Área administrativa</option>
                             <option value="agricultor">Área do agricultor</option>
+                            <option value="tecnica">Área técnica</option>
                         </select>
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">E-mail</label>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1" for="login-email">E-mail</label>
                             <div class="relative">
                                 <i data-lucide="mail" class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
                                 <input type="email" id="login-email" required autocomplete="username" class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-hydro-500 text-sm dark:text-white">
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">Senha</label>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1" for="login-password">Senha</label>
                             <div class="relative">
                                 <i data-lucide="lock" class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
                                 <input type="password" id="login-password" required autocomplete="current-password" maxlength="72" class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-hydro-500 text-sm dark:text-white">
@@ -324,33 +320,42 @@
             </section>
 
             <!-- 3. PÁGINA DE CADASTRO -->
-            <section id="view-cadastro" class="view-page hidden min-h-screen flex items-center justify-center p-6 bg-slate-100 dark:bg-darkbg-900">
-                <div class="w-full max-w-md bg-white dark:bg-darkbg-800 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-8">
+            <section id="view-cadastro" class="auth-page view-page hidden min-h-screen flex items-center justify-center p-6 bg-slate-100 dark:bg-darkbg-900">
+                <div class="ui-card w-full max-w-md bg-white dark:bg-darkbg-800 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-8" data-ui-card="panel">
+                    <div class="flex justify-end mb-4"><div class="theme-control"><label class="ui-sr-only" for="theme-cadastro">Tema de cores</label><svg class="ui-icon" data-theme-icon="light" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#sun"></use></svg><svg class="ui-icon" data-theme-icon="dark" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#moon"></use></svg><svg class="ui-icon" data-theme-icon="system" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#monitor"></use></svg><select id="theme-cadastro" data-theme-select aria-label="Tema de cores"><option value="light">Claro</option><option value="dark">Escuro</option><option value="system">Sistema</option></select></div></div>
                     <div class="text-center mb-8">
-                        <div class="inline-flex p-3 bg-hydro-500 text-white rounded-2xl shadow-md shadow-hydro-500/30 mb-3">
-                            <i data-lucide="user-plus" class="w-8 h-8"></i>
-                        </div>
+                        <div class="auth-mark" aria-hidden="true"><svg class="ui-icon"><use href="assets/images/ui-icons.svg#sprout"></use></svg><span><svg class="ui-icon"><use href="assets/images/ui-icons.svg#droplets"></use></svg></span></div>
                         <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Criar Nova Conta</h2>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Junte-se à revolução da agricultura urbana</p>
                     </div>
 
                     <p id="register-feedback" role="alert" aria-live="polite" class="text-sm text-slate-600 dark:text-slate-300 mb-4"></p>
                     <form onsubmit="handleRegister(event)" class="space-y-4">
-                        <fieldset class="space-y-2 text-sm">
-                            <legend class="font-semibold">Como você vai usar o Hydroponex?</legend>
-                            <label class="flex items-start gap-2"><input type="radio" name="perfil_entrada" value="administrador" checked> Sou administrador — quero gerenciar minhas hortas.</label>
-                            <label class="flex items-start gap-2"><input type="radio" name="perfil_entrada" value="agricultor"> Sou agricultor — quero trabalhar em hortas compartilhadas comigo.</label>
+                        <fieldset class="ui-account-mode space-y-2 text-sm"><legend class="font-semibold">Modalidade da conta</legend>
+                            <label class="mr-4"><input type="radio" name="modalidade" value="individual" checked onchange="registrationModeChanged()"><span>Conta individual</span></label>
+                            <label><input type="radio" name="modalidade" value="multifuncional" onchange="registrationModeChanged()"><span>Conta multifuncional</span></label>
                         </fieldset>
+                        <fieldset id="register-individual" class="space-y-3 text-sm"><legend class="font-semibold">Selecione uma função</legend>
+                            <label class="flex items-start gap-2"><input type="radio" name="perfis" value="administrador" checked><span><strong>Administrador</strong> — Gerenciamento de hortas, equipes, infraestrutura, planejamento e relatórios.</span></label>
+                            <label class="flex items-start gap-2"><input type="radio" name="perfis" value="agricultor"><span><strong>Agricultor</strong> — Acompanhamento das plantas, execução de tarefas e intervenções de cultivo.</span></label>
+                            <label class="flex items-start gap-2"><input type="radio" name="perfis" value="tecnico"><span><strong>Técnico</strong> — Acompanhamento de sensores, diagnóstico de falhas e manutenção do monitoramento.</span></label>
+                        </fieldset>
+                        <fieldset id="register-multifuncional" class="space-y-3 text-sm" hidden disabled><legend class="font-semibold">Selecione duas ou três funções</legend>
+                            <label class="flex items-start gap-2"><input type="checkbox" name="perfis" value="administrador" checked><span><strong>Administrador</strong> — Gerenciamento de hortas, equipes, infraestrutura, planejamento e relatórios.</span></label>
+                            <label class="flex items-start gap-2"><input type="checkbox" name="perfis" value="agricultor"><span><strong>Agricultor</strong> — Acompanhamento das plantas, execução de tarefas e intervenções de cultivo.</span></label>
+                            <label class="flex items-start gap-2"><input type="checkbox" name="perfis" value="tecnico"><span><strong>Técnico</strong> — Acompanhamento de sensores, diagnóstico de falhas e manutenção do monitoramento.</span></label>
+                        </fieldset>
+                        <p class="text-xs text-slate-500">As funções não concedem acesso automático às hortas de outras pessoas.</p>
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">Nome Completo</label>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1" for="register-name">Nome Completo</label>
                             <input type="text" id="register-name" required maxlength="100" autocomplete="name" placeholder="Seu Nome" class="w-full px-4 py-3 bg-slate-50 dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-hydro-500 text-sm dark:text-white">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">E-mail</label>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1" for="register-email">E-mail</label>
                             <input type="email" id="register-email" required maxlength="254" autocomplete="email" placeholder="seu@email.com" class="w-full px-4 py-3 bg-slate-50 dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-hydro-500 text-sm dark:text-white">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">Senha</label>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1" for="register-password">Senha</label>
                             <input type="password" id="register-password" autocomplete="new-password" minlength="12" maxlength="72" required placeholder="Pelo menos 12 caracteres" class="w-full px-4 py-3 bg-slate-50 dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-hydro-500 text-sm dark:text-white">
                         </div>
 
@@ -366,12 +371,11 @@
             </section>
 
             <!-- 4. PÁGINA RECUPERAR SENHA -->
-            <section id="view-recuperar-senha" class="view-page hidden min-h-screen flex items-center justify-center p-6 bg-slate-100 dark:bg-darkbg-900">
-                <div class="w-full max-w-md bg-white dark:bg-darkbg-800 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-8">
+            <section id="view-recuperar-senha" class="auth-page view-page hidden min-h-screen flex items-center justify-center p-6 bg-slate-100 dark:bg-darkbg-900">
+                <div class="ui-card w-full max-w-md bg-white dark:bg-darkbg-800 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-8" data-ui-card="panel">
+                    <div class="flex justify-end mb-4"><div class="theme-control"><label class="ui-sr-only" for="theme-recuperar-senha">Tema de cores</label><svg class="ui-icon" data-theme-icon="light" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#sun"></use></svg><svg class="ui-icon" data-theme-icon="dark" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#moon"></use></svg><svg class="ui-icon" data-theme-icon="system" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#monitor"></use></svg><select id="theme-recuperar-senha" data-theme-select aria-label="Tema de cores"><option value="light">Claro</option><option value="dark">Escuro</option><option value="system">Sistema</option></select></div></div>
                     <div class="text-center mb-8">
-                        <div class="inline-flex p-3 bg-water-500 text-white rounded-2xl shadow-md mb-3">
-                            <i data-lucide="key-round" class="w-8 h-8"></i>
-                        </div>
+                        <div class="auth-mark" aria-hidden="true"><svg class="ui-icon"><use href="assets/images/ui-icons.svg#sprout"></use></svg><span><svg class="ui-icon"><use href="assets/images/ui-icons.svg#droplets"></use></svg></span></div>
                         <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Recuperar Senha</h2>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Recuperação por e-mail ainda não disponível neste ambiente</p>
                     </div>
@@ -379,8 +383,8 @@
                     <p id="recovery-feedback" role="alert" aria-live="polite" class="text-sm text-slate-600 dark:text-slate-300 mb-4"></p>
                     <form onsubmit="handleRecovery(event)" class="space-y-4">
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">E-mail Cadastrado</label>
-                            <input type="email" required placeholder="seu@email.com" class="w-full px-4 py-3 bg-slate-50 dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-hydro-500 text-sm dark:text-white">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1" for="recovery-email">E-mail Cadastrado</label>
+                            <input id="recovery-email" type="email" required placeholder="seu@email.com" class="w-full px-4 py-3 bg-slate-50 dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-hydro-500 text-sm dark:text-white">
                         </div>
 
                         <button type="submit" class="w-full py-3.5 bg-hydro-500 hover:bg-hydro-600 text-white font-bold rounded-xl shadow-lg transition-all">
@@ -397,86 +401,68 @@
             <!-- 5. DASHBOARD PRINCIPAL -->
             <section id="view-dashboard" class="view-page hidden p-6 max-w-7xl mx-auto space-y-6">
                 <!-- Banner de Boas-Vindas -->
-                <div class="bg-gradient-to-r from-hydro-800 to-hydro-900 dark:from-hydro-900 dark:to-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative overflow-hidden border border-hydro-700/30">
-                    <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-hydro-500/20 rounded-full blur-3xl"></div>
+                <div class="ui-welcome flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+
                     <div>
-                        <h1 class="text-2xl sm:text-3xl font-extrabold">Olá, <span id="dash-user-name">Visitante</span> 👋</h1>
-                        <p class="text-hydro-200 text-sm mt-1">Consulte os registros da horta selecionada e a origem de cada medição.</p>
+                        <p class="ui-eyebrow">Gestão do cultivo</p><h1 class="text-2xl sm:text-3xl font-extrabold">Olá, <span id="dash-user-name">Visitante</span></h1>
+                        <p class="ui-welcome-copy text-sm mt-1">Consulte os registros da horta selecionada e a origem de cada medição.</p>
                     </div>
-                    <div class="flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/20 text-xs font-semibold">
-                        <span class="w-2.5 h-2.5 bg-hydro-400 rounded-full animate-ping"></span>
+                    <div class="ui-source-badge">
+                        <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#database"></use></svg>
                         Registros do banco
                     </div>
                 </div>
 
                 <!-- CARDS RESUMO DO SISTEMA -->
-                <div class="grid grid-cols-2 lg:grid-cols-6 gap-4">
-                    <!-- Total Plantas -->
-                    <div class="bg-white dark:bg-darkbg-800 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm col-span-2 sm:col-span-1 lg:col-span-1">
-                        <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-bold uppercase mb-2">
-                            <span>Total Plantas</span>
-                            <i data-lucide="sprout" class="w-4 h-4 text-hydro-500"></i>
-                        </div>
-                        <p id="stat-total" class="text-3xl font-black text-slate-800 dark:text-white">0</p>
+                <div class="ui-stat-grid">
+                    <div class="ui-card ui-stat-card" data-ui-card="panel" data-accent="cultivation">
+                        <div class="ui-stat-head"><h3 class="ui-stat-label">Total de plantas</h3><span class="ui-symbol" data-accent="cultivation" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#sprout"></use></svg></span></div>
+                        <p id="stat-total" class="ui-stat-value ui-metric-value" data-metric-value data-value-kind="text">—</p>
+                        <p class="ui-stat-caption">Plantas da horta selecionada</p>
                     </div>
-                    <!-- Status Verde -->
-                    <div class="bg-white dark:bg-darkbg-800 p-5 rounded-2xl border border-emerald-200 dark:border-emerald-900/50 shadow-sm bg-emerald-50/30 dark:bg-emerald-950/10">
-                        <div class="flex items-center justify-between text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase mb-2">
-                            <span>Normal</span>
-                            <span class="w-3 h-3 bg-emerald-500 rounded-full"></span>
-                        </div>
-                        <p id="stat-normal" class="text-3xl font-black text-emerald-700 dark:text-emerald-400">0</p>
+                    <div class="ui-card ui-stat-card" data-ui-card="panel" data-accent="success">
+                        <div class="ui-stat-head"><h3 class="ui-stat-label">Normal</h3><span class="ui-symbol" data-accent="success" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#circle-check"></use></svg></span></div>
+                        <p id="stat-normal" class="ui-stat-value ui-metric-value" data-metric-value data-value-kind="text">—</p>
+                        <p class="ui-stat-caption">Estado informado no cadastro</p>
                     </div>
-                    <!-- Status Amarelo -->
-                    <div class="bg-white dark:bg-darkbg-800 p-5 rounded-2xl border border-amber-200 dark:border-amber-900/50 shadow-sm bg-amber-50/30 dark:bg-amber-950/10">
-                        <div class="flex items-center justify-between text-amber-700 dark:text-amber-400 text-xs font-bold uppercase mb-2">
-                            <span>Atenção</span>
-                            <span class="w-3 h-3 bg-amber-500 rounded-full"></span>
-                        </div>
-                        <p id="stat-atencao" class="text-3xl font-black text-amber-700 dark:text-amber-400">0</p>
+                    <div class="ui-card ui-stat-card" data-ui-card="panel" data-accent="warning">
+                        <div class="ui-stat-head"><h3 class="ui-stat-label">Atenção</h3><span class="ui-symbol" data-accent="warning" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#triangle-alert"></use></svg></span></div>
+                        <p id="stat-atencao" class="ui-stat-value ui-metric-value" data-metric-value data-value-kind="text">—</p>
+                        <p class="ui-stat-caption">Estado informado no cadastro</p>
                     </div>
-                    <!-- Status Vermelho -->
-                    <div class="bg-white dark:bg-darkbg-800 p-5 rounded-2xl border border-rose-200 dark:border-rose-900/50 shadow-sm bg-rose-50/30 dark:bg-rose-950/10">
-                        <div class="flex items-center justify-between text-rose-700 dark:text-rose-400 text-xs font-bold uppercase mb-2">
-                            <span>Alerta</span>
-                            <span class="w-3 h-3 bg-rose-500 rounded-full"></span>
-                        </div>
-                        <p id="stat-alerta" class="text-3xl font-black text-rose-700 dark:text-rose-400">0</p>
+                    <div class="ui-card ui-stat-card" data-ui-card="panel" data-accent="error">
+                        <div class="ui-stat-head"><h3 class="ui-stat-label">Alerta</h3><span class="ui-symbol" data-accent="error" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#circle-alert"></use></svg></span></div>
+                        <p id="stat-alerta" class="ui-stat-value ui-metric-value" data-metric-value data-value-kind="text">—</p>
+                        <p class="ui-stat-caption">Estado informado no cadastro</p>
                     </div>
-                    <!-- Consumo de Água Est. -->
-                    <div class="bg-white dark:bg-darkbg-800 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm col-span-2 sm:col-span-1 lg:col-span-1">
-                        <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-bold uppercase mb-2">
-                            <span>Consumo Hoje</span>
-                            <i data-lucide="droplet" class="w-4 h-4 text-water-500"></i>
-                        </div>
-                        <p id="stat-consumo" class="text-3xl font-black text-slate-800 dark:text-white">Sem registro</p>
+                    <div class="ui-card ui-stat-card" data-ui-card="panel" data-accent="water">
+                        <div class="ui-stat-head"><h3 class="ui-stat-label">Consumo hoje</h3><span class="ui-symbol" data-accent="water" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#droplets"></use></svg></span></div>
+                        <p id="stat-consumo" class="ui-stat-value ui-metric-value" data-metric-value data-value-kind="text">Sem registro</p>
+                        <p class="ui-stat-caption">Volume registrado hoje</p>
                     </div>
-                    <!-- Estado Geral -->
-                    <div class="bg-white dark:bg-darkbg-800 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm col-span-2 sm:col-span-1 lg:col-span-1">
-                        <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-bold uppercase mb-2">
-                            <span>Estado Geral</span>
-                            <i data-lucide="shield-check" class="w-4 h-4 text-hydro-500"></i>
-                        </div>
-                        <span id="stat-estado-geral" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Sem dados</span>
+                    <div class="ui-card ui-stat-card" data-ui-card="panel" data-accent="neutral">
+                        <div class="ui-stat-head"><h3 class="ui-stat-label">Estado geral</h3><span class="ui-symbol" data-accent="neutral" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#activity"></use></svg></span></div>
+                        <p id="stat-estado-geral" class="ui-stat-state">Sem dados</p>
+                        <p class="ui-stat-caption">Leituras e limites registrados</p>
                     </div>
                 </div>
 
                 <!-- GRÁFICOS DO DASHBOARD -->
                 <div class="grid lg:grid-cols-3 gap-6">
-                    <div class="lg:col-span-2 bg-white dark:bg-darkbg-800 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+                    <div class="ui-card lg:col-span-2 bg-white dark:bg-darkbg-800 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm" data-ui-card="panel">
                         <div class="flex justify-between items-center mb-4">
                             <h3 class="font-bold text-slate-800 dark:text-white text-base">Consumo x Economia de Água (Litros/Dia)</h3>
                             <span class="text-xs text-slate-400">Últimos 7 dias com registros</span>
                         </div>
                         <div class="h-64 relative">
-                            <canvas id="chart-dash-consumo"></canvas>
+                            <canvas id="chart-dash-consumo" role="img" aria-label="Consumo registrado e economia estimada em litros por dia"></canvas>
                         </div>
                     </div>
 
-                    <div class="bg-white dark:bg-darkbg-800 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm flex flex-col justify-between">
+                    <div class="ui-card bg-white dark:bg-darkbg-800 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm flex flex-col justify-between" data-ui-card="panel">
                         <h3 class="font-bold text-slate-800 dark:text-white text-base mb-4">Distribuição do Estado da Horta</h3>
                         <div class="h-56 relative flex items-center justify-center">
-                            <canvas id="chart-dash-status"></canvas>
+                            <canvas id="chart-dash-status" role="img" aria-label="Distribuição do estado atual das plantas"></canvas>
                         </div>
                         <p class="text-center text-xs text-slate-500 dark:text-slate-400 mt-4">Estado informado no cadastro das plantas</p>
                     </div>
@@ -486,7 +472,7 @@
 
             <section id="view-infraestrutura" class="view-page hidden p-6 max-w-7xl mx-auto space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div><h1 class="text-2xl font-bold text-slate-900 dark:text-white">Cultivo e infraestrutura</h1><p class="text-sm text-slate-500">Catálogos de cultivo e recursos da horta selecionada.</p></div><button onclick="openInfrastructureForm()" id="infra-new" class="px-5 py-2.5 bg-hydro-500 hover:bg-hydro-600 rounded-xl text-white font-bold disabled:opacity-40">Cadastrar</button></div>
-                <div class="flex flex-wrap gap-2" role="group" aria-label="Módulos de infraestrutura"><button data-infra-tab="culturas" onclick="showInfrastructure('culturas')" class="px-4 py-2 rounded-xl bg-white dark:bg-darkbg-800 text-hydro-600 font-semibold">Culturas</button><button data-infra-tab="reservatorios" onclick="showInfrastructure('reservatorios')" class="px-4 py-2 rounded-xl bg-white dark:bg-darkbg-800 text-hydro-600 font-semibold">Reservatórios</button><button data-infra-tab="estruturas" onclick="showInfrastructure('estruturas')" class="px-4 py-2 rounded-xl bg-white dark:bg-darkbg-800 text-hydro-600 font-semibold">Estruturas</button><button data-infra-tab="nutrientes" onclick="showInfrastructure('nutrientes')" class="px-4 py-2 rounded-xl bg-white dark:bg-darkbg-800 text-hydro-600 font-semibold">Nutrientes</button></div>
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Módulos de infraestrutura"><button data-infra-tab="culturas" onclick="showInfrastructure('culturas')" class="ui-tab px-4 py-2 rounded-xl bg-white dark:bg-darkbg-800 text-hydro-600 font-semibold">Culturas</button><button data-infra-tab="reservatorios" onclick="showInfrastructure('reservatorios')" class="ui-tab px-4 py-2 rounded-xl bg-white dark:bg-darkbg-800 text-hydro-600 font-semibold">Reservatórios</button><button data-infra-tab="estruturas" onclick="showInfrastructure('estruturas')" class="ui-tab px-4 py-2 rounded-xl bg-white dark:bg-darkbg-800 text-hydro-600 font-semibold">Estruturas</button><button data-infra-tab="nutrientes" onclick="showInfrastructure('nutrientes')" class="ui-tab px-4 py-2 rounded-xl bg-white dark:bg-darkbg-800 text-hydro-600 font-semibold">Nutrientes</button></div>
                 <p id="infra-policy" class="text-sm text-slate-500"></p><p id="infra-feedback" role="status" aria-live="polite" class="text-sm text-slate-600 dark:text-slate-300"></p>
                 <div id="infra-list" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-busy="false"></div>
                 <section id="infra-nutrient-links" class="hidden bg-white dark:bg-darkbg-800 rounded-3xl border border-slate-200 dark:border-slate-700 p-5 space-y-4"><h2 class="font-bold text-slate-900 dark:text-white">Aplicações e sensores da horta</h2><div class="flex flex-wrap gap-3"><button id="infra-apply" onclick="openInfraApplication()" class="px-4 py-2 rounded-xl bg-hydro-500 text-white font-semibold disabled:opacity-40">Registrar aplicação</button><button id="infra-sensor" onclick="openInfraSensor()" class="px-4 py-2 rounded-xl border border-hydro-500 text-hydro-600 font-semibold disabled:opacity-40">Vincular sensor</button></div><div id="infra-applications" class="text-sm text-slate-600 dark:text-slate-300 space-y-2"></div><h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">Últimas leituras vinculadas a nutrientes</h3><div id="infra-readings" class="text-sm text-slate-600 dark:text-slate-300 space-y-2"></div></section>
@@ -519,19 +505,19 @@
                         <section class="op-card space-y-3" aria-labelledby="reports-period-title">
                             <h2 id="reports-period-title" class="text-lg font-bold">Período</h2>
                             <div class="grid md:grid-cols-3 gap-4">
-                                <div><label for="reports-preset" class="block font-medium">Atalho do período</label><select id="reports-preset" class="op-input w-full">
+                                <div><label class="block font-medium" for="reports-preset">Atalho do período</label><select id="reports-preset" class="op-input w-full">
                                     <option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option>
                                     <option value="month">Mês atual</option><option value="previous">Mês anterior</option><option value="custom">Período personalizado</option>
                                 </select></div>
-                                <div><label for="reports-start" class="block font-medium">Data inicial</label><input id="reports-start" type="date" required class="op-input w-full"></div>
-                                <div><label for="reports-end" class="block font-medium">Data final</label><input id="reports-end" type="date" required class="op-input w-full"></div>
+                                <div><label class="block font-medium" for="reports-start">Data inicial</label><input id="reports-start" type="date" required class="op-input w-full"></div>
+                                <div><label class="block font-medium" for="reports-end">Data final</label><input id="reports-end" type="date" required class="op-input w-full"></div>
                             </div>
                             <p class="text-sm text-slate-600 dark:text-slate-300">Os atalhos usam a data local do seu dispositivo. As datas escolhidas delimitam dias em UTC no relatório, conforme o contrato do sistema.</p>
                         </section>
                         <section class="op-card space-y-3" aria-labelledby="reports-gardens-title">
                             <h2 id="reports-gardens-title" class="text-lg font-bold">Hortas autorizadas</h2>
                             <div class="flex flex-wrap gap-3 items-end">
-                                <div class="flex-1 min-w-0"><label for="reports-search" class="block font-medium">Pesquisar horta pelo nome</label><input id="reports-search" type="search" autocomplete="off" class="op-input w-full"></div>
+                                <div class="flex-1 min-w-0"><label class="block font-medium" for="reports-search">Pesquisar horta pelo nome</label><input id="reports-search" type="search" autocomplete="off" class="op-input w-full"></div>
                                 <button id="reports-all-gardens" type="button" class="op-button rounded-xl border border-slate-300 dark:border-slate-600">Selecionar todas</button>
                                 <button id="reports-no-gardens" type="button" class="op-button rounded-xl border border-slate-300 dark:border-slate-600">Desmarcar todas</button>
                             </div>
@@ -629,7 +615,8 @@
                 </div>
                 <p id="team-load-feedback" role="status" class="text-sm"></p>
                 <form id="team-invite-form" onsubmit="sendTeamInvite(event)" class="hidden rounded-2xl border border-slate-200 dark:border-slate-700 p-4 space-y-4">
-                    <h2 class="text-lg font-bold">Convidar agricultor</h2>
+                    <label class="block text-sm">Atuação do convite<select name="papel" class="mt-1 w-full p-2 rounded-xl bg-white dark:bg-darkbg-800"><option value="agricultor">Agricultor</option><option value="tecnico">Técnico</option></select></label>
+                    <h2 class="text-lg font-bold">Convidar agricultor ou técnico</h2>
                     <label class="block">E-mail<input type="email" name="email" maxlength="254" required class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-darkbg-900 px-3 py-2 w-full sm:max-w-md"></label>
                     <fieldset class="space-y-2">
                         <legend class="font-semibold">Hortas para compartilhar</legend>
@@ -640,7 +627,7 @@
                 <p id="team-feedback" role="status" class="text-sm"></p>
                 <div class="grid gap-4 lg:grid-cols-2">
                     <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4">
-                        <h2 class="text-lg font-bold">Agricultores</h2>
+                        <h2 class="text-lg font-bold">Agricultores e técnicos</h2>
                         <ul id="team-members" class="space-y-2 text-sm"></ul>
                     </div>
                     <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4">
@@ -652,7 +639,7 @@
             <section id="view-colaboracao" class="view-page hidden p-6 max-w-7xl mx-auto space-y-6">
                 <h1 class="text-2xl font-bold">Trabalho na horta</h1>
                 <form id="accept-invite-form" onsubmit="acceptInvite(event)" class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 space-y-3">
-                    <label for="invite-code" class="block font-semibold">Código de convite antigo</label>
+                    <label class="block font-semibold" for="invite-code">Código de convite antigo</label>
                     <p class="text-sm text-slate-500">Se recebeu um convite por e-mail, abra o link na mensagem.</p>
                     <div class="flex flex-wrap gap-2"><input id="invite-code" required maxlength="64" autocomplete="off" spellcheck="false" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-darkbg-900 px-3 py-2 w-full"><button type="submit" class="rounded-xl bg-hydro-600 text-white font-semibold px-4 py-2">Aceitar convite</button></div>
                     <p id="accept-invite-feedback" role="status" class="text-sm"></p>
@@ -738,7 +725,7 @@
                 <p id="monitor-feedback" role="status" aria-live="polite" class="text-sm text-slate-500">Selecione uma horta.</p>
                 <div class="overflow-x-auto rounded-3xl border bg-white dark:bg-darkbg-800"><table class="w-full text-sm text-left"><thead><tr><th class="p-3">Medição</th><th class="p-3">Sensor</th><th class="p-3">Valor</th><th class="p-3">Origem</th><th class="p-3">Avaliação na coleta</th><th class="p-3">Observação</th></tr></thead><tbody id="monitor-history"></tbody></table></div>
                 <button id="monitor-next" disabled onclick="loadMonitoringHistory(true)" class="px-4 py-2 rounded-xl border disabled:opacity-40">Próxima página</button>
-                <p id="monitor-chart-note" class="text-sm text-slate-500">Selecione um sensor para visualizar a série.</p><div class="h-64 relative"><canvas id="chart-monitor-history"></canvas></div>
+                <p id="monitor-chart-note" class="text-sm text-slate-500">Selecione um sensor para visualizar a série.</p><div class="h-64 relative"><canvas id="chart-monitor-history" role="img" aria-label="Leituras do sensor selecionado, por origem"></canvas></div>
                 <div id="grid-monitoramento" class="hidden"></div>
             </section>
 
@@ -751,32 +738,32 @@
                 </div>
 
                 <!-- Cards explicativos de Impacto -->
-                <div class="grid md:grid-cols-3 gap-6">
-                    <div class="bg-gradient-to-br from-water-500 to-water-600 text-white p-6 rounded-3xl shadow-lg">
+                <div class="ui-impact-grid">
+                    <div data-impact-tone="info" class="ui-impact-card bg-gradient-to-br from-water-500 to-water-600 text-white p-6 rounded-3xl shadow-lg">
                         <i data-lucide="droplet" class="w-8 h-8 opacity-80 mb-4"></i>
                         <h3 class="text-lg font-bold">Consumo Mês Atual</h3>
-                        <p class="text-3xl font-black mt-2" id="consumo-mes">Sem registro</p>
+                        <p class="ui-metric-value font-black mt-2" id="consumo-mes">Sem registro</p>
                         <p class="text-xs text-water-100 mt-1">Soma dos dias registrados; não presume dias ausentes.</p>
                     </div>
-                    <div class="bg-gradient-to-br from-hydro-600 to-hydro-700 text-white p-6 rounded-3xl shadow-lg">
+                    <div data-impact-tone="success" class="ui-impact-card bg-gradient-to-br from-hydro-600 to-hydro-700 text-white p-6 rounded-3xl shadow-lg">
                         <i data-lucide="leaf" class="w-8 h-8 opacity-80 mb-4"></i>
                         <h3 class="text-lg font-bold">Água Economizada</h3>
-                        <p class="text-3xl font-black mt-2" id="consumo-economia">Sem referência</p>
+                        <p class="ui-metric-value font-black mt-2" id="consumo-economia">Sem referência</p>
                         <p class="text-xs text-hydro-100 mt-1">Estimativa somente nos dias com referência cadastrada.</p>
                     </div>
-                    <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-6 rounded-3xl shadow-lg">
+                    <div data-impact-tone="neutral" class="ui-impact-card bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-6 rounded-3xl shadow-lg">
                         <i data-lucide="award" class="w-8 h-8 opacity-80 mb-4"></i>
                         <h3 class="text-lg font-bold">Índice de Sustentabilidade</h3>
-                        <p class="text-3xl font-black mt-2" id="consumo-indice">Não disponível</p>
+                        <p class="ui-metric-value font-black mt-2" id="consumo-indice">Não disponível</p>
                         <p class="text-xs text-emerald-100 mt-1">Índice ainda sem método de cálculo definido.</p>
                     </div>
                 </div>
 
                 <!-- Gráfico Consumo Longo Prazo -->
-                <div class="bg-white dark:bg-darkbg-800 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm space-y-4">
+                <div class="ui-card bg-white dark:bg-darkbg-800 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm space-y-4" data-ui-card="panel">
                     <h3 class="font-bold text-slate-800 dark:text-white">Consumo registrado e economia estimada (litros)</h3>
                     <div class="h-80 relative">
-                        <canvas id="chart-consumo-comparativo"></canvas>
+                        <canvas id="chart-consumo-comparativo" role="img" aria-label="Consumo e economia estimada por mês"></canvas>
                     </div>
                 </div>
             </section>
@@ -788,25 +775,26 @@
                     <p class="text-slate-500 dark:text-slate-400 text-sm">Personalize suas informações e foto de perfil.</p>
                 </div>
 
-                <div class="bg-white dark:bg-darkbg-800 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm p-8 space-y-6">
+                <div class="ui-card bg-white dark:bg-darkbg-800 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm p-8 space-y-6" data-ui-card="panel">
                     <div class="flex flex-col sm:flex-row items-center gap-6 pb-6 border-b border-slate-100 dark:border-slate-700">
-                        <img id="profile-avatar-preview" src="assets/images/ImagemLogoSite.png" alt="Foto Perfil" class="w-24 h-24 rounded-full object-cover ring-4 ring-hydro-400">
+                        <img id="profile-avatar-preview" data-media-kind="avatar" referrerpolicy="no-referrer" src="assets/images/avatar-placeholder.svg" alt="Prévia do avatar do usuário" class="w-24 h-24 rounded-full object-cover ring-4 ring-hydro-400">
                         <div class="space-y-2 text-center sm:text-left">
                             <h3 class="text-lg font-bold text-slate-800 dark:text-white">Foto de Perfil</h3>
-                            <input type="text" id="profile-avatar-url" placeholder="URL da imagem de perfil" class="w-full sm:w-80 px-3 py-2 text-xs bg-slate-50 dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white" onchange="updateProfileAvatarPreview(this.value)">
+                            <label for="profile-avatar-url" class="ui-sr-only">URL da imagem de perfil</label><input type="text" id="profile-avatar-url" placeholder="URL da imagem de perfil" class="w-full sm:w-80 px-3 py-2 text-xs bg-slate-50 dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white" onchange="updateProfileAvatarPreview(this.value)">
                             <p class="text-xs text-slate-400">Cole a URL de uma foto para atualizar seu avatar.</p>
                         </div>
                     </div>
 
+                    <p class="text-sm">Funções da conta: <strong id="profile-functions"></strong></p>
                     <p id="profile-feedback" role="alert" aria-live="polite" class="text-sm text-slate-600 dark:text-slate-300 mb-4"></p>
                     <form onsubmit="handleSaveProfile(event)" class="space-y-4">
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Nome Completo</label>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1" for="profile-name">Nome Completo</label>
                                 <input type="text" id="profile-name" required maxlength="100" autocomplete="name" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-hydro-500 dark:text-white">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">E-mail</label>
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1" for="profile-email">E-mail</label>
                                 <input type="email" id="profile-email" required maxlength="254" autocomplete="email" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-hydro-500 dark:text-white">
                             </div>
                         </div>
@@ -814,15 +802,15 @@
                         <div class="pt-4 border-t border-slate-100 dark:border-slate-700">
                             <h4 class="text-sm font-bold text-slate-800 dark:text-white mb-3">Alterar Senha</h4>
                             <p class="text-xs text-slate-500 mb-3">Informe a senha atual para trocar o e-mail ou a senha. Deixe a nova senha vazia para manter a atual.</p>
-                            <label for="profile-current-password" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Senha atual</label>
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1" for="profile-current-password">Senha atual</label>
                             <input type="password" id="profile-current-password" autocomplete="current-password" maxlength="72" class="w-full px-4 py-2.5 mb-4 bg-slate-50 dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm dark:text-white">
                             <div class="grid sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Nova Senha</label>
+                                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1" for="profile-new-password">Nova Senha</label>
                                     <input type="password" id="profile-new-password" autocomplete="new-password" minlength="12" maxlength="72" placeholder="12 a 72 bytes" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm dark:text-white">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Confirmar Nova Senha</label>
+                                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1" for="profile-confirm-password">Confirmar Nova Senha</label>
                                     <input type="password" id="profile-confirm-password" autocomplete="new-password" maxlength="72" placeholder="Confirme a nova senha" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm dark:text-white">
                                 </div>
                             </div>
@@ -835,14 +823,14 @@
                         </div>
                     </form>
                 </div>
-            <div class="bg-white dark:bg-darkbg-800 rounded-3xl border border-rose-200 dark:border-rose-900 p-8 space-y-4">
+            <div class="ui-card bg-white dark:bg-darkbg-800 rounded-3xl border border-rose-200 dark:border-rose-900 p-8 space-y-4" data-ui-card="panel">
                     <h3 class="font-bold text-rose-600">Excluir minha conta</h3>
                     <p class="text-sm text-slate-500">A exclusão remove seu acesso e seus dados de perfil. O histórico de cultivo é preservado sem seus dados pessoais. Hortas ativas devem ter outro proprietário.</p>
                     <p id="delete-feedback" role="alert" aria-live="polite" class="text-sm text-rose-600"></p>
                     <form onsubmit="handleDeleteAccount(event)" class="space-y-4">
-                        <label for="delete-password" class="block text-sm text-slate-600 dark:text-slate-300">Senha atual</label>
+                        <label class="block text-sm text-slate-600 dark:text-slate-300" for="delete-password">Senha atual</label>
                         <input id="delete-password" type="password" autocomplete="current-password" required maxlength="72" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white">
-                        <label for="delete-confirmation" class="block text-sm text-slate-600 dark:text-slate-300">Digite EXCLUIR para confirmar</label>
+                        <label class="block text-sm text-slate-600 dark:text-slate-300" for="delete-confirmation">Digite EXCLUIR para confirmar</label>
                         <input id="delete-confirmation" required autocomplete="off" pattern="EXCLUIR" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white">
                         <button type="submit" class="px-6 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl">Excluir minha conta</button>
                     </form>
@@ -850,30 +838,46 @@
             </section>
 
             <!-- 10. CONFIGURAÇÕES -->
+            <section id="view-tecnica" class="view-page hidden p-6 max-w-5xl mx-auto space-y-5">
+                <h1 class="text-2xl font-bold">Painel técnico</h1>
+                <p id="technical-feedback" role="status" aria-live="polite" class="text-sm text-slate-600 dark:text-slate-300"></p>
+                <div id="technical-stats" class="ui-metrics" aria-label="Resumo dos sensores"></div>
+                <button onclick="openTechnical('monitoramento')" class="text-hydro-600 font-semibold">Consultar sensores, medições e alertas</button>
+                <form id="technical-record-form" onsubmit="saveTechnicalRecord(event)" data-ui-card="panel" data-accent="water" class="ui-card rounded-2xl border border-slate-200 dark:border-slate-700 p-4 space-y-3" hidden>
+                    <h2 class="font-bold">Registrar atividade técnica</h2>
+                    <label class="block">Tipo<select name="tipo" class="w-full p-2 rounded-xl bg-white dark:bg-darkbg-800"><option value="inspecao">Inspeção</option><option value="manutencao">Manutenção</option><option value="calibracao">Calibração</option></select></label>
+                    <label class="block">Sensor<select name="id_sensor" class="w-full p-2 rounded-xl bg-white dark:bg-darkbg-800"></select></label>
+                    <label class="block">Descrição<textarea name="descricao" required maxlength="1000" class="w-full p-2 rounded-xl bg-white dark:bg-darkbg-800"></textarea></label>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-hydro-600 text-white">Registrar atividade</button>
+                </form>
+                <h2 class="font-bold">Histórico técnico da horta</h2><ul id="technical-history" class="space-y-3"></ul>
+            </section>
             <section id="view-configuracoes" class="view-page hidden p-6 max-w-4xl mx-auto space-y-6">
                 <div>
                     <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Configurações do Sistema</h1>
                     <p class="text-slate-500 dark:text-slate-400 text-sm">Ajuste preferências globais, tema visual e parâmetros do sistema.</p>
                 </div>
 
-                <div class="bg-white dark:bg-darkbg-800 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm p-8 space-y-6">
+                <div class="ui-card bg-white dark:bg-darkbg-800 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm p-8 space-y-6" data-ui-card="panel">
                     
-                    <!-- Opção de Aparência e Modo Escuro -->
+                    <p data-theme-status role="status" aria-live="polite"></p>
+                    <!-- Preferência de tema -->
                     <div class="space-y-4">
                         <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">Aparência do Sistema</h3>
                         
-                        <div class="flex items-center justify-between py-3 border-b border-slate-100 dark:border-slate-700">
+                        <div class="flex flex-wrap gap-4 items-center justify-between py-3 border-b border-slate-100 dark:border-slate-700">
                             <div>
                                 <p class="text-sm font-semibold text-slate-800 dark:text-white">Modo de Apresentação Visual</p>
                                 <p class="text-xs text-slate-500 dark:text-slate-400">Escolha o tema que melhor se adapta ao seu ambiente de trabalho.</p>
                             </div>
-                            <div class="flex bg-slate-100 dark:bg-darkbg-900 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
-                                <button onclick="setTheme('light')" id="theme-btn-light" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+                            <div class="theme-choices flex flex-wrap bg-slate-100 dark:bg-darkbg-900 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+                                <button type="button" id="theme-btn-light" data-variant="secondary" data-theme-choice="light" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
                                     <i data-lucide="sun" class="w-4 h-4"></i> Claro
                                 </button>
-                                <button onclick="setTheme('dark')" id="theme-btn-dark" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+                                <button type="button" id="theme-btn-dark" data-variant="secondary" data-theme-choice="dark" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
                                     <i data-lucide="moon" class="w-4 h-4"></i> Escuro
                                 </button>
+                                <button type="button" id="theme-btn-system" data-theme-choice="system" data-variant="secondary"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#monitor"></use></svg>Sistema</button>
                             </div>
                         </div>
                     </div>
@@ -886,7 +890,7 @@
                                 <p class="text-sm font-semibold text-slate-800 dark:text-white">Alertas em Alerta (Vermelho)</p>
                                 <p class="text-xs text-slate-500 dark:text-slate-400">Receber notificações urgentes quando uma planta entrar em estado crítico.</p>
                             </div>
-                            <input type="checkbox" checked class="w-5 h-5 accent-hydro-500">
+                            <input type="checkbox" aria-label="Notificações de plantas em alerta" checked class="w-5 h-5 accent-hydro-500">
                         </div>
 
                         <div class="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-700">
@@ -894,7 +898,7 @@
                                 <p class="text-sm font-semibold text-slate-800 dark:text-white">Alertas de Atenção (Amarelo)</p>
                                 <p class="text-xs text-slate-500 dark:text-slate-400">Avisar preventivamente quando parâmetros começarem a variar.</p>
                             </div>
-                            <input type="checkbox" checked class="w-5 h-5 accent-hydro-500">
+                            <input type="checkbox" aria-label="Notificações de plantas em atenção" checked class="w-5 h-5 accent-hydro-500">
                         </div>
                     </div>
 
@@ -905,7 +909,7 @@
                                 <p class="text-sm font-semibold text-slate-800 dark:text-white">Atualização automática</p>
                                 <p class="text-xs text-slate-500 dark:text-slate-400">Consulta indicadores e monitoramentos a cada 15 segundos, sem gerar medições.</p>
                             </div>
-                            <input type="checkbox" id="toggle-simulador" onchange="toggleSimulador(this.checked)" class="w-5 h-5 accent-hydro-500">
+                            <input type="checkbox" id="toggle-simulador" aria-label="Atualização automática dos indicadores" onchange="toggleSimulador(this.checked)" class="w-5 h-5 accent-hydro-500">
                         </div>
                     </div>
 
@@ -922,7 +926,7 @@
 
     <!-- MODAL CADASTRO NOVA PLANTA -->
     <div id="modal-planta" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-darkbg-800 rounded-3xl max-w-2xl max-h-[90vh] overflow-y-auto w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-700">
+        <div class="ui-card bg-white dark:bg-darkbg-800 rounded-3xl max-w-2xl max-h-[90vh] overflow-y-auto w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-700" data-ui-card="panel">
             <div class="flex justify-between items-center mb-4">
                 <h3 class="text-lg font-bold text-slate-800 dark:text-white">Cadastrar Nova Planta</h3>
                 <button onclick="closeModalNovaPlanta()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><i data-lucide="x"></i></button>
@@ -975,7 +979,7 @@
     </dialog>
     <!-- JAVASCRIPT / LÓGICA DA APLICAÇÃO -->
     <dialog id="modal-horta" class="w-[calc(100%-2rem)] max-w-xl max-h-[90vh] overflow-y-auto p-6 rounded-3xl bg-white dark:bg-darkbg-800 text-slate-800 dark:text-slate-100 backdrop:bg-slate-900/60">
-        <div class="flex justify-between gap-3 mb-4"><h2 id="horta-form-title" class="text-xl font-bold">Cadastrar Horta</h2><button type="button" onclick="document.getElementById('modal-horta').close()" aria-label="Fechar formulário de horta">✕</button></div>
+        <div class="flex justify-between gap-3 mb-4"><h2 id="horta-form-title" class="text-xl font-bold">Cadastrar Horta</h2><button type="button" onclick="document.getElementById('modal-horta').close()" aria-label="Fechar formulário de horta" data-ui-icon-only="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#x"></use></svg></button></div>
         <p id="horta-form-feedback" role="alert" class="text-sm text-rose-600 mb-3"></p>
         <form id="horta-form" onsubmit="saveHorta(event)" class="space-y-4">
             <label class="block text-sm">Nome <input id="horta-nome" required maxlength="200" class="mt-1 w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-darkbg-900"></label>
@@ -996,10 +1000,12 @@
         <p id="horta-delete-feedback" role="alert" class="text-sm text-rose-600 mb-3"></p>
         <form onsubmit="deleteHorta(event)" class="space-y-4"><label class="block text-sm">Digite EXCLUIR <input id="horta-delete-confirmation" required pattern="EXCLUIR" autocomplete="off" class="mt-1 w-full p-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-darkbg-900"></label><div class="flex justify-end gap-3"><button type="button" onclick="document.getElementById('modal-excluir-horta').close()">Cancelar</button><button type="submit" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white font-bold">Excluir Horta</button></div></form>
     </dialog>
-    <dialog id="modal-detalhes-planta" class="w-[calc(100%-2rem)] max-w-xl max-h-[90vh] overflow-y-auto p-6 rounded-3xl bg-white dark:bg-darkbg-800 text-slate-800 dark:text-slate-100 backdrop:bg-slate-900/60"><div class="flex justify-between gap-3 mb-4"><h2 class="text-xl font-bold">Detalhes da planta</h2><button onclick="document.getElementById('modal-detalhes-planta').close()" aria-label="Fechar detalhes">✕</button></div><dl id="plant-details" class="grid sm:grid-cols-2 gap-4 text-sm"></dl></dialog>
+    <dialog id="modal-detalhes-planta" class="w-[calc(100%-2rem)] max-w-xl max-h-[90vh] overflow-y-auto p-6 rounded-3xl bg-white dark:bg-darkbg-800 text-slate-800 dark:text-slate-100 backdrop:bg-slate-900/60"><div class="flex justify-between gap-3 mb-4"><h2 class="text-xl font-bold">Detalhes da planta</h2><button onclick="document.getElementById('modal-detalhes-planta').close()" aria-label="Fechar detalhes" data-ui-icon-only="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#x"></use></svg></button></div><dl id="plant-details" class="grid sm:grid-cols-2 gap-4 text-sm"></dl></dialog>
     <dialog id="modal-transferir-planta" class="w-[calc(100%-2rem)] max-w-md p-6 rounded-3xl bg-white dark:bg-darkbg-800 text-slate-800 dark:text-slate-100 backdrop:bg-slate-900/60"><h2 class="text-xl font-bold mb-4">Transferir planta</h2><p id="plant-transfer-description" class="text-sm mb-3"></p><p id="plant-transfer-feedback" role="alert" class="text-sm text-rose-600"></p><form onsubmit="transferPlant(event)" class="space-y-4"><label class="block text-sm">Horta de destino<select id="plant-transfer-target" required class="w-full p-2 rounded-xl bg-slate-50 dark:bg-darkbg-900"></select></label><label id="plant-transfer-unlink-label" class="block text-sm"><input id="plant-transfer-unlink" type="checkbox"> Confirmo a remoção dos vínculos atuais de estrutura/cultura; poderei associar uma estrutura no destino depois.</label><label class="block text-sm">Digite TRANSFERIR<input id="plant-transfer-confirmation" required pattern="TRANSFERIR" autocomplete="off" class="w-full p-2 rounded-xl bg-slate-50 dark:bg-darkbg-900"></label><div class="flex justify-end gap-3"><button type="button" onclick="document.getElementById('modal-transferir-planta').close()">Cancelar</button><button type="submit" class="px-5 py-2 rounded-xl bg-hydro-500 text-white font-bold">Transferir</button></div></form></dialog>
-    <dialog id="infra-dialog" class="w-[calc(100%-2rem)] max-w-xl max-h-[90vh] overflow-y-auto p-6 rounded-3xl bg-white dark:bg-darkbg-800 text-slate-800 dark:text-slate-100 backdrop:bg-slate-900/60"><div class="flex justify-between gap-3 mb-4"><h2 id="infra-dialog-title" class="text-xl font-bold"></h2><button type="button" onclick="document.getElementById('infra-dialog').close()" aria-label="Fechar formulário de infraestrutura">✕</button></div><p id="infra-dialog-feedback" role="alert" class="text-sm text-rose-600 mb-3"></p><form onsubmit="saveInfrastructureForm(event)" class="space-y-4"><div id="infra-fields" class="grid gap-4 sm:grid-cols-2"></div><div class="flex justify-end gap-3"><button type="button" onclick="document.getElementById('infra-dialog').close()">Cancelar</button><button type="submit" class="px-5 py-2.5 rounded-xl bg-hydro-500 text-white font-bold">Salvar</button></div></form></dialog>
-    <dialog id="monitor-dialog" class="w-[calc(100%-2rem)] max-w-xl max-h-[90vh] overflow-y-auto p-6 rounded-3xl bg-white dark:bg-darkbg-800 text-slate-800 dark:text-slate-100 backdrop:bg-slate-900/60"><div class="flex justify-between gap-3 mb-4"><h2 id="monitor-dialog-title" class="text-xl font-bold"></h2><button type="button" onclick="document.getElementById('monitor-dialog').close()" aria-label="Fechar formulário de monitoramento">✕</button></div><p id="monitor-dialog-feedback" role="alert" class="text-sm text-rose-600 mb-3"></p><form onsubmit="saveMonitoringForm(event)" class="space-y-4"><div id="monitor-fields" class="grid gap-4 sm:grid-cols-2"></div><div class="flex justify-end gap-3"><button type="button" onclick="document.getElementById('monitor-dialog').close()">Cancelar</button><button type="submit" class="px-5 py-2 rounded-xl bg-hydro-500 text-white font-bold">Salvar</button></div></form></dialog>
+    <dialog id="infra-dialog" class="w-[calc(100%-2rem)] max-w-xl max-h-[90vh] overflow-y-auto p-6 rounded-3xl bg-white dark:bg-darkbg-800 text-slate-800 dark:text-slate-100 backdrop:bg-slate-900/60"><div class="flex justify-between gap-3 mb-4"><h2 id="infra-dialog-title" class="text-xl font-bold"></h2><button type="button" onclick="document.getElementById('infra-dialog').close()" aria-label="Fechar formulário de infraestrutura" data-ui-icon-only="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#x"></use></svg></button></div><p id="infra-dialog-feedback" role="alert" class="text-sm text-rose-600 mb-3"></p><form onsubmit="saveInfrastructureForm(event)" class="space-y-4"><div id="infra-fields" class="grid gap-4 sm:grid-cols-2"></div><div class="flex justify-end gap-3"><button type="button" onclick="document.getElementById('infra-dialog').close()">Cancelar</button><button type="submit" class="px-5 py-2.5 rounded-xl bg-hydro-500 text-white font-bold">Salvar</button></div></form></dialog>
+    <dialog id="monitor-dialog" class="w-[calc(100%-2rem)] max-w-xl max-h-[90vh] overflow-y-auto p-6 rounded-3xl bg-white dark:bg-darkbg-800 text-slate-800 dark:text-slate-100 backdrop:bg-slate-900/60"><div class="flex justify-between gap-3 mb-4"><h2 id="monitor-dialog-title" class="text-xl font-bold"></h2><button type="button" onclick="document.getElementById('monitor-dialog').close()" aria-label="Fechar formulário de monitoramento" data-ui-icon-only="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#x"></use></svg></button></div><p id="monitor-dialog-feedback" role="alert" class="text-sm text-rose-600 mb-3"></p><form onsubmit="saveMonitoringForm(event)" class="space-y-4"><div id="monitor-fields" class="grid gap-4 sm:grid-cols-2"></div><div class="flex justify-end gap-3"><button type="button" onclick="document.getElementById('monitor-dialog').close()">Cancelar</button><button type="submit" class="px-5 py-2 rounded-xl bg-hydro-500 text-white font-bold">Salvar</button></div></form></dialog>
+    <dialog id="view-dialog" aria-labelledby="view-dialog-title" class="w-[calc(100%-2rem)] max-w-lg p-6 rounded-2xl bg-white dark:bg-darkbg-800 text-slate-800 dark:text-slate-100 backdrop:bg-slate-900/60"><h2 id="view-dialog-title" class="text-xl font-bold mb-4">Alternar visão</h2><div id="view-options" class="grid gap-3"></div><button type="button" onclick="document.getElementById('view-dialog').close()" class="mt-4 px-3 py-2 rounded-lg">Fechar</button></dialog>
+    <script src="assets/js/ui.js"></script>
     <script src="assets/js/script.js"></script>
     <script src="assets/js/hortas.js"></script>
     <script src="assets/js/plantas.js"></script>
@@ -1010,5 +1016,7 @@
     <script src="assets/js/operacional.js"></script>
     <script src="assets/js/tarefas.js"></script>
     <script src="assets/js/relatorios.js"></script>
+    <script src="assets/js/visoes.js"></script>
+    <script src="assets/js/tecnica.js"></script>
 </body>
 </html>

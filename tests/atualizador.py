@@ -98,8 +98,10 @@ def main():
                 tables = ['usuario', 'horta', 'usuario_horta', 'planta', 'monitoramento', 'monitoramento_sensor']
                 before = {table: db(f'SELECT * FROM {table} ORDER BY 1', legacy) for table in tables}
                 plan = update(legacy)
-                check(plan['success'] and len(plan['migrations']) == 4, 'cadeia 1.3.0 até 1.7.0 identificada')
-                check(update(legacy, 'migrate')['success'], 'quatro migrações executadas')
+                target = json.loads((ROOT/'database/mariadb/migrations/manifest.json').read_text())['target']
+                expected = [row for row in json.loads((ROOT/'database/mariadb/migrations/manifest.json').read_text())['migrations'] if tuple(map(int,row['from'].split('.'))) >= (1,3,0)]
+                check(plan['success'] and plan['migrations'] == expected, f'cadeia completa 1.3.0 até {target} identificada')
+                check(update(legacy, 'migrate')['success'], 'todas as migrações previstas executadas')
                 for table, rows in before.items():
                     after = db(f'SELECT * FROM {table} ORDER BY 1', legacy)
                     check(len(rows) == len(after) and all(all(new[k] == v for k, v in old.items())

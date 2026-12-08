@@ -24,14 +24,16 @@ Referências: [REGEXP](https://mariadb.com/docs/server/reference/sql-functions/s
 
 | Versão da base | Migrações em `database/mariadb/migrations/` |
 | --- | --- |
-| 1.0.0 | 002, 003, 004, 005, 006, 007 e 008 |
-| 1.1.0 | 003, 004, 005, 006, 007 e 008 |
-| 1.2.0 | 004, 005, 006, 007 e 008 |
-| 1.3.0 | 005, 006, 007 e 008 |
-| 1.4.0 | 006, 007 e 008 |
-| 1.5.0 | 007 e 008 |
-| 1.6.0 | [008_gestao_tarefas.sql](../../database/mariadb/migrations/008_gestao_tarefas.sql) |
-| 1.7.0 | Base atual |
+| 1.0.0 | 002, 003, 004, 005, 006, 007, 008, 009 e 010 |
+| 1.1.0 | 003, 004, 005, 006, 007, 008, 009 e 010 |
+| 1.2.0 | 004, 005, 006, 007, 008, 009 e 010 |
+| 1.3.0 | 005, 006, 007, 008, 009 e 010 |
+| 1.4.0 | 006, 007, 008, 009 e 010 |
+| 1.5.0 | 007, 008, 009 e 010 |
+| 1.6.0 | 008, 009 e 010 |
+| 1.7.0 | 009 e 010 |
+| 1.8.0 | [010_visoes_convites_tecnicos.sql](../../database/mariadb/migrations/010_visoes_convites_tecnicos.sql) |
+| 1.9.0 | Base atual |
 
 A migração 005 adiciona `perfil_entrada` e as tabelas de convites, tarefas e registros. As contas anteriores passam a ter perfil de entrada administrador para preservar a criação de hortas próprias. Papéis, senhas, sessões compatíveis e vínculos anteriores são preservados. Execute a migração antes de publicar o código atualizado ou rodar o instalador sobre uma base 1.3.0. DDL faz commit implícito. Se houver erro, inspecione a execução parcial antes de retomar. Para o MySQL 8 use a [versão equivalente da migração](../../database/migrations/005_perfis_colaboracao.sql).
 
@@ -49,8 +51,8 @@ As correções da Etapa 5 usam o mesmo schema 1.7.0. Uma base já nessa versão 
 
 1. Pare escritas e faça backup completo da origem (phpMyAdmin Exportar personalizado, estrutura/dados; inclua hashes e todas as entidades). Guarde fora de htdocs. Teste restauração em outra base do mesmo produto.
 2. Crie destino MariaDB vazio com instalador correspondente à versão lógica atual. Não importe seed. Preserve backup e origem sem alteração.
-3. Exporte somente dados com nomes explícitos de colunas e IDs completos; exporte binários como hex e preserve precisão DECIMAL, datas UTC, JSON, hashes de senha e tokens. Não migre contas/privilégios de mysql.*. Exclua somente schema_version do conjunto importado, porque o destino já registra suas versões.
-4. Importe na ordem das dependências de chaves estrangeiras do esquema. Depois de importar endereços, usuários e hortas, importe vínculos de acesso, convites, tarefas e registros. Importe `equipe_convite` antes de `equipe_convite_horta`. Culturas e nutrientes pessoais exigem criador existente. Estruturas exigem o reservatório referenciado. Importe plantas antes de suas medições e sensores antes das leituras vinculadas. Evite ferramentas que adicionem DROP/TRUNCATE/REPLACE, ignorem duplicatas ou desativem FKs/CHECKs.
+3. Exporte somente dados com nomes explícitos de colunas e IDs completos; exporte binários como hex e preserve precisão DECIMAL, datas UTC, JSON, hashes de senha e tokens. Não migre contas/privilégios de mysql.*. Não importe schema_version nem perfil_funcional, porque o destino já registra versões e catálogo fechado. Valide previamente o conjunto de funções de cada conta.
+4. Importe na ordem das dependências de chaves estrangeiras do esquema. Depois de importar endereços, usuários e hortas, importe vínculos de acesso, convites, tarefas e registros. Após copiar cada lote de usuários, substitua, na mesma transação de importação e sem acessos concorrentes, as associações iniciais criadas pelo trigger pelo conjunto exato e não vazio de usuario_perfil da origem. Não acumule a função inicial legada com as funções exportadas: isso pode promover uma conta indevidamente. A ferramenta administrativa deve comparar IDs/lote, validar o catálogo e conferir o resultado antes do COMMIT. Importe `equipe_convite` antes de `equipe_convite_horta`. Culturas e nutrientes pessoais exigem criador existente. Estruturas exigem o reservatório referenciado. Importe plantas antes de suas medições e sensores antes das leituras vinculadas. Evite ferramentas que adicionem DROP/TRUNCATE/REPLACE, ignorem duplicatas ou desativem FKs/CHECKs.
 5. Valide previamente colisões sob unicode_ci e todos os órfãos. Falha de duplicidade/constraint deve interromper a importação; não escolher arbitrariamente uma conta para conservar. Para volumes grandes use ferramenta de transferência auditada em lotes transacionais, começando por cópia de teste, não simples substituição textual do dump.
 6. Compare por tabela: contagens, IDs, relacionamentos e valores; DECIMAL sem conversão float; JSON por conteúdo e payload original quando aplicável; hashes de senha exatamente iguais. Valide AUTO_INCREMENT maior que o maior ID importado. Não regenere senhas ou identificadores.
 7. Execute verificar_mariadb.sql, diagnóstico e suites em uma cópia descartável. Teste login real da conta transferida e acesso às suas hortas sem divulgar credenciais. A autenticação depende também de manter a chave HMAC privada; sessões antigas podem exigir novo login após a troca de servidor.
@@ -60,4 +62,12 @@ Essas são orientações para transferência futura, não uma ferramenta automá
 
 ## Atualizador XAMPP
 
-O assistente **ATUALIZAR_HYDROPONEX.bat** automatiza a cadeia incremental descrita neste documento usando o manifesto em database/mariadb/migrations/manifest.json. A versão do esquema vem de schema_version; a versão da aplicação vem de public/version.json. A aplicação 1.7.1 mantém o esquema 1.7.0. Migrações interrompidas não são repetidas automaticamente: DDL confirma implicitamente no MariaDB. Instalações sem configuração privada ou sem histórico de versão exigem diagnóstico assistido. [Procedimento, backups e recuperação](../instalacao/ATUALIZACAO_XAMPP.md)
+O assistente **ATUALIZAR_HYDROPONEX.bat** automatiza a cadeia incremental descrita neste documento usando o manifesto em database/mariadb/migrations/manifest.json. A versão do esquema vem de schema_version; a versão da aplicação vem de public/version.json. A aplicação 1.9.0 exige o esquema 1.9.0. Migrações interrompidas não são repetidas automaticamente: DDL confirma implicitamente no MariaDB. Instalações sem configuração privada ou sem histórico de versão exigem diagnóstico assistido. [Procedimento, backups e recuperação](../instalacao/ATUALIZACAO_XAMPP.md)
+
+## Migração 009 — funções e autorização técnica
+
+Execute uma vez depois da 008, com backup e escritas suspensas, antes de publicar a versão 1.8.0. O catálogo de três funções e usuario_perfil preservam a função de entrada anterior; áreas derivadas de vínculo continuam dinâmicas, sem promoção global. O trigger AFTER INSERT garante a função inicial para cadastros e ferramentas legadas, exigindo TRIGGER na conta administrativa, não na conta da aplicação. Acrescenta concessões técnicas inicialmente falsas e FK opcional de registros com sensores. Não apaga dados nem muda IDs, hashes ou vínculos. DDL não é revertido automaticamente: em falha consulte o diário/backup. [Contrato e decisões](../apis/PERFIS_MULTIFUNCIONAIS.md) · [SQL MySQL 8](../../database/migrations/009_perfis_multifuncionais.sql).
+
+## Migração 010 — preferência de visão e convites técnicos
+
+Após 009, adiciona ultima_area nullable com CHECK e papel técnico a equipe_convite. Normaliza a função Técnico só para vínculos técnicos anteriores, sem alterar escopo, concessões, IDs ou hashes. O manifesto e os dois atualizadores usam a cadeia oficial; mantenha backup/manutenção e não repita DDL parcial. [Contrato, consentimento e testes](../apis/VISOES.md).

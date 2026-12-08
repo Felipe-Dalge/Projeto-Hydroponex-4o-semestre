@@ -3,15 +3,23 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/media.js" defer></script>
     <title>Convite de equipe · Hydroponex</title>
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/convite.css">
+    <script src="assets/js/ui.js" defer></script>
     <script src="assets/js/convite.js" defer></script>
 </head>
 <body>
-    <main>
-        <a class="brand" href="./"><img src="assets/images/ImagemLogoSite.png" alt="" width="36" height="36">Hydroponex</a>
+    <main class="ui-card" data-ui-card="panel">
+        <a class="brand" href="./"><img src="assets/images/ImagemLogoSite.png" class="media-brand" data-media-kind="garden" alt="" width="36" height="36">Hydroponex</a>
+        <div class="invitation-theme"><div class="theme-control"><label class="ui-sr-only" for="theme-convite">Tema de cores</label><svg class="ui-icon" data-theme-icon="light" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#sun"></use></svg><svg class="ui-icon" data-theme-icon="dark" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#moon"></use></svg><svg class="ui-icon" data-theme-icon="system" aria-hidden="true" focusable="false"><use href="assets/images/ui-icons.svg#monitor"></use></svg><select id="theme-convite" data-theme-select aria-label="Tema de cores"><option value="light">Claro</option><option value="dark">Escuro</option><option value="system">Sistema</option></select></div></div>
         <h1>Convite de equipe</h1>
         <p id="invite-status" role="status">Carregando convite…</p>
         <form id="invite-login" hidden>
@@ -23,20 +31,22 @@
             </div>
         </form>
         <form id="invite-register" hidden>
+            <label>Função da conta<select name="funcao"><option value="agricultor">Agricultor</option><option value="tecnico">Técnico</option></select></label>
             <label>Nome<input name="nome" maxlength="100" autocomplete="name" required></label>
             <label>E-mail<input type="email" name="email" maxlength="254" autocomplete="username" required></label>
             <label>Senha<input type="password" name="senha" minlength="12" maxlength="72" autocomplete="new-password" required></label>
             <div class="actions">
-                <button type="submit">Cadastrar como agricultor</button>
+                <button type="submit">Cadastrar conta</button>
                 <button type="button" class="secondary" id="show-login">Já tenho conta</button>
             </div>
         </form>
         <section id="invite-offer" hidden aria-labelledby="offer-title">
             <h2 id="offer-title">Hortas oferecidas</h2>
             <ul id="invite-offer-gardens"></ul>
-            <p>Ao aceitar, você confirma o e-mail da conta e recebe acesso como agricultor às hortas listadas.</p>
+            <p id="invite-offer-role"></p>
+            <label id="invite-enable-technical-label" hidden><input type="checkbox" id="invite-enable-technical"> Confirmo adicionar a função Técnico e tornar esta conta multifuncional para aceitar o convite, sem conceder acesso a outras hortas.</label>
             <div class="actions">
-                <button type="button" id="invite-accept">Aceitar convite</button>
+                <button type="button" id="invite-accept" data-variant="primary">Aceitar convite</button>
                 <button type="button" class="secondary" id="invite-decline">Recusar convite</button>
             </div>
         </section>

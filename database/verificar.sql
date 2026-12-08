@@ -1,7 +1,7 @@
 -- Consultas somente leitura; executar no banco selecionado no phpMyAdmin.
 SELECT VERSION() AS versao_servidor, DATABASE() AS banco_selecionado;
 SELECT * FROM schema_version;
--- Esperado: 28 tabelas base, todas InnoDB/utf8mb4_0900_ai_ci; schema 1.7.0.
+-- Esperado: 30 tabelas base, todas InnoDB/utf8mb4_0900_ai_ci; schema 1.9.0.
 SELECT table_name, engine, table_collation FROM information_schema.tables
  WHERE table_schema=DATABASE() AND table_type='BASE TABLE' ORDER BY table_name;
 SELECT table_name, constraint_name, constraint_type FROM information_schema.table_constraints
@@ -36,3 +36,10 @@ SELECT origem,COUNT(*) AS eventos FROM monitoramento GROUP BY origem;
 SELECT origem,COUNT(*) AS dias FROM consumo_agua GROUP BY origem;
 SELECT id_sensor FROM sensor WHERE limite_min>limite_max;
 SELECT id_leitura FROM monitoramento_sensor WHERE limite_min>limite_max;
+
+-- Nenhuma conta pode ficar sem função. O catálogo deve conter exatamente três códigos.
+SELECT u.id_usuario FROM usuario u LEFT JOIN usuario_perfil p ON p.id_usuario=u.id_usuario WHERE p.id_usuario IS NULL;
+SELECT * FROM perfil_funcional ORDER BY codigo;
+SELECT trigger_name FROM information_schema.triggers WHERE trigger_schema=DATABASE();
+
+SELECT id_usuario,ultima_area FROM usuario WHERE ultima_area IS NOT NULL;

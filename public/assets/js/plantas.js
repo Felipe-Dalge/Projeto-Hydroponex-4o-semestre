@@ -40,7 +40,7 @@ async function applyPlantFilters() {
         renderTablePlantas();
         setFeedback('plantas-feedback', `${listedPlants.length} resultado(s); ${plantSummary.total} planta(s) na horta.`);
     } catch (error) {
-        if (request === plantFilterVersion) { listedPlants = []; renderTablePlantas(); setFeedback('plantas-feedback', error.message); }
+        if (request === plantFilterVersion) { listedPlants = []; renderTablePlantas(); setFeedback('plantas-feedback', error.message, 'error'); }
     }
 }
 
@@ -78,7 +78,7 @@ async function openPlantForm(id = null) {
         setFeedback('plant-form-garden', `Horta: ${selectedHorta.nome} (#${garden})`);
         setFeedback('plant-form-feedback', '');
         document.getElementById('modal-planta').classList.remove('hidden');
-    } catch (error) { setFeedback('plantas-feedback', error.message); }
+    } catch (error) { setFeedback('plantas-feedback', error.message, 'error'); }
 }
 
 async function savePlantForm(event) {
@@ -98,7 +98,7 @@ async function savePlantForm(event) {
         await apiRequest(id ? 'PATCH' : 'POST', payload);
         if (garden !== selectedHortaId || context !== gardensContextVersion) return;
         closeModalNovaPlanta(); await loadPlantas();
-        setFeedback('plantas-feedback', 'Planta salva. Indicadores atualizados.');
+        setFeedback('plantas-feedback', 'Planta salva. Indicadores atualizados.', 'success');
     });
 }
 
@@ -120,7 +120,7 @@ async function showPlantDetails(id) {
             block.append(term, value); list.append(block);
         }
         document.getElementById('modal-detalhes-planta').showModal();
-    } catch (error) { setFeedback('plantas-feedback', error.message); }
+    } catch (error) { setFeedback('plantas-feedback', error.message, 'error'); }
 }
 
 async function openPlantTransfer(id) {
@@ -140,7 +140,7 @@ async function openPlantTransfer(id) {
         document.getElementById('plant-transfer-unlink-label').hidden = !plant.id_estrutura && !plant.id_cultura;
         document.getElementById('plant-transfer-confirmation').value = '';
         document.getElementById('modal-transferir-planta').showModal();
-    } catch (error) { setFeedback('plantas-feedback', error.message); }
+    } catch (error) { setFeedback('plantas-feedback', error.message, 'error'); }
 }
 
 async function transferPlant(event) {

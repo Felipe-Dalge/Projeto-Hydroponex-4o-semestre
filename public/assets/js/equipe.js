@@ -43,7 +43,7 @@ async function loadTeam() {
         }));
         form.classList.remove('hidden');
         setFeedback('team-load-feedback', '');
-        renderCollaborationList('team-members', data.agricultores, 'Nenhum agricultor vinculado.', (row, member) => {
+        renderCollaborationList('team-members', data.membros||data.agricultores, 'Nenhum agricultor ou técnico vinculado.', (row, member) => {
             const title = document.createElement('strong');
             title.className = 'w-full';
             title.textContent = `${member.nome} · ${member.email}`;
@@ -51,7 +51,7 @@ async function loadTeam() {
             for (const garden of member.hortas) {
                 const line = document.createElement('div');
                 line.className = 'w-full flex flex-wrap justify-between gap-2';
-                line.textContent = `${garden.nome} · Ativo`;
+                line.textContent = `${garden.nome} · ${memberRoles[garden.papel]||'Agricultor'} · Ativo`;
                 const button = collaborationButton('Remover vínculo', async () => {
                     if (!confirm(`Remover o acesso de ${member.nome} à horta ${garden.nome}?`)) return;
                     await teamMutation(button, collaborationUrl('membros', garden.id_horta), 'DELETE',
@@ -65,7 +65,7 @@ async function loadTeam() {
             const label = document.createElement('span');
             label.className = 'w-full';
             const gardens = invite.hortas.map(garden => garden.nome).join(', ');
-            label.textContent = `${invite.email} · ${gardens} · ${teamStates[invite.estado]} · ${teamDelivery[invite.entrega]}`;
+            label.textContent = `${invite.email} · ${memberRoles[invite.papel]||'Agricultor'} · ${gardens} · ${teamStates[invite.estado]} · ${teamDelivery[invite.entrega]}`;
             row.append(label);
             if (!invite.disponivel) {
                 row.append(document.createTextNode('Uma ou mais hortas ficaram indisponíveis.'));
@@ -87,7 +87,7 @@ async function loadTeam() {
         if (!teamPageCurrent(userId) || version !== teamLoadVersion) return;
         document.getElementById('team-members').replaceChildren();
         document.getElementById('team-invites').replaceChildren();
-        setFeedback('team-load-feedback', error.message);
+        setFeedback('team-load-feedback', error.message, 'error');
     }
 }
 
@@ -102,7 +102,7 @@ async function teamMutation(button, url, method, data, message, form = null) {
         form?.reset();
         setFeedback('team-feedback', message);
     } catch (error) {
-        if (teamPageCurrent(userId)) setFeedback('team-feedback', error.message);
+        if (teamPageCurrent(userId)) setFeedback('team-feedback', error.message, 'error');
     } finally {
         button.disabled = false;
         if (teamPageCurrent(userId)) await loadTeam();
@@ -119,5 +119,5 @@ async function sendTeamInvite(event) {
         return;
     }
     await teamMutation(form.querySelector('button[type=submit]'), 'php/api/equipe.php', 'POST',
-        { email: fields.get('email'), hortas: gardens }, 'Convite aceito pelo SMTP.', form);
+        { email: fields.get('email'), hortas: gardens, papel:fields.get('papel') }, 'Convite aceito pelo SMTP.', form);
 }

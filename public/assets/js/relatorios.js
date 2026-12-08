@@ -33,6 +33,7 @@ function reportsNotice(id, text, error = false) {
     node.textContent = text;
     node.classList.toggle('reports-error', error);
     node.setAttribute('role', error ? 'alert' : 'status');
+    if (typeof HydroUI !== 'undefined') HydroUI.feedback(node, text, error ? 'error' : undefined);
 }
 function reportsErrorMessage(error) {
     return error instanceof TypeError ? 'Falha de comunicação. Confira a conexão e tente novamente.'
@@ -102,6 +103,10 @@ function reportsUpdateControls() {
     document.getElementById('reports-reload').disabled = reportsLoading || reportsPdfBusy;
     document.getElementById('reports-preview-button').textContent = reportsPreviewBusy ? 'Carregando prévia…' : 'Atualizar prévia';
     document.getElementById('reports-pdf-button').textContent = reportsPdfBusy ? 'Gerando PDF…' : 'Gerar relatório PDF';
+    if (typeof HydroUI !== 'undefined') {
+        HydroUI.loading(document.getElementById('reports-preview-button'), reportsPreviewBusy);
+        HydroUI.loading(document.getElementById('reports-pdf-button'), reportsPdfBusy);
+    }
     document.getElementById('reports-preview').setAttribute('aria-busy', String(reportsPreviewBusy));
     document.getElementById('reports-form').setAttribute('aria-busy', String(reportsPdfBusy));
     document.getElementById('reports-validation').textContent = reportsLoaded ? (commonError || pdfError) : '';

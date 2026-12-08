@@ -18,7 +18,7 @@ try {
     if(!$exists)$p->exec('CREATE DATABASE hydroponex CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');$p->exec('USE hydroponex');
     $new=count($p->query('SHOW TABLES')->fetchAll())===0;
     if($new)foreach(install_sql($schema) as $stmt)$p->exec($stmt);
-    install_validate($p,$schema);
+    install_validate($p,$schema,'1.9.0',false,true);
     $s=$p->prepare("SELECT 1 FROM mysql.user WHERE User='hydroponex_app' AND Host='127.0.0.1'");$s->execute();$account=(bool)$s->fetchColumn();
     $prior=$in['prior']??null;$password=$prior['HYDROPONEX_DB_PASSWORD']??($in['appPassword']??'');
     if(!$account){$password=bin2hex(random_bytes(24));
@@ -40,7 +40,7 @@ try {
     $key=$prior['HYDROPONEX_AUTH_KEY']??bin2hex(random_bytes(32));if(!is_string($key)||!preg_match('/\A[0-9a-f]{64}\z/i',$key))throw new RuntimeException('Chave existente inválida; não foi substituída.');
     $demo=(bool)($prior['demo']??false);
     if(($in['demo']??false)&&!$demo) {
-        $populated=false;foreach($p->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN) as $table)if($table!=='schema_version'&&$p->query("SELECT 1 FROM `$table` LIMIT 1")->fetchColumn())$populated=true;
+        $populated=false;foreach($p->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN) as $table)if(!in_array($table,['schema_version','perfil_funcional'],true)&&$p->query("SELECT 1 FROM `$table` LIMIT 1")->fetchColumn())$populated=true;
         if($populated)throw new RuntimeException('Demonstração recusada: banco já contém dados. Reexecute sem demonstração; seus dados foram preservados.');
         $pass=$in['demoPassword']??'';if(!is_string($pass)||strlen($pass)<12||strlen($pass)>72)throw new RuntimeException('Senha demonstrativa deve ter de 12 a 72 bytes.');
         $p->beginTransaction();try{foreach(install_sql((string)file_get_contents(__DIR__.'/../database/mariadb/seed_mariadb.sql')) as $stmt){if(in_array(strtoupper($stmt),['START TRANSACTION','COMMIT'],true))continue;$p->exec($stmt);}$s=$p->prepare('UPDATE usuario SET ativo=1,senha_hash=? WHERE id_usuario=1');$s->execute([password_hash($pass,PASSWORD_BCRYPT,['cost'=>12])]);$p->commit();$demo=true;}catch(Throwable $e){if($p->inTransaction())$p->rollBack();throw $e;}

@@ -69,3 +69,31 @@ Publicação e referências: powershell.exe -NoProfile -ExecutionPolicy Bypass -
 `python tests/linux_installer.py --bash /bin/bash` verifica sintaxe/LF, entradas e funções Bash com fixtures. `PHP tests/linux_runtime.php` testa políticas PHP de publicação, configuração e prova HTTP sem acessar banco real. Em Windows, informe o Git Bash no primeiro comando; isso **não comprova instalação Linux**. Casos POSIX/ShellCheck ausentes são relatados como não executados. [Arquitetura, resultados e homologação pendente](INSTALADOR_LINUX.md) · [Instalação Linux Mint](../instalacao/INSTALACAO_XAMPP_LINUX.md).
 
 `python tests/linux_http.py --php /opt/lampp/bin/php` verifica a página inicial, autenticação obrigatória e bloqueios de arquivos internos no roteador real, usando um servidor PHP descartável. Não testa o Apache Linux.
+
+## Funções multifuncionais — etapa 1
+
+Unitários: `php tests/perfis_unit.php`. HTTP com schema 1.8.0 vazio descartável: `python tests/perfis.py --executar --php CAMINHO_PHP`. Migração em servidor descartável: `python tests/perfis_migracao.py --executar --php CAMINHO_PHP --legacy-schema ESQUEMA_1_7.sql`. Interface real com respostas controladas: `node tests/perfis_ui.cjs`, com os mesmos Playwright/Edge e scripts CDN locais da suíte de relatórios. [Ambiente e reprodução](../apis/PERFIS_MULTIFUNCIONAIS.md#testes-reproduzíveis) · [Resultados reais](PERFIS_MULTIFUNCIONAIS.md).
+
+## Modalidades e visões — etapa 2
+
+`python tests/visoes.py --executar --php CAMINHO_PHP` usa base descartável 1.9 e SMTP local. `node tests/visoes_unit.cjs` verifica contexto e revisões; `node tests/visoes_ui.cjs` testa duas abas reais com respostas controladas. A suíte de migração de perfis também cobre 010 sobre uma base 1.8 com vínculo técnico anterior. [Contrato](../apis/VISOES.md) · [Resultados](VISOES.md).
+
+## Design System e auditoria visual
+
+`node tests/design_system_ui.cjs` verifica componentes, contraste, rótulos, teclado, temas, convites e responsividade com APIs controladas, sem alterar banco. Requer Playwright e navegador; as bibliotecas são servidas de `public/assets/vendor/`. [Preparação, resultados reais e limites](AUDITORIA_VISUAL.md) · [Padrões dos componentes](../arquitetura/DESIGN_SYSTEM.md).
+
+## Recursos gráficos
+
+`python tests/recursos_graficos.py` verifica integridade e capitalização. `node tests/recursos_graficos_ui.cjs` valida renderização/fallbacks e gráficos sem internet externa. `python tests/recursos_apache.py` usa Apache descartável; `php tests/recursos_publicacao.php` verifica a cópia dos assets pelo publicador Linux. [Comandos, requisitos, resultados e limites](RECURSOS_GRAFICOS.md).
+
+## Temas
+
+`node tests/temas_unit.cjs` verifica o bootstrap sem navegador. `node tests/temas_ui.cjs` mede contraste, persistência, múltiplas abas, sistema operacional, formulários, diálogos e gráficos em Edge/Playwright. [Preparação, resultados reais e limitações](TEMAS.md).
+
+## Refinamento estético
+
+`node tests/refinamento_ui.cjs` verifica contagens/estados preservados, acentos das visões, ações dos recursos, notebook e cadastro multifuncional. `HYDROPONEX_DESIGN_OUTPUT` escolhe a pasta de capturas da suíte de Design System. [Paleta, resultados e limites](REFINAMENTO_VISUAL.md).
+
+## Auditoria estética final
+
+`node tests/auditoria_estetica_ui.cjs` percorre as visões e telas públicas em cinco resoluções e dois temas, com contas isoladas. Gera galeria e medições em `dist/final-audit/`. [Correções, resultados, evidências e limitações](AUDITORIA_ESTETICA_FINAL.md), incluindo os avisos encontrados pelo Composer.

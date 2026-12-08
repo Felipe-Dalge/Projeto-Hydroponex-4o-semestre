@@ -52,7 +52,7 @@ async function loadInfrastructure() {
         renderInfrastructure();
         setFeedback('infra-feedback', infrastructureData[infrastructureTab].length ? 'Dados atualizados.' : 'Nenhum registro neste módulo.');
     } catch (error) {
-        if (request === infrastructureRequest) { document.getElementById('infra-list').replaceChildren(); setFeedback('infra-feedback', error.message); }
+        if (request === infrastructureRequest) { document.getElementById('infra-list').replaceChildren(); setFeedback('infra-feedback', error.message, 'error'); }
     } finally { if (request === infrastructureRequest) document.getElementById('infra-list').setAttribute('aria-busy', 'false'); }
 }
 
@@ -69,7 +69,7 @@ function renderInfrastructure() {
     setFeedback('infra-policy', meta.catalog ? 'Globais: consulta. Pessoais: você pode editar enquanto não estiverem em uso. Copie um item para criar sua própria versão.' : (selectedHorta ? `Recursos de ${selectedHorta.nome}. Escrita para gestores e proprietários.` : 'Selecione uma horta para gerenciar instalações.'));
     const list = document.getElementById('infra-list'); list.replaceChildren();
     for (const row of infrastructureData[infrastructureTab]) {
-        const card = document.createElement('article'); card.className = 'p-5 rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-800 shadow-sm space-y-3 min-w-0';
+        const card = document.createElement('article'); card.dataset.uiCard = 'resource';card.dataset.resourceIcon=({culturas:'sprout',reservatorios:'droplets',estruturas:'warehouse',nutrientes:'droplets'})[infrastructureTab];card.dataset.accent=['reservatorios','estruturas'].includes(infrastructureTab)?'water':'cultivation'; card.className = 'ui-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-800 shadow-sm space-y-3 min-w-0';
         const title = document.createElement('h2'); title.className = 'text-lg font-bold text-slate-900 dark:text-white break-words'; title.textContent = row.nome; card.append(title);
         const scope = document.createElement('p'); scope.className = 'text-xs text-slate-500'; scope.textContent = row.escopo ? `${row.escopo}${row.em_uso ? ' · em uso' : ''}` : `Horta #${row.id_horta}`; card.append(scope);
         for (const [field, label] of meta.fields.filter(([field]) => field !== 'nome')) {
@@ -124,7 +124,7 @@ async function openInfrastructureForm(id = null, copy = null) {
         for (const spec of infrastructureModules[resource].fields) fields.append(infrastructureField(spec, row?.[spec[0]] ?? (spec[0] === 'qnt_unidade' ? 1 : null)));
         setFeedback('infra-dialog-title', `${id ? 'Editar' : copy ? 'Copiar' : 'Cadastrar'} — ${infrastructureModules[resource].title}`);
         setFeedback('infra-dialog-feedback', ''); document.getElementById('infra-dialog').showModal();
-    } catch (error) { setFeedback('infra-feedback', error.message); }
+    } catch (error) { setFeedback('infra-feedback', error.message, 'error'); }
 }
 
 async function refreshInfrastructureContext(garden) {
@@ -149,15 +149,15 @@ async function saveInfrastructureForm(event) {
             await backendRequest(infrastructureUrl('nutrientes_vinculos', null, operation.garden), 'PATCH', data);
         }
         document.getElementById('infra-dialog').close(); await refreshInfrastructureContext(operation.garden);
-        setFeedback('infra-feedback', 'Dados salvos.');
+        setFeedback('infra-feedback', 'Dados salvos.', 'success');
     });
 }
 
 async function deleteInfrastructure(row) {
     if (!row.pode_excluir || !confirm(`Excluir “${row.nome}”? Registros com vínculos não podem ser removidos.`)) return;
     const garden = selectedHortaId, resource = infrastructureTab;
-    try { await backendRequest(infrastructureUrl(resource, row.id, garden), 'DELETE', { confirmacao: 'EXCLUIR' }); await refreshInfrastructureContext(garden); setFeedback('infra-feedback', 'Registro excluído.'); }
-    catch (error) { setFeedback('infra-feedback', error.message); }
+    try { await backendRequest(infrastructureUrl(resource, row.id, garden), 'DELETE', { confirmacao: 'EXCLUIR' }); await refreshInfrastructureContext(garden); setFeedback('infra-feedback', 'Registro excluído.', 'success'); }
+    catch (error) { setFeedback('infra-feedback', error.message, 'error'); }
 }
 
 async function toggleInfrastructureCulture(row) {
@@ -165,7 +165,7 @@ async function toggleInfrastructureCulture(row) {
     if (!infrastructureCanWrite()) return;
     if (row.vinculada && !confirm(`Desvincular “${row.nome}” desta horta? Plantas associadas impedem a operação.`)) return;
     try { await backendRequest(infrastructureUrl('culturas_horta', null, garden), row.vinculada ? 'DELETE' : 'POST', { id_cultura: Number(row.id), ...(row.vinculada ? { confirmacao: 'DESVINCULAR' } : {}) }); await refreshInfrastructureContext(garden); setFeedback('infra-feedback', row.vinculada ? 'Cultura desvinculada.' : 'Cultura habilitada.'); }
-    catch (error) { setFeedback('infra-feedback', error.message); }
+    catch (error) { setFeedback('infra-feedback', error.message, 'error'); }
 }
 
 async function showInfrastructureDetails(id) {
@@ -180,7 +180,7 @@ async function showInfrastructureDetails(id) {
         }
         document.getElementById('modal-detalhes-planta').querySelector('h2').textContent = 'Detalhes — ' + infrastructureModules[resource].title;
         document.getElementById('modal-detalhes-planta').showModal();
-    } catch (error) { setFeedback('infra-feedback', error.message); }
+    } catch (error) { setFeedback('infra-feedback', error.message, 'error'); }
 }
 
 function openInfraApplication() {
